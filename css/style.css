@@ -405,6 +405,9 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .body-image--phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
 .body-image--phones > .body-image-media:nth-child(n+3) { display: none; }
 .body-image--phones .body-image-media.placeholder { aspect-ratio: 9 / 19.5; }
+/* Las capturas comparten alto aunque una pantalla sea más larga (con scroll): se recorta por abajo,
+   porque lo que cuenta la pantalla está arriba. Si no, la fila queda dispareja. */
+.body-image--phones .body-image-media img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
 @media (min-width: 768px) {
   /* 2 o 3 columnas, tantas como capturas (el pie va debajo, a todo el ancho) */
   .body-image--phones:has(> .body-image-media:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
