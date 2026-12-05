@@ -349,7 +349,7 @@ Para sumar una sección, copia un bloque de sección entero.
 
 **Overview**
 - Pregunta-titular: ✎ How do you give a credit card to people with no credit history?
-- Respuesta (4 frases, Pablo 2026-12-05): ✎ Without a good credit history, banks won't lend you money, and without credit there's no way to build one. The secured RappiCard breaks that loop: no handling fee, cashback, and a limit backed by a deposit. I designed its lifecycle, from activation to its evolution into a deposit-free card, to help people build or rebuild their credit score. I owned the graduation module end to end, from discovery to the handoff to engineering.
+- Respuesta (3 frases, Pablo 2026-12-05): ✎ Without a good credit history, banks won't lend you money, and without credit there's no way to build one. The secured RappiCard breaks that loop: no handling fee, cashback, and a limit backed by a deposit. I designed its lifecycle, from activation to its evolution into a deposit-free card, including an education module that helps people build or rebuild their credit score.
 - En el índice: ✎ Overview
 
 **1. El problema**
