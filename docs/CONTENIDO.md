@@ -368,8 +368,8 @@ Para sumar una sección, copia un bloque de sección entero.
 
 **3. Un solo flujo**
 - Titular-tesis: ✎ Opening a savings account happens inside the card flow
-- Texto: ✎ The card requires a savings account. People without one would have had to leave, open it somewhere else and come back. We embedded the account opening in the onboarding, so the whole process happens in one flow.
-- Imágenes: ⟨por escribir⟩
+- Texto: ✎ The card needs a savings account, because that's where the deposit lives. Sending people somewhere else to open one was a likely drop-off point. We embedded the account opening in the card onboarding, so in one flow people end up with a savings account and a card they can use from day one.
+- Imágenes: una sola, el checkpoint de progreso (Checkpoint 5:53846, archivo rRlsUDjqk5o09MN0Kn5nGu): muestra la RappiCuenta activada dentro del mismo recorrido que la tarjeta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Onboarding
 
 **4. El módulo de graduación**
