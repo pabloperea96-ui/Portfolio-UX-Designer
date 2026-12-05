@@ -345,10 +345,11 @@ Para sumar una sección, copia un bloque de sección entero.
 - Graduación: motor de riesgos interno propio y un sistema de evaluación frecuente. Año 1: evaluación a los 8 meses (visión de cómo va, se notifica) y a los 12 (se gradúa a RappiCard Clásica o sigue en RappiCard Garantizada). Si no se gradúa, se reevalúa cada 6 meses.
 - Rol: con Producto diseñaron la solución y el sistema de evaluación. Pablo hizo el módulo end-to-end: discovery (cómo funciona el módulo), diseño y ejecución de todas las piezas, y handoff a Desarrollo.
 - Estado: la primera tarjeta no ha salido; se terminan los desarrollos. Se puede mostrar todo, del onboarding al módulo de graduación.
+- Overview (Pablo, 2026-12-05): resume el proyecto entero y no repite las cifras de Problem. Tarjeta para construir o fortalecer el historial; mismos beneficios que la Clásica (0 cuota de manejo, cashback), cupo respaldado por un depósito y módulo pedagógico. Su trabajo: la lógica del ciclo de vida, de la activación a ganar la Clásica con mejor puntaje.
 
 **Overview**
 - Pregunta-titular: ✎ How do you give a credit card to people with no credit history?
-- Respuesta (2–3 frases): ✎ RappiPay was turning down 87% of RappiCard applicants, more than 85,000 people, because they had no credit history or a poor one. The secured RappiCard lets them in: they deposit a guarantee, and that amount becomes their credit limit. I designed the onboarding and owned the graduation module end to end, from the discovery that defined how it works to the handoff to engineering.
+- Respuesta (4 frases, Pablo 2026-12-05): ✎ The secured RappiCard is a credit card for people who need to build or strengthen their credit history. It keeps the benefits of the Classic RappiCard, no handling fee and cashback, with a limit backed by a deposit and a module that teaches how to use credit well. I designed its lifecycle, from activation to the point where a stronger credit score earns the Classic card. I owned that module end to end, from discovery to the handoff to engineering.
 - En el índice: ✎ Overview
 
 **1. El problema**
