@@ -479,18 +479,19 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .body-section--band.body-section--side .body-section-head { position: static; }
 }
 
-/* Texto en dos columnas: el titular ocupa todo el ancho del cuerpo (4–12) y debajo van dos párrafos lado
-   a lado, cada uno en 4 de las 9 columnas, con la del medio de aire. Para una sección sin imagen que
-   necesita contar dos cosas (por qué existe y cómo funciona) sin hacer una columna larga.
+/* Texto en dos columnas: titular y dos párrafos en las columnas 4–11; cada párrafo toma 4 columnas
+   (4–7 y 8–11) separados solo por el gutter, así el titular se lee como el título de los dos.
+   Antes los separaba una columna entera de aire y parecían dos bloques sueltos (Pablo, 2026-12-05).
+   Para una sección sin imagen que cuenta dos cosas (por qué existe y cómo funciona).
    En tablet y móvil los párrafos se apilan con la separación de siempre (24). */
 .body-section--split .body-section-title { max-width: none; }
 @media (min-width: 1280px) {
+  .body-section--split .body-section-title { max-width: calc(8 * var(--col) + 7 * var(--gutter)); }
   .body-section--split .body-section-text {
-    max-width: none;
-    display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter);
+    max-width: calc(8 * var(--col) + 7 * var(--gutter));
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter);
   }
-  .body-section--split .body-section-text p { grid-column: 1 / span 4; }
-  .body-section--split .body-section-text p + p { grid-column: 6 / span 4; margin-top: 0; }
+  .body-section--split .body-section-text p + p { margin-top: 0; }
 }
 
 /* En marco: cada pantalla flota en un rectángulo de color/surface. La primera, grande, ocupa el ancho;
