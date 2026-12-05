@@ -245,9 +245,11 @@ Rampas de 11 tonos en OKLCH con la luminosidad de los neutros, como tinta y hues
 | Tablet | 768 | 1279 |
 | Desktop | 1280 | — |
 
-El contenido se limita a **1440 px** de ancho y se centra. Las imágenes a sangre ignoran ese límite.
+El contenido se limita a **1920 px** de ancho y se centra (`--content-max`). Las imágenes a sangre ignoran ese límite.
 
-**Por qué tres:** un portfolio se ve sobre todo en laptop y celular. El tablet existe para que un iPad vertical no muestre el layout de móvil estirado. Un cuarto breakpoint (wide) solo serviría para limitar el ancho, y eso ya lo hace el máximo de 1440.
+**Por qué 1920 y no 1440 (Pablo, 2026-12-05):** con el tope en 1440, una MacBook de 16" (1728 px) dejaba ~190 px vacíos a cada lado y el índice quedaba lejos del borde. Hasta 1920 las 12 columnas ocupan la ventana con el margen de 48; por encima, la columna pasaría de 130 px y las líneas de texto se alargarían demasiado.
+
+**Por qué tres:** un portfolio se ve sobre todo en laptop y celular. El tablet existe para que un iPad vertical no muestre el layout de móvil estirado. Un cuarto breakpoint (wide) solo serviría para limitar el ancho, y eso ya lo hace el máximo de 1920. Lo único que cambia desde 1600 es el ancho del texto del case study ([SECCIONES](SECCIONES.md)).
 **Por qué 768 y 1280:** son múltiplos de 8 y coinciden con los anchos reales de iPad y de laptop.
 
 ### Retícula

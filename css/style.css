@@ -26,6 +26,7 @@
   --color-scrim: rgb(0 0 0 / 0.7);      /* color/overlay/scrim: extremo del velo degradado */
 
   /* Tipografía (DESIGN §1). Tracking de Helvetica Neue; .no-hn lo cambia por el de Inter. */
+  --content-max: 1920px;
   --font: "Helvetica Neue", "Inter", sans-serif;
   --track-meta: 0.015em;
   --track-body: 0.005em;
@@ -153,12 +154,12 @@ ul { list-style: none; }
 .role-cta { font-size: var(--size-cta); line-height: 1; font-weight: 700; letter-spacing: var(--track-cta); }
 
 /* ---------- Retícula ----------
-   El contenido se limita a 1440 y se centra; cada sección es una fila de la retícula. */
+   El contenido se limita a --content-max (1920) y se centra; cada sección es una fila de la retícula. */
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   column-gap: var(--gutter);
-  max-width: 1440px;
+  max-width: var(--content-max);
   margin-inline: auto;
   padding-inline: var(--margin);
 }
@@ -265,7 +266,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
    El aire arriba y abajo del tramo es el ritmo entre secciones; abajo no está escrito en SECCIONES
    y se usa el mismo valor para que la web cierre con el mismo aire con que separa todo. */
 .accent {
-  /* A sangre: el tramo está fuera de la retícula de 1440, así que su fondo va de borde a borde de la ventana. */
+  /* A sangre: el tramo está fuera de la retícula, así que su fondo va de borde a borde de la ventana. */
   width: 100%;
   margin-top: var(--section);
   padding-block: var(--section);
@@ -314,7 +315,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .nav--on-image { color: var(--color-text-on-image); --color-focus: var(--color-text-on-image); }
 
 /* ---------- Hero del case study ----------
-   Imagen a sangre (fuera del límite de 1440), 80 svh en desktop y tablet, 70 svh en móvil.
+   Imagen a sangre (fuera del límite de ancho), 80 svh en desktop y tablet, 70 svh en móvil.
    Dos velos de color/overlay/scrim: arriba (70% en el borde → transparente al 20%, para la nav) y
    abajo (transparente desde el 35% → 70% abajo, para el titular). El titular va abajo, dentro de la
    retícula, a un margen del borde. */
@@ -375,6 +376,8 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 @media (min-width: 1280px) {
   .cs-sections { grid-column: 4 / -1; grid-row: 1; --text-width: calc(5 * var(--col) + 4 * var(--gutter)); }  /* 5 de 9 */
 }
+/* Desde 1600 la columna ya pasa de 120 px: el texto baja a 4 columnas para no pasar de ~75 caracteres por línea. */
+@media (min-width: 1600px) { .cs-sections { --text-width: calc(4 * var(--col) + 3 * var(--gutter)); } }
 
 /* ---------- Sección del cuerpo (DESIGN §6) ----------
    Variantes: Normal · Con cifra estrella (.body-section--star).
@@ -434,11 +437,11 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 /* A sangre: todo el ancho de la ventana. --bleed-offset es la distancia del borde de la ventana al
    contenedor de las secciones; el pie vuelve a la columna 4 con ese mismo valor. */
 .cs-body {
-  --col: calc((min(100vw, 1440px) - 2 * var(--margin) - (var(--columns) - 1) * var(--gutter)) / var(--columns));
-  --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin));
+  --col: calc((min(100vw, var(--content-max)) - 2 * var(--margin) - (var(--columns) - 1) * var(--gutter)) / var(--columns));
+  --bleed-offset: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin));
 }
 @media (min-width: 1280px) {
-  .cs-body { --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin) + 3 * (var(--col) + var(--gutter))); }
+  .cs-body { --bleed-offset: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin) + 3 * (var(--col) + var(--gutter))); }
 }
 .body-image--bleed { width: 100vw; margin-left: calc(-1 * var(--bleed-offset)); }
 .body-image--bleed .body-image-media.placeholder { aspect-ratio: 16 / 9; }
@@ -536,7 +539,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 
 /* Tira: todas las pantallas de un tema en una fila que sale por la derecha hasta el borde de la ventana.
    Scroll a mano con imán; no se mueve sola (REFERENCIAS, Movimiento). */
-.cs-body { --bleed-right: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin)); }
+.cs-body { --bleed-right: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin)); }
 .body-image--strip {
   display: flex; gap: var(--gutter);
   margin-right: calc(-1 * var(--bleed-right));
