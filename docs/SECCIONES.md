@@ -14,7 +14,7 @@
 | Página | Secciones, en orden |
 |---|---|
 | **Home** | Entrada (saludo) → Nav → Hero → Lista de trabajo → About → CTA |
-| **Case study** (Agentes, Design System, MeLi benefits-engine, RappiCard) | Nav → Hero → Ficha → Overview → Cuerpo → Siguiente proyecto → CTA |
+| **Case study** (Design System, MeLi benefits-engine, RappiCard; Agentes entra en v2.1) | Nav → Hero → Ficha → Overview → Cuerpo → Siguiente proyecto → CTA |
 | **404** | Nav → Frase + link a la lista de trabajo → CTA |
 
 Fuera de v2.0: Archive ([REFERENCIAS](REFERENCIAS.md#arquitectura)). El CV es un PDF enlazado desde el CTA, no una página.
@@ -55,7 +55,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 | **Posición** | Arriba, dentro del margen de la retícula. **No es fija**: se va con el scroll |
 | **Móvil** | La misma nav, en una línea. Sin hamburguesa |
 
-**Por qué «Work (4)»:** con 2 proyectos, «Work (2)» se leía como poco y se decidió sin contador hasta tener 4. Al pasar los 4 case studies a v2.0 ([BRIEF](BRIEF.md#9-plan-de-lanzamiento)), el contador vuelve: dice cuánto trabajo hay antes de bajar (Givelet, Araújo).
+**Por qué «Work (3)»:** el contador dice cuánto trabajo hay antes de bajar (Givelet, Araújo). Con 2 proyectos se leía como poco; con 3 se sostiene. La v2.0 sale con 3 ([BRIEF](BRIEF.md#9-plan-de-lanzamiento)) y pasa a «Work (4)» cuando entre Agentes.
 **Por qué «Contact» y no el email:** el email ya es la frase del CTA, que cierra todas las páginas. Repetirlo arriba duplica.
 **Por qué no es fija (Pablo, 2026-10-11):** nada flota sobre el contenido, como en Givelet. En el case study la orientación la da el índice fijo: una sola pieza fija por página. Escondida al bajar y visible al subir sería movimiento que no cuenta nada.
 **Por qué sin hamburguesa y en Body (Pablo, 2026-10-11):** nombre + tres items a 16 px (con «Work (4)») ocupan unos 295 px y entran en los 327 de móvil. Un menú plegable traería estado, capa y movimiento, y el radio de «menú móvil» que DESIGN sacó por no tener elemento. La nav es lectura, así que va en Regular y no necesita token propio.
@@ -94,7 +94,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 | | |
 |---|---|
 | **Propósito** | Presentar cada proyecto y llevar al case study. Es la navegación principal |
-| **Proyectos** | Los 4, en el orden del [BRIEF](BRIEF.md#6-trabajo-que-se-muestra): Agentes · Design System · MeLi benefits-engine · RappiCard. Con placeholders mientras falte contenido |
+| **Proyectos** | En v2.0, 3, en el orden del [BRIEF](BRIEF.md#6-trabajo-que-se-muestra): Design System · MeLi benefits-engine · RappiCard. Agentes entra primero en la lista en v2.1. Con placeholders mientras falte contenido |
 | **Bloque** | Uno por proyecto. Texto a la izquierda, medio a la derecha, siempre igual (sin zigzag) |
 | **Texto** | Nombre arriba (rol **Proyecto**, Medium: 48 desktop · 40 tablet · 24 móvil) y la [Ficha](#ficha) abajo, alineada con el borde inferior del medio: Company · Role · Year, cada campo con su etiqueta (rol Ficha, `color/text/secondary`) sobre el valor (Body, `color/text/primary`), repartidos a lo ancho de la columna de texto |
 | **Medio** | Vídeo 4:3, propio de cada proyecto. Se reproduce al entrar en pantalla, sin hover; acepta una imagen fija si el vídeo no está |
@@ -112,7 +112,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 **Por qué el rol Proyecto a 48 / 40 / 24 (Pablo, 2026-10-11):** queda debajo del hero en cada pantalla (64 / 48 / 32), así la frase sigue siendo el punto de entrada. Rol nuevo con elemento que lo usa; sale de la rampa. Si el titular del case study termina más grande, la transición escala el nombre al viajar.
 **Por qué 4:3 en 6 columnas y la ficha abajo (Pablo, 2026-10-18):** al verlo en Figma, el 4:5 en 5 columnas era demasiado alto en desktop (546 × 683) y se leía como póster; el 4:3 se ve como un preview del proyecto. La ficha a 12 px era muy chica: ahora es la misma [Ficha](#ficha) del case study, con el valor en Body, y al bajar al borde del medio llena el espacio entre el nombre y la imagen. Antes: 4:5, columnas 1–6 y 8–12, ficha de una línea debajo del nombre.
 **Por qué solo nombre y ficha (Pablo, 2026-10-11):** sin frase-tesis. La ficha va debajo del nombre (encima sería un eyebrow) y trae lo que filtra el recruiter: rol, empresa y año. Timeline y equipo quedan para la ficha del case study. Resuelve el riesgo anotado en el hero.
-**Por qué los 4 (Pablo, 2026-10-11):** la v2.0 sale con los cuatro case studies ([BRIEF](BRIEF.md#9-plan-de-lanzamiento)); nada de filas «próximamente».
+**Por qué 3 y sin fila de Gaia (Pablo, 2026-12-05):** Gaia está en construcción; la v2.0 sale con los otros tres ([BRIEF](BRIEF.md#9-plan-de-lanzamiento)) y nada de filas «próximamente». Antes (2026-10-11): los 4.
 
 **Rol nuevo para DESIGN:** `Proyecto` (48 / 40 / 24, Medium, nivel Afirmación). Se agrega a la tabla de tipografía y a la colección `Typography` en el cierre del grill.
 
@@ -254,7 +254,7 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 |---|---|
 | **Bloque** | El mismo bloque de la [lista de trabajo](#4-lista-de-trabajo): nombre en rol Proyecto + Ficha abajo + medio 4:3 a la derecha |
 | **Ficha** | «Next project» en Body y `color/text/secondary`, en su propia línea encima de Company · Role · Year (16 entre los dos). **Por qué en su línea (2026-10-18):** como primer campo de la fila, en tablet los cuatro no caben y quedan pegados |
-| **Orden** | Agentes → Design System → MeLi → RappiCard → Agentes (loop) |
+| **Orden** | En v2.0: Design System → MeLi → RappiCard → Design System (loop). En v2.1, Agentes vuelve al inicio |
 | **Después** | El CTA, sobre el acento |
 
 **Por qué el bloque de la lista (Pablo, 2026-10-11):** un solo componente, con el mismo encendido y la misma transición. «Next project» va en la ficha, debajo del nombre: encima sería eyebrow. El loop evita el callejón sin salida y vuelve al titular AI-native.
@@ -264,6 +264,8 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 ---
 
 ## 9. Variante: case study de Agentes
+
+> Entra en v2.1, cuando Gaia esté listo para mostrarse ([BRIEF](BRIEF.md#9-plan-de-lanzamiento)). La spec queda lista.
 
 Usa la plantilla. El cuerpo sigue la narrativa de [REFERENCIAS](REFERENCIAS.md#case-study) (Pixel Agent); cada paso es una sección con su titular-tesis:
 

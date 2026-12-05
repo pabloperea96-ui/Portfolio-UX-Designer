@@ -88,10 +88,12 @@ Hilos explorados como material de partida:
 
 | Fase | Alcance | Fecha |
 |---|---|---|
-| **v2.0** | Home + los 4 case studies: Agentes, Design System, MeLi benefits-engine y RappiCard | Objetivo **2026-11-21** |
+| **v2.0** | Home + 3 case studies: Design System, MeLi benefits-engine y RappiCard | Sin fecha nueva todavía (el objetivo 2026-11-21 pasó) |
+| **v2.1** | Entra el case study de Agentes (Gaia) | Cuando Gaia esté listo para mostrarse |
 
-**Mandan los 4 case studies, no la fecha (Pablo, 2026-10-11).** La v2.0 no sale sin los cuatro completos; si alguno no llega, la fecha se mueve. Durante la construcción, los que falten van con placeholders.
-**Por qué:** la lista de trabajo se diseña para 4 proyectos, y lanzar con filas de «próximamente» se leería como una web sin terminar.
+**La v2.0 sale con 3 case studies; Agentes entra después (Pablo, 2026-12-05).** Gaia está en construcción y todavía no se puede mostrar; esperarlo frenaría el lanzamiento sin fecha a la vista. Mandan los case studies, no la fecha: la v2.0 no sale sin los tres completos.
+**Por qué sin fila de Gaia:** lanzar con una fila de «próximamente» se leería como una web sin terminar. Gaia no aparece en la v2.0 y entra completo en la v2.1.
+Antes (2026-10-11): la v2.0 salía con los 4.
 **Riesgo aceptado:** la fecha fija existía porque el proyecto se abandonó una vez. Sin ella, el avance se sigue por case study: cada uno tiene que cerrar su contenido antes de pasar al siguiente.
 
 ## 10. No-objetivos

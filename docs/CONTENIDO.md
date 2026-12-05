@@ -7,7 +7,7 @@
 - Reemplaza cada `⟨por escribir⟩`. Para ver lo que falta, busca `⟨` en el archivo.
 - **El copy va en inglés** ([BRIEF](BRIEF.md#4-idioma)). Las notas para ti siguen en español.
 - Cada slot trae su límite práctico y el link a la regla. **Si un texto no cabe, se acorta el texto, no el diseño.**
-- Lo que ya está escrito (Work (4), Replay, ✓ Do…) se decidió en SECCIONES. Si quieres cambiarlo, se cambia allá.
+- Lo que ya está escrito (Work (3), Replay, ✓ Do…) se decidió en SECCIONES. Si quieres cambiarlo, se cambia allá.
 
 **Voz (Pablo, 2026-10-17):**
 - **Decir lo que algo hace, directo.** Nada de «no hace X, hace Y» ni «X, not Y». **Por qué:** es la muletilla más reconocible del texto hecho con IA, y gasta media frase en algo que no pasó.
@@ -22,7 +22,7 @@
 | Global (nav, CTA, metadatos) | datos listos · faltan frase del CTA y metadatos |
 | Home | pendiente |
 | 404 | pendiente |
-| Agentes | texto en borrador ✎ · faltan imágenes y vídeo |
+| Agentes (entra en v2.1) | texto en borrador ✎ · faltan imágenes y vídeo · Gaia en construcción |
 | Design System | texto en borrador ✎ · faltan una cadena de tokens, imágenes y vídeo |
 | MeLi benefits-engine | texto en borrador ✎ · faltan imágenes y vídeo |
 | RappiCard | texto en borrador ✎ · faltan imágenes y vídeo |
@@ -46,7 +46,7 @@ Dos decisiones que el BRIEF dejó abiertas y que condicionan el resto.
 
 - **Nombre (desktop y tablet):** Pablo Perea Bohórquez
 - **Nombre en móvil:** el mismo, salvo que con los tres items no quepa en 327 px a 16 px. **No cabe:** con el nombre completo la nav mide 379 px (medido en Helvetica Neue). En móvil va **Pablo Perea** (296 px).
-- **Items:** Work (4) · About · Contact
+- **Items:** Work (3) · About · Contact
 
 ### CTA (cierra todas las páginas) · [regla](SECCIONES.md#7-cta-final-footer-global)
 
