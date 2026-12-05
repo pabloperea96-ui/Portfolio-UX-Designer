@@ -344,25 +344,27 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 @media (min-width: 1280px) { .cs-hero-title h1 { grid-column: 1 / span 8; } }
 
 /* ---------- Ficha del case study ----------
-   Hero → ficha: 48 / 64 / 96. En desktop arranca en la columna 5, la misma del cuerpo. */
+   Hero → ficha: 48 / 64 / 96. En desktop arranca en la columna 4, la misma del cuerpo. */
 .cs-ficha { padding-top: 48px; }
 .cs-ficha .ficha { grid-column: 1 / -1; }
 @media (min-width: 768px) { .cs-ficha { padding-top: 64px; } }
 @media (min-width: 1280px) {
   .cs-ficha { padding-top: 96px; }
-  .cs-ficha .ficha { grid-column: 5 / -1; }
+  .cs-ficha .ficha { grid-column: 4 / -1; }
 }
 
 /* ---------- Cuerpo ----------
    Ficha → primera sección y entre secciones: el ritmo (96 / 128 / 160).
-   Desktop: índice en las columnas 1–3, secciones en 5–12 (texto en 5–8, imágenes en 5–12).
+   Desktop: índice en las columnas 1–2, la 3 de aire, secciones en 4–12 (texto en 4–8, imágenes en 4–12).
+   Antes eran 1–3 y 5–12 con el texto en 4 columnas: los párrafos quedaban en ~380 px y el texto al lado de
+   las pantallas en ~280, demasiado angosto para un titular de 32. Los ítems del índice son cortos y caben en 2.
    Tablet: texto en 6 de 8 columnas, imágenes a todo el ancho. Móvil: todo el ancho.
    --text-width es el ancho de esas columnas dentro del contenedor de las secciones. */
 .cs-body { margin-top: var(--section); align-items: start; }
 .cs-sections { grid-column: 1 / -1; --text-width: 100%; }
 @media (min-width: 768px) { .cs-sections { --text-width: calc(75% - var(--gutter) / 4); } }       /* 6 de 8 */
 @media (min-width: 1280px) {
-  .cs-sections { grid-column: 5 / -1; grid-row: 1; --text-width: calc(50% - var(--gutter) / 2); }  /* 4 de 8 */
+  .cs-sections { grid-column: 4 / -1; grid-row: 1; --text-width: calc(5 * var(--col) + 4 * var(--gutter)); }  /* 5 de 9 */
 }
 
 /* ---------- Sección del cuerpo (DESIGN §6) ----------
@@ -421,13 +423,13 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   color: var(--color-text-secondary);
 }
 /* A sangre: todo el ancho de la ventana. --bleed-offset es la distancia del borde de la ventana al
-   contenedor de las secciones; el pie vuelve a la columna 5 con ese mismo valor. */
+   contenedor de las secciones; el pie vuelve a la columna 4 con ese mismo valor. */
 .cs-body {
   --col: calc((min(100vw, 1440px) - 2 * var(--margin) - (var(--columns) - 1) * var(--gutter)) / var(--columns));
   --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin));
 }
 @media (min-width: 1280px) {
-  .cs-body { --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin) + 4 * (var(--col) + var(--gutter))); }
+  .cs-body { --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin) + 3 * (var(--col) + var(--gutter))); }
 }
 .body-image--bleed { width: 100vw; margin-left: calc(-1 * var(--bleed-offset)); }
 .body-image--bleed .body-image-media.placeholder { aspect-ratio: 16 / 9; }
@@ -438,23 +440,22 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
    En marco y Tira, más la Secuencia con etiqueta por pantalla (Imagen del cuerpo).
    Por qué: con un solo molde (titular → texto → fila de 3, siempre en 5–12 y sobre blanco) el cuerpo
    salía plano. Cambian el ancho, el fondo y el lugar del texto; la tipografía y los tokens son los mismos.
-   --pull es lo que hay del borde del contenedor de las secciones a la columna 1 (solo desktop). */
-@media (min-width: 1280px) { .cs-body { --pull: calc(4 * (var(--col) + var(--gutter))); } }
+   Ninguna entra en las columnas 1–3: el índice queda siempre a la vista (Pablo, 2026-12-05). */
 
-/* Texto al lado (desktop): titular y texto fijos en 3 de 8 columnas, las imágenes en las otras 5.
+/* Texto al lado (desktop): titular y texto fijos en 4 de 9 columnas, las imágenes en las otras 5.
    Se lee la frase mirando la pantalla de la que habla. En tablet y móvil, apilado como siempre. */
 @media (min-width: 1280px) {
   .body-section--side {
-    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
+    display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
   }
-  .body-section--side .body-section-head { grid-column: 1 / span 3; position: sticky; top: 48px; }
+  .body-section--side .body-section-head { grid-column: 1 / span 4; position: sticky; top: 48px; }
   .body-section--side .body-section-title, .body-section--side .body-section-text { max-width: none; }
-  .body-section--side > .body-image { grid-column: 4 / -1; margin-top: 0; }
+  .body-section--side > .body-image { grid-column: 5 / -1; margin-top: 0; }
 }
 
 /* Banda: fondo del acento de borde a borde de la ventana (sombra + recorte, sin envolver en otro div).
-   En desktop se sale del contenedor hasta la columna 1 (el índice se aparta, como con la imagen a sangre):
-   texto en las columnas 1–4, pantallas en 5–12, al mismo tamaño que en el resto del cuerpo. */
+   En desktop el fondo arranca en la columna 3 y sale por la derecha: así no pasa por debajo del índice,
+   que se queda a la vista sobre blanco. El contenido sigue en 4–12, como Texto al lado. */
 .body-section--band {
   padding-block: 64px;
   background: var(--color-accent-bg);
@@ -466,12 +467,12 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 @media (min-width: 768px) { .body-section--band { padding-block: 96px; } }
 @media (min-width: 1280px) {
-  .body-section--band.body-section--side {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    margin-left: calc(-1 * var(--pull));
+  .body-section--band {
+    margin-left: calc(-1 * (var(--col) + var(--gutter)));
+    padding-left: calc(var(--col) + var(--gutter));
+    clip-path: inset(0 -100vmax 0 0);
   }
-  .body-section--band.body-section--side .body-section-head { grid-column: 1 / span 4; position: static; }
-  .body-section--band.body-section--side > .body-image { grid-column: 5 / -1; }
+  .body-section--band.body-section--side .body-section-head { position: static; }
 }
 
 /* En marco: cada pantalla flota en un rectángulo de color/surface. La primera, grande, ocupa el ancho;
@@ -521,8 +522,8 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 @media (min-width: 768px) { .body-image--strip .body-image-media { flex-basis: 220px; } }
 @media (min-width: 1280px) { .body-image--strip .body-image-media { flex-basis: 260px; } }
 
-/* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, a todo
-   el ancho de la retícula: 4 en fila. En tablet y móvil, de 2 en 2. */
+/* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, 4 en fila
+   en el ancho del cuerpo (4–12). En tablet y móvil, de 2 en 2. */
 .body-image--steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gutter); }
 .body-image-step-label {
   margin-bottom: 12px;
@@ -531,31 +532,29 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 .body-image--steps .body-image-media img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
 @media (min-width: 1280px) {
-  .body-image--steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-left: calc(-1 * var(--pull));
-  }
+  .body-image--steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Cierre: el titular y el texto cambian de lado (mitad derecha del cuerpo en desktop, desde la columna 3
-   en tablet), para que la última frase no caiga en la misma línea que todas. */
+/* Cierre: el titular y el texto cambian de lado (columnas 8–12 en desktop, desde la columna 3 en tablet),
+   para que la última frase no caiga en la misma línea que todas. */
 @media (min-width: 768px) {
   .body-section--close { margin-left: 25%; }
   .body-section--close .body-section-title, .body-section--close .body-section-text { max-width: none; }   /* la sección ya es angosta */
 }
-@media (min-width: 1280px) { .body-section--close { margin-left: calc(50% + var(--gutter) / 2); } }
+@media (min-width: 1280px) { .body-section--close { margin-left: calc(4 * (var(--col) + var(--gutter))); } }
 
 /* ---------- Índice (DESIGN §6), solo desktop ----------
-   Fijo en las columnas 1–3 mientras dura el cuerpo: es sticky dentro de .cs-body, así que aparece al
+   Fijo en las columnas 1–2 mientras dura el cuerpo: es sticky dentro de .cs-body, así que aparece al
    terminar el hero y se va al llegar a «siguiente proyecto». Items en Body, 8 entre ellos (plantilla de
    Figma). Estado Reposo en secundario; Actual en primario (encendido D2b con motion/hover).
-   Se oculta mientras pasa la imagen a sangre (el JS pone .is-hidden).
+   Siempre a la vista: nada del cuerpo entra en sus columnas. Solo la imagen a sangre lo tapa, y entonces
+   se oculta (el JS pone .is-hidden); RappiCard no usa ninguna.
    top: 48, el margen de la retícula en desktop: no está en SECCIONES. */
 .index { display: none; }
 @media (min-width: 1280px) {
   .index {
     display: block;
-    grid-column: 1 / span 3;
+    grid-column: 1 / span 2;
     grid-row: 1;
     position: sticky;
     top: 48px;

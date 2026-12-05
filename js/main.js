@@ -47,8 +47,8 @@
   if (index) {
     var items = Array.prototype.slice.call(index.querySelectorAll('.index-item'));
     var sections = items.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-    // Lo que se sale hasta la columna 1 y taparía el índice: imagen a sangre, banda y secuencia.
-    var wideSel = '.body-image--bleed, .body-section--band, .body-image--steps';
+    // Lo único que se sale hasta la columna 1 y taparía el índice: la imagen a sangre.
+    var wideSel = '.body-image--bleed';
     var current = null;
     function update() {
       var line = window.innerHeight * 0.4;
