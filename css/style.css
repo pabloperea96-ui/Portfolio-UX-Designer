@@ -454,8 +454,8 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 
 /* Banda: fondo del acento de borde a borde de la ventana (sombra + recorte, sin envolver en otro div).
-   En desktop el fondo arranca en la columna 3 y sale por la derecha: así no pasa por debajo del índice,
-   que se queda a la vista sobre blanco. El contenido sigue en 4–12, como Texto al lado. */
+   El contenido sigue en 4–12, como Texto al lado. En desktop el fondo pasa por debajo del índice, que va
+   encima y cambia de color mientras está sobre la banda (ver Índice). */
 .body-section--band {
   padding-block: 64px;
   background: var(--color-accent-bg);
@@ -467,11 +467,6 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 @media (min-width: 768px) { .body-section--band { padding-block: 96px; } }
 @media (min-width: 1280px) {
-  .body-section--band {
-    margin-left: calc(-1 * (var(--col) + var(--gutter)));
-    padding-left: calc(var(--col) + var(--gutter));
-    clip-path: inset(0 -100vmax 0 0);
-  }
   .body-section--band.body-section--side .body-section-head { position: static; }
 }
 
@@ -549,6 +544,9 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
    Figma). Estado Reposo en secundario; Actual en primario (encendido D2b con motion/hover).
    Siempre a la vista: nada del cuerpo entra en sus columnas. Solo la imagen a sangre lo tapa, y entonces
    se oculta (el JS pone .is-hidden); RappiCard no usa ninguna.
+   Sobre la banda azul cada ítem pasa a color/accent/text (el JS pone .is-on-accent ítem por ítem, así el
+   cambio sigue el borde de la banda): Actual al 100 % y Reposo mezclado al 55 % con el fondo, la misma
+   receta que la línea del Link sobre el acento. Sin token nuevo.
    top: 48, el margen de la retícula en desktop: no está en SECCIONES. */
 .index { display: none; }
 @media (min-width: 1280px) {
@@ -558,6 +556,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
     grid-row: 1;
     position: sticky;
     top: 48px;
+    z-index: 1;   /* encima del fondo de la banda, que pinta por fuera de su caja */
     transition: opacity var(--motion-hover-duration) var(--motion-hover-easing);
   }
   .index.is-hidden { opacity: 0; pointer-events: none; }
@@ -565,6 +564,8 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .index li + li { margin-top: 8px; }
 .index-item { color: var(--color-text-secondary); transition: color var(--motion-hover-duration) var(--motion-hover-easing), background-size var(--motion-hover-duration) var(--motion-hover-easing); }
 .index-item[aria-current="true"] { color: var(--color-text); }
+.index-item.is-on-accent { color: color-mix(in oklch, var(--color-accent-text) 55%, var(--color-accent-bg)); --color-focus: var(--color-accent-text); }
+.index-item.is-on-accent[aria-current="true"] { color: var(--color-accent-text); }
 
 /* ---------- Siguiente proyecto ----------
    Cuerpo → bloque: el ritmo. Después, el CTA sobre el acento (otra vez el ritmo, en .accent). */

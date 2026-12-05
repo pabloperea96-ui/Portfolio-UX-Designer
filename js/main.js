@@ -66,6 +66,12 @@
         return r.top < box.bottom && r.bottom > box.top;
       });
       index.classList.toggle('is-hidden', hidden);
+      // Cada ítem cambia de color mientras su línea está sobre una banda azul.
+      var bands = Array.prototype.map.call(document.querySelectorAll('.body-section--band'), function (b) { return b.getBoundingClientRect(); });
+      items.forEach(function (a) {
+        var r = a.getBoundingClientRect(), mid = (r.top + r.bottom) / 2;
+        a.classList.toggle('is-on-accent', bands.some(function (b) { return mid >= b.top && mid <= b.bottom; }));
+      });
     }
     var ticking = false;
     window.addEventListener('scroll', function () {
