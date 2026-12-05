@@ -199,7 +199,7 @@
 | Hueco | Estado |
 |---|---|
 | Cómo contar trabajo con agentes de IA | ✅ Narrativa: Pixel Agent (§10). Formato: State of AI Design (§9) |
-| Case study largo de producto senior | ⚠️ Parcial: State of AI Design aporta la estructura "tesis en el titular" |
+| Case study largo de producto senior | ✅ Estructura: State of AI Design ("tesis en el titular"). Ritmo del cuerpo: Metalab, Designit, Araújo, Pamidor y Hayler ([REFERENCIAS](../REFERENCIAS.md#ritmo-del-cuerpo-2026-12-05), 2026-12-05) |
 | Design system como case study | ✅ Material, HIG y compañía (§11) |
 | Lo "humano" del brief | ✅ Mijo Bello (color, collage) + la voz de Pamidor |
 | Anti-referencias | ✅ 7 webs |

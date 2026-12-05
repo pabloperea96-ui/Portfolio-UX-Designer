@@ -83,6 +83,19 @@ Con **una simulación guionizada e interactiva** (ver Movimiento).
 
 **No tomar:** overview recargado (Atmar); poco contexto por proyecto (Givelet).
 
+#### Ritmo del cuerpo (2026-12-05)
+El esqueleto de arriba no dice cómo componer un cuerpo largo lleno de pantallas. El primer case study (RappiCard) salió plano por eso: siete veces titular → párrafo → fila de 3 pantallas, siempre en el mismo ancho y sobre el mismo fondo. Se midieron seis case studies a 1440 px (anchos, columnas, fondos) y solo entra lo que aparece en **dos o más**.
+
+1. **El ancho de la imagen cambia de sección en sección.** Robinhood: 1392 · 1156 · 684 + 684 · 449. Moneda: 1400 · 869 · 427. Rise: 1312 · 787 · 638. *(Metalab, Araújo, Pamidor)* **Por qué:** el cambio de escala marca el paso de una idea a otra. Con un solo ancho, todo pesa igual y nada destaca.
+2. **El texto va al lado de la imagen, no encima.** Moneda pone las pantallas a la izquierda y el texto en una columna fija a la derecha; BforBank alterna texto e imagen en zigzag; Rise pone la imagen en la mitad derecha con el texto a la izquierda; Metalab pone el cuerpo en una columna de 212 px junto a la imagen. *(Araújo, Designit, Pamidor, Metalab)* **Por qué:** se lee la frase mirando la pantalla de la que habla, y la página deja de ser una sola columna.
+3. **Una banda a sangre de otro color para un bloque de producto.** Rise mete los dashboards en una banda casi negra; Hayler enmarca cada imagen en una banda gris a sangre; Moneda corta con una banda negra de 900. *(Pamidor, Hayler, Araújo)* **Por qué:** cambia el ritmo sin añadir nada, y separa «esto es el producto» del relato.
+4. **Las pantallas van dentro de un marco, no sueltas.** Moneda pone cada pantalla flotando en un rectángulo gris claro con aire alrededor; Hayler mete la imagen en una banda con margen. *(Araújo, Hayler)* **Por qué:** una captura suelta sobre fondo blanco se confunde con la página; el marco le da su sitio y permite cambiar de tamaño sin que se note el recorte.
+5. **Una fila que desborda la retícula** para mostrar muchas pantallas de una vez (Robinhood, Headspace y Rise tienen una tira horizontal). *(Metalab, Pamidor, Hayler)* **Por qué:** enseña la amplitud del trabajo en un solo gesto. **Sin** el desplazamiento automático (regla de Movimiento: solo se mueve lo que cuenta algo); una fila fija o con scroll horizontal manual.
+6. **La frase grande cambia de lado.** Metalab alterna sus frases de 40 px entre la columna 3 y la mitad derecha; Hayler intercala frases de 80 px a todo el ancho entre bloques de imagen. *(Metalab, Hayler)* **Por qué:** rompe la línea de lectura fija sin cambiar de tipografía.
+
+**Colores:** las bandas y los marcos usan los tokens que ya existen (`--color-accent-bg` y `--color-surface`), sin tokens nuevos.
+**No tomar:** el cuerpo de 32 px de BforBank (rompe las columnas estrechas); las tiras que se mueven solas (Metalab, Pamidor); fotos de manos con el teléfono (Moneda): no hay foto real del producto y una de stock sería slop.
+
 ### About — el momento humano
 **Par de colores propio + voz.** *(Mijo Bello, Pamidor)*
 
@@ -159,3 +172,7 @@ Sale de las anti-referencias (detalle en `EXTRACCIONES.md`):
 | 9 | [State of AI Design](https://stateofaidesign.com/chapters/tools) | ⭐ Movimiento, titulares-tesis, cifras |
 | 10 | [Pixel Agent](https://bryangarage.dev/pixelagent) | Narrativa del case study de Agentes (solo narrativa) |
 | 11 | Material 3, Apple HIG, Polaris, Carbon, Atlassian | Presentación del Design System |
+| 12 | [Metalab](https://www.metalab.com/work/robinhood) (Robinhood, [Headspace](https://www.metalab.com/work/headspace)) | Ritmo del cuerpo: anchos que cambian, texto junto a la imagen, frase que cambia de lado |
+| 13 | [Designit · BforBank](https://www.designit.com/work/bforbank) | Ritmo del cuerpo: texto e imagen en zigzag |
+
+Para el ritmo del cuerpo también se midieron [Moneda](https://www.cristianaaraujo.com/work/moneda) (Araújo), [Rise](https://pamidordesign.co/work/rise) (Pamidor) y el proyecto de Hayler.
