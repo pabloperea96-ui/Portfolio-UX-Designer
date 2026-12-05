@@ -1,4 +1,4 @@
-/* Portfolio v2 — home.
+/* Portfolio v2 — home y case studies.
    Los valores salen de docs/DESIGN.md (tokens) y docs/SECCIONES.md (qué usa cada sección).
    Si un número no está en esos documentos, aquí dice por qué. */
 
@@ -22,16 +22,20 @@
   --color-accent-bg: #1F2A44;
   --color-accent-text: #EFEEEB;
   --color-link-underline: #6B6B6B;
+  --color-text-on-image: #FFFFFF;       /* titular y nav sobre el hero del case study */
+  --color-scrim: rgb(0 0 0 / 0.7);      /* color/overlay/scrim: extremo del velo degradado */
 
   /* Tipografía (DESIGN §1). Tracking de Helvetica Neue; .no-hn lo cambia por el de Inter. */
   --font: "Helvetica Neue", "Inter", sans-serif;
   --track-meta: 0.015em;
   --track-body: 0.005em;
+  --track-thesis: -0.005em;
   --track-project: -0.01em;
   --track-hero: -0.01em;
   --track-cta: -0.02em;
 
   /* Tamaños por breakpoint: aquí móvil; tablet y desktop los cambian abajo. */
+  --size-thesis: 24px;
   --size-hero: 32px;
   --size-project: 24px;
   --size-cta: 48px;
@@ -56,6 +60,7 @@
 .no-hn {
   --track-meta: 0.0142em;
   --track-body: 0.0047em;
+  --track-thesis: 0.0047em;
   --track-project: 0em;
   --track-hero: 0em;
   --track-cta: -0.0104em;
@@ -66,6 +71,7 @@
 
 @media (min-width: 768px) {
   :root {
+    --size-thesis: 32px;
     --size-hero: 48px;
     --size-project: 40px;
     --size-cta: 96px;
@@ -141,6 +147,7 @@ ul { list-style: none; }
 
 /* Roles tipográficos. Body es el de <body>. */
 .role-meta { font-size: 12px; line-height: 1.4; font-weight: 400; letter-spacing: var(--track-meta); }
+.role-thesis { font-size: var(--size-thesis); line-height: 1.2; font-weight: 500; letter-spacing: var(--track-thesis); }
 .role-project { font-size: var(--size-project); line-height: 1.15; font-weight: 500; letter-spacing: var(--track-project); }
 .role-hero { font-size: var(--size-hero); line-height: 1.15; font-weight: 500; letter-spacing: var(--track-hero); text-wrap: balance; }
 .role-cta { font-size: var(--size-cta); line-height: 1; font-weight: 700; letter-spacing: var(--track-cta); }
@@ -225,17 +232,29 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 .project-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* Ficha: Company · Role · Year. Etiqueta (rol Ficha, secundario) → 4 → valor (Body, primario).
-   Apilada en móvil, con 16 entre campos (no está en SECCIONES: el paso de la escala que separa sin
-   despegar); en fila y repartida a lo ancho en tablet y desktop. */
+/* ---------- Ficha (DESIGN §6) ----------
+   Company · Role · Year. Etiqueta (rol Ficha, secundario) → 4 → valor (Body, primario).
+   Variantes de Figma: Disposición Apilada (por defecto) · Fila (.ficha--fila), y el booleano
+   Siguiente proyecto, que es la línea .ficha-next encima de la ficha.
+   Apilada: 16 entre campos (no está en SECCIONES: el paso de la escala que separa sin despegar).
+   Fila: 48 entre campos, como en la plantilla de Figma; solo desde tablet, en móvil se apila (SECCIONES §8). */
 .ficha { display: flex; flex-direction: column; gap: 16px; }
 .ficha dt { color: var(--color-text-secondary); }
 .ficha dd { margin-top: 4px; color: var(--color-text); }
+.ficha-next { color: var(--color-text-secondary); }
+@media (min-width: 768px) {
+  .ficha--fila { flex-direction: row; gap: 48px; }
+}
 
+/* Dentro del Bloque de proyecto, la ficha va en fila y repartida a lo ancho de la columna de texto,
+   abajo, alineada con el borde inferior del medio. Con «Next project», esa línea va primero y 16 encima. */
+.ficha-next { grid-column: 1 / -1; order: 3; }
 @media (min-width: 768px) {
   .project-text { grid-column: 1 / span 4; display: flex; flex-direction: column; }
   .project-media { grid-column: 5 / span 4; }
-  .ficha { margin-top: auto; padding-top: 16px; flex-direction: row; justify-content: space-between; gap: 16px; }
+  .project .ficha { margin-top: auto; padding-top: 16px; flex-direction: row; justify-content: space-between; gap: 16px; }
+  .project .ficha-next { margin-top: auto; padding-top: 16px; }
+  .project .ficha-next + .ficha { margin-top: 16px; padding-top: 0; }
 }
 @media (min-width: 1280px) {
   .project-text { grid-column: 1 / span 5; }
@@ -285,10 +304,178 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 .cta-contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; }
 
+/* =====================================================================
+   Case study (SECCIONES §8). Los componentes llevan el nombre de la librería de Figma:
+   Sección del cuerpo (.body-section), Imagen del cuerpo (.body-image), Índice (.index).
+   ===================================================================== */
+
+/* ---------- Nav sobre imagen ----------
+   Variante Fondo = Sobre imagen de la Nav: color/text/on-image, también para el foco. */
+.nav--on-image { color: var(--color-text-on-image); --color-focus: var(--color-text-on-image); }
+
+/* ---------- Hero del case study ----------
+   Imagen a sangre (fuera del límite de 1440), 80 svh en desktop y tablet, 70 svh en móvil.
+   Dos velos de color/overlay/scrim: arriba (70% en el borde → transparente al 20%, para la nav) y
+   abajo (transparente desde el 35% → 70% abajo, para el titular). El titular va abajo, dentro de la
+   retícula, a un margen del borde. */
+.cs-hero {
+  position: relative;
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: var(--margin);
+  color: var(--color-text-on-image);
+  isolation: isolate;
+}
+.cs-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.cs-hero-media img, .cs-hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-hero-media::before, .cs-hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.cs-hero-media::before { background: linear-gradient(to bottom, var(--color-scrim) 0%, transparent 20%); }
+.cs-hero-media::after { background: linear-gradient(to bottom, transparent 35%, var(--color-scrim) 100%); }
+.cs-hero > .grid { width: 100%; }   /* en un flex en columna la retícula se encogería a su contenido */
+.cs-hero-title h1 { grid-column: 1 / -1; }
+@media (min-width: 768px) { .cs-hero { min-height: 80svh; } }
+@media (min-width: 1280px) { .cs-hero-title h1 { grid-column: 1 / span 8; } }
+
+/* ---------- Ficha del case study ----------
+   Hero → ficha: 48 / 64 / 96. En desktop arranca en la columna 5, la misma del cuerpo. */
+.cs-ficha { padding-top: 48px; }
+.cs-ficha .ficha { grid-column: 1 / -1; }
+@media (min-width: 768px) { .cs-ficha { padding-top: 64px; } }
+@media (min-width: 1280px) {
+  .cs-ficha { padding-top: 96px; }
+  .cs-ficha .ficha { grid-column: 5 / -1; }
+}
+
+/* ---------- Cuerpo ----------
+   Ficha → primera sección y entre secciones: el ritmo (96 / 128 / 160).
+   Desktop: índice en las columnas 1–3, secciones en 5–12 (texto en 5–8, imágenes en 5–12).
+   Tablet: texto en 6 de 8 columnas, imágenes a todo el ancho. Móvil: todo el ancho.
+   --text-width es el ancho de esas columnas dentro del contenedor de las secciones. */
+.cs-body { margin-top: var(--section); align-items: start; }
+.cs-sections { grid-column: 1 / -1; --text-width: 100%; }
+@media (min-width: 768px) { .cs-sections { --text-width: calc(75% - var(--gutter) / 4); } }       /* 6 de 8 */
+@media (min-width: 1280px) {
+  .cs-sections { grid-column: 5 / -1; grid-row: 1; --text-width: calc(50% - var(--gutter) / 2); }  /* 4 de 8 */
+}
+
+/* ---------- Sección del cuerpo (DESIGN §6) ----------
+   Variantes: Normal · Con cifra estrella (.body-section--star).
+   Titular-tesis (rol Tesis) → 32 / 48 / 48 → texto en Body (24 entre párrafos) → 48 / 48 / 32 → imágenes. */
+.body-section { --title-gap: 32px; --image-gap: 32px; }
+.body-section + .body-section { margin-top: var(--section); }
+.body-section-title, .body-section-text { max-width: var(--text-width); }
+.body-section-text { margin-top: var(--title-gap); }
+.body-section-text p + p { margin-top: 24px; }
+.body-section .body-image { margin-top: var(--image-gap); }
+.body-section .body-image + .body-image { margin-top: var(--gutter); }   /* entre imágenes: el gutter */
+@media (min-width: 768px) { .body-section { --title-gap: 48px; --image-gap: 48px; } }
+
+/* Con cifra estrella: el titular-tesis sube a rol Hero y la cifra (.reveal) sube desde abajo mientras
+   aparece, una vez, con motion/reveal (el JS pone .is-revealed). Máximo una por case study. */
+.body-section--star .body-section-title {
+  max-width: none;
+  font-size: var(--size-hero); line-height: 1.15; letter-spacing: var(--track-hero); text-wrap: balance;
+}
+.reveal { display: inline-block; }
+.js .reveal:not(.is-revealed) { opacity: 0; transform: translateY(0.4em); }
+.js .reveal { transition: opacity var(--motion-reveal-duration) var(--motion-reveal-easing), transform var(--motion-reveal-duration) var(--motion-reveal-easing); }
+
+/* ---------- Imagen del cuerpo (DESIGN §6) ----------
+   Variantes: Normal · Captura clara (.body-image--light) · A sangre (.body-image--bleed) ·
+   Capturas de móvil (.body-image--phones), más el Pie (figcaption, opcional).
+   Cada imagen va en su proporción; los marcadores usan la de la plantilla (16:10, 16:9 a sangre, 9:19.5 en móvil).
+   Radio 0. Vídeo: igual que en la lista (el JS lo reproduce al entrar en pantalla). */
+.body-image-media { position: relative; overflow: hidden; }
+.body-image-media img, .body-image-media video { display: block; width: 100%; height: auto; }
+.body-image-media.placeholder { aspect-ratio: 16 / 10; }
+/* Captura clara: borde de 1 px por dentro, encima de la imagen para no cambiar su tamaño. */
+.body-image--light .body-image-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--color-border-subtle);
+}
+/* Capturas de móvil: 2 o 3 lado a lado separadas por el gutter. En móvil, máximo 2 (SECCIONES §8):
+   la tercera se oculta, como en la variante Móvil de Figma; una tercera sola en otra fila rompería el par. */
+.body-image--phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.body-image--phones > .body-image-media:nth-child(n+3) { display: none; }
+.body-image--phones .body-image-media.placeholder { aspect-ratio: 9 / 19.5; }
+@media (min-width: 768px) {
+  /* 2 o 3 columnas, tantas como capturas (el pie va debajo, a todo el ancho) */
+  .body-image--phones:has(> .body-image-media:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .body-image--phones > .body-image-media:nth-child(n+3) { display: block; }
+}
+/* Pie: debajo, a 16, rol Ficha en secundario. */
+.body-image figcaption {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  font-size: 12px; line-height: 1.4; letter-spacing: var(--track-meta);
+  color: var(--color-text-secondary);
+}
+/* A sangre: todo el ancho de la ventana. --bleed-offset es la distancia del borde de la ventana al
+   contenedor de las secciones; el pie vuelve a la columna 5 con ese mismo valor. */
+.cs-body {
+  --col: calc((min(100vw, 1440px) - 2 * var(--margin) - (var(--columns) - 1) * var(--gutter)) / var(--columns));
+  --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin));
+}
+@media (min-width: 1280px) {
+  .cs-body { --bleed-offset: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin) + 4 * (var(--col) + var(--gutter))); }
+}
+.body-image--bleed { width: 100vw; margin-left: calc(-1 * var(--bleed-offset)); }
+.body-image--bleed .body-image-media.placeholder { aspect-ratio: 16 / 9; }
+.body-image--bleed figcaption { padding-left: var(--bleed-offset); }
+
+/* ---------- Índice (DESIGN §6), solo desktop ----------
+   Fijo en las columnas 1–3 mientras dura el cuerpo: es sticky dentro de .cs-body, así que aparece al
+   terminar el hero y se va al llegar a «siguiente proyecto». Items en Body, 8 entre ellos (plantilla de
+   Figma). Estado Reposo en secundario; Actual en primario (encendido D2b con motion/hover).
+   Se oculta mientras pasa la imagen a sangre (el JS pone .is-hidden).
+   top: 48, el margen de la retícula en desktop: no está en SECCIONES. */
+.index { display: none; }
+@media (min-width: 1280px) {
+  .index {
+    display: block;
+    grid-column: 1 / span 3;
+    grid-row: 1;
+    position: sticky;
+    top: 48px;
+    transition: opacity var(--motion-hover-duration) var(--motion-hover-easing);
+  }
+  .index.is-hidden { opacity: 0; pointer-events: none; }
+}
+.index li + li { margin-top: 8px; }
+.index-item { color: var(--color-text-secondary); transition: color var(--motion-hover-duration) var(--motion-hover-easing), background-size var(--motion-hover-duration) var(--motion-hover-easing); }
+.index-item[aria-current="true"] { color: var(--color-text); }
+
+/* ---------- Siguiente proyecto ----------
+   Cuerpo → bloque: el ritmo. Después, el CTA sobre el acento (otra vez el ritmo, en .accent). */
+.cs-next { margin-top: var(--section); }
+.accent > .cta:first-child { margin-top: 0; }
+
+/* ---------- Transición de la lista al case study (DESIGN §5) ----------
+   El nombre del proyecto viaja: el mismo view-transition-name en la lista y en el titular.
+   Es la única transición de página: sin fundido de página completa. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(*) {
+  animation-duration: var(--motion-reveal-duration);
+  animation-timing-function: var(--motion-reveal-easing);
+}
+
 /* ---------- Movimiento reducido (DESIGN §5) ----------
    Todo aparece en su estado final. La línea del Link aparece completa, sin dibujarse. */
 @media (prefers-reduced-motion: reduce) {
   html[data-entrance="done"] .hero-greeting,
   html[data-entrance="done"] .hero-phrase,
-  .link { transition: none; }
+  .link,
+  .index,
+  .index-item,
+  .js .reveal { transition: none; }
+  .js .reveal:not(.is-revealed) { opacity: 1; transform: none; }
+  @view-transition { navigation: none; }   /* corte directo */
 }

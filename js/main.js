@@ -1,9 +1,14 @@
-// Portfolio v2 — home. Dos cosas, nada más:
+// Portfolio v2 — home y case studies. Cada bloque corre solo si su pieza está en la página:
 // 1. La entrada (SECCIONES §5): el saludo dura lo que tarda la carga real, con techo de 4 s, y se salta con clic, tecla o scroll.
-// 2. Los vídeos de la lista (SECCIONES §4): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
+// 2. Los vídeos de la lista y del cuerpo (SECCIONES §4 y §8): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
+// 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa la imagen a sangre.
+// 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
 
 (function () {
   var html = document.documentElement;
+  html.classList.add('js');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canObserve = 'IntersectionObserver' in window;
 
   // ---- 1. Entrada ----
   if (html.dataset.entrance === 'pending') {
@@ -24,16 +29,67 @@
     window.addEventListener('scroll', finish, { passive: true });
   }
 
-  // ---- 2. Vídeos de la lista ----
-  var videos = document.querySelectorAll('.project-media video');
-  if (!videos.length) return;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) return;   // se queda el primer cuadro
-  var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) entry.target.play().catch(function () {});
-      else entry.target.pause();
-    });
-  }, { threshold: 0.2 });
-  videos.forEach(function (v) { seen.observe(v); });
+  // ---- 2. Vídeos de la lista y del cuerpo ----
+  var videos = document.querySelectorAll('.project-media video, .body-image-media video, .cs-hero-media video');
+  if (videos.length && !reduced && canObserve) {   // si no, se queda el primer cuadro
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.play().catch(function () {});
+        else entry.target.pause();
+      });
+    }, { threshold: 0.2 });
+    videos.forEach(function (v) { seen.observe(v); });
+  }
+
+  // ---- 3. Índice del case study ----
+  // La sección actual es la última cuyo borde superior ya pasó el 40% de la ventana.
+  var index = document.querySelector('.index');
+  if (index) {
+    var items = Array.prototype.slice.call(index.querySelectorAll('.index-item'));
+    var sections = items.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var bleeds = document.getElementsByClassName('body-image--bleed');   // lista viva
+    var current = null;
+    function update() {
+      var line = window.innerHeight * 0.4;
+      var next = 0;
+      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) next = i; });
+      if (next !== current) {
+        if (current !== null) items[current].removeAttribute('aria-current');
+        items[next].setAttribute('aria-current', 'true');
+        current = next;
+      }
+      // Fuera mientras una imagen a sangre cruza la franja del índice.
+      var box = index.getBoundingClientRect();
+      var hidden = Array.prototype.some.call(bleeds, function (b) {
+        var r = b.getBoundingClientRect();
+        return r.top < box.bottom && r.bottom > box.top;
+      });
+      index.classList.toggle('is-hidden', hidden);
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // ---- 4. Reveal ----
+  var reveals = document.querySelectorAll('.reveal');
+  if (reveals.length) {
+    if (reduced || !canObserve) {
+      reveals.forEach(function (el) { el.classList.add('is-revealed'); });
+    } else {
+      var once = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          once.unobserve(entry.target);
+        });
+      }, { threshold: 0.2 });
+      reveals.forEach(function (el) { once.observe(el); });
+    }
+  }
 })();

@@ -6,18 +6,12 @@
     <!-- Metadatos: título y descripción ⟨por escribir⟩ en CONTENIDO §1. Mientras, el nombre. -->
     <title>Pablo Perea Bohórquez</title>
     <link rel="stylesheet" href="/css/style.css" />
+    <!-- Antes del primer cuadro: fuentes y transición de página (lo comparten todas las páginas). -->
+    <script src="/js/inicio.js"></script>
     <script>
       // Antes del primer cuadro, para que nada parpadee:
-      // 1. ¿Está instalada Helvetica Neue? Si no, <html class="no-hn"> y el CSS usa el tracking de Inter (DESIGN §1).
-      //    Se mide en canvas: si "Helvetica Neue, monospace" mide igual que "monospace", no hay Helvetica Neue.
       (function () {
-        var ctx = document.createElement('canvas').getContext('2d');
-        var probe = 'Pablo Perea Bohórquez designs products';
-        ctx.font = '72px monospace';
-        var mono = ctx.measureText(probe).width;
-        ctx.font = '72px "Helvetica Neue", monospace';
-        if (ctx.measureText(probe).width === mono) document.documentElement.classList.add('no-hn');
-        // 2. El saludo de entrada se ve una vez por sesión (SECCIONES §5). Si ya se vio, el hero sale directo.
+        // El saludo de entrada se ve una vez por sesión (SECCIONES §5). Si ya se vio, el hero sale directo.
         var greeted = false;
         try { greeted = sessionStorage.getItem('greeted') === '1'; } catch (e) {}
         if (!greeted) document.documentElement.dataset.entrance = 'pending';
@@ -88,7 +82,7 @@
 
         <a class="project grid" href="/rappicard-secured/">
           <div class="project-text">
-            <h2 class="project-name role-project">RappiCard Secured</h2>
+            <h2 class="project-name role-project" style="view-transition-name: rappicard-secured">RappiCard Secured</h2>
             <dl class="ficha">
               <div class="ficha-field"><dt class="role-meta">Company</dt><dd>RappiPay</dd></div>
               <div class="ficha-field"><dt class="role-meta">Role</dt><dd>Product Designer</dd></div>

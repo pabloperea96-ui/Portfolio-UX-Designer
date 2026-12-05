@@ -423,17 +423,17 @@ Estado al 2026-10-18. Componentes: piezas que se repiten. Plantillas: páginas a
 | Nav | Pantalla (Desktop y tablet: nombre completo · Móvil: nombre corto) × Fondo (Base · Sobre imagen) | [§2](SECCIONES.md#2-nav) | hecho: página 🧭 Nav, set `2064:87` | home |
 | Bloque de proyecto | Tipo (Lista · Siguiente proyecto) × Pantalla (Desktop · Tablet · Móvil) | [§4](SECCIONES.md#4-lista-de-trabajo), [§8](SECCIONES.md#siguiente-proyecto) | hecho: página 🗂️ Bloque de proyecto, set `2065:67` (medio 4:3 y Ficha abajo desde el 2026-10-18) | home (lista) |
 | CTA | Pantalla (Desktop · Tablet · Móvil); la continuidad con el About la da la plantilla | [§7](SECCIONES.md#7-cta-final-footer-global) | hecho: página 📣 CTA, set `2068:79` | home |
-| Ficha | Disposición (Fila · Apilada) + Siguiente proyecto (booleano) | [§8](SECCIONES.md#ficha), también dentro del Bloque de proyecto | hecho: página 🪪 Ficha, set `2072:53` | pendiente |
-| Sección del cuerpo | Tipo (Normal · Con cifra estrella) × Pantalla | [§8](SECCIONES.md#cuerpo) | hecho: página 📝 Sección del cuerpo, set `2076:49` | pendiente |
-| Imagen del cuerpo | Tipo (Normal · Captura clara · A sangre · Capturas de móvil) × Pantalla + Pie (booleano) | [§8](SECCIONES.md#imágenes-del-cuerpo) | hecho: página 🖼️ Imagen del cuerpo, set `2077:104` | pendiente |
-| Índice | Índice · item: Estado (Reposo · Actual) | [§8](SECCIONES.md#índice-de-secciones-solo-desktop) | hecho: página 📑 Índice, item `2077:1627` e Índice `2077:1628` | pendiente |
+| Ficha | Disposición (Fila · Apilada) + Siguiente proyecto (booleano) | [§8](SECCIONES.md#ficha), también dentro del Bloque de proyecto | hecho: página 🪪 Ficha, set `2072:53` | case study (`.ficha`, `.ficha--fila`, `.ficha-next`) |
+| Sección del cuerpo | Tipo (Normal · Con cifra estrella) × Pantalla | [§8](SECCIONES.md#cuerpo) | hecho: página 📝 Sección del cuerpo, set `2076:49` | case study (`.body-section`, `.body-section--star`) |
+| Imagen del cuerpo | Tipo (Normal · Captura clara · A sangre · Capturas de móvil) × Pantalla + Pie (booleano) | [§8](SECCIONES.md#imágenes-del-cuerpo) | hecho: página 🖼️ Imagen del cuerpo, set `2077:104` | case study (`.body-image`, `--light`, `--bleed`, `--phones`, `figcaption`) |
+| Índice | Índice · item: Estado (Reposo · Actual) | [§8](SECCIONES.md#índice-de-secciones-solo-desktop) | hecho: página 📑 Índice, item `2077:1627` e Índice `2077:1628` | case study (`.index`, `.index-item`, actual con `aria-current`) |
 | Par Do / Don't | Pantalla | [§10](SECCIONES.md#10-variante-case-study-de-design-system) | hecho: página ✅ Do / Don't, set `2078:70` | pendiente |
 | Simulación | Estado (Terminada · Movimiento reducido) × Pantalla | [§9](SECCIONES.md#simulación-guionizada) | base para iterar: página 🤖 Simulación, set `2079:187` (la forma visual no está decidida) | pendiente |
 
 | Plantilla | Hecha de | Figma | Código |
 |---|---|---|---|
 | Home | Nav, hero, lista (Bloque de proyecto), About, CTA | hecha: página 📄 Plantillas, desktop `2080:44` · móvil `2080:197` | hecha |
-| Case study | Nav, hero, Ficha, Índice, Secciones del cuerpo, Imágenes, Siguiente proyecto, CTA | hecha con Gaia: página 📄 Plantillas, desktop `2081:314` · móvil `2081:503` | pendiente |
+| Case study | Nav, hero, Ficha, Índice, Secciones del cuerpo, Imágenes, Siguiente proyecto, CTA | hecha con Gaia: página 📄 Plantillas, desktop `2081:314` · móvil `2081:503` | hecha con RappiCard (`rappicard-secured/`) |
 | 404 | Nav, frase, Link, CTA | hecha con marcadores (copy ⟨por escribir⟩): página 📄 Plantillas, desktop `2081:673` · móvil `2081:719` | pendiente |
 
 ---
