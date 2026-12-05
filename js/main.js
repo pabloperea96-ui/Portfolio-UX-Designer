@@ -1,7 +1,7 @@
 // Portfolio v2 — home y case studies. Cada bloque corre solo si su pieza está en la página:
 // 1. La entrada (SECCIONES §5): el saludo dura lo que tarda la carga real, con techo de 4 s, y se salta con clic, tecla o scroll.
 // 2. Los vídeos de la lista y del cuerpo (SECCIONES §4 y §8): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
-// 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa la imagen a sangre.
+// 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa algo que llega a la columna 1 (imagen a sangre, banda, secuencia).
 // 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
 
 (function () {
@@ -47,7 +47,8 @@
   if (index) {
     var items = Array.prototype.slice.call(index.querySelectorAll('.index-item'));
     var sections = items.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-    var bleeds = document.getElementsByClassName('body-image--bleed');   // lista viva
+    // Lo que se sale hasta la columna 1 y taparía el índice: imagen a sangre, banda y secuencia.
+    var wideSel = '.body-image--bleed, .body-section--band, .body-image--steps';
     var current = null;
     function update() {
       var line = window.innerHeight * 0.4;
@@ -60,7 +61,7 @@
       }
       // Fuera mientras una imagen a sangre cruza la franja del índice.
       var box = index.getBoundingClientRect();
-      var hidden = Array.prototype.some.call(bleeds, function (b) {
+      var hidden = Array.prototype.some.call(document.querySelectorAll(wideSel), function (b) {
         var r = b.getBoundingClientRect();
         return r.top < box.bottom && r.bottom > box.top;
       });

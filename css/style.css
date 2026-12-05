@@ -433,6 +433,99 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .body-image--bleed .body-image-media.placeholder { aspect-ratio: 16 / 9; }
 .body-image--bleed figcaption { padding-left: var(--bleed-offset); }
 
+/* ---------- Ritmo del cuerpo (REFERENCIAS, «Ritmo del cuerpo», 2026-12-05) ----------
+   Cuatro variantes en prueba en RappiCard antes de pasar a Figma: Banda, Texto al lado (Sección del cuerpo),
+   En marco y Tira, más la Secuencia con etiqueta por pantalla (Imagen del cuerpo).
+   Por qué: con un solo molde (titular → texto → fila de 3, siempre en 5–12 y sobre blanco) el cuerpo
+   salía plano. Cambian el ancho, el fondo y el lugar del texto; la tipografía y los tokens son los mismos.
+   --pull es lo que hay del borde del contenedor de las secciones a la columna 1 (solo desktop). */
+@media (min-width: 1280px) { .cs-body { --pull: calc(4 * (var(--col) + var(--gutter))); } }
+
+/* Texto al lado (desktop): titular y texto fijos en 3 de 8 columnas, las imágenes en las otras 5.
+   Se lee la frase mirando la pantalla de la que habla. En tablet y móvil, apilado como siempre. */
+@media (min-width: 1280px) {
+  .body-section--side {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start;
+  }
+  .body-section--side .body-section-head { grid-column: 1 / span 3; position: sticky; top: 48px; }
+  .body-section--side .body-section-title, .body-section--side .body-section-text { max-width: none; }
+  .body-section--side > .body-image { grid-column: 4 / -1; margin-top: 0; }
+}
+
+/* Banda: fondo del acento de borde a borde de la ventana (sombra + recorte, sin envolver en otro div).
+   En desktop se sale del contenedor hasta la columna 1 (el índice se aparta, como con la imagen a sangre):
+   texto en las columnas 1–4, pantallas en 5–12, al mismo tamaño que en el resto del cuerpo. */
+.body-section--band {
+  padding-block: 64px;
+  background: var(--color-accent-bg);
+  box-shadow: 0 0 0 100vmax var(--color-accent-bg);
+  clip-path: inset(0 -100vmax);
+  color: var(--color-accent-text);
+  --color-focus: var(--color-accent-text);
+  --color-text-secondary: var(--color-accent-text);
+}
+@media (min-width: 768px) { .body-section--band { padding-block: 96px; } }
+@media (min-width: 1280px) {
+  .body-section--band.body-section--side {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin-left: calc(-1 * var(--pull));
+  }
+  .body-section--band.body-section--side .body-section-head { grid-column: 1 / span 4; position: static; }
+  .body-section--band.body-section--side > .body-image { grid-column: 5 / -1; }
+}
+
+/* En marco: cada pantalla flota en un rectángulo de color/surface. La primera, grande, ocupa el ancho;
+   las otras dos van en par debajo. El marco permite dos tamaños sin que se note el recorte. */
+.body-image--framed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.body-image--framed .body-image-media {
+  aspect-ratio: 3 / 4;
+  background: var(--color-surface);
+}
+.body-image--framed .body-image-media:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
+.body-image--framed .body-image-media img {   /* absoluta: así el 88% se mide contra el marco */
+  position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
+  width: auto; height: 88%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top;
+  box-shadow: 0 0 0 1px var(--color-border-subtle);
+}
+
+/* Tira: todas las pantallas de un tema en una fila que sale por la derecha hasta el borde de la ventana.
+   Scroll a mano con imán; no se mueve sola (REFERENCIAS, Movimiento). */
+.cs-body { --bleed-right: calc((100vw - min(100vw, 1440px)) / 2 + var(--margin)); }
+.body-image--strip {
+  display: flex; gap: var(--gutter);
+  margin-right: calc(-1 * var(--bleed-right));
+  padding-right: var(--bleed-right);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+.body-image--strip .body-image-media { flex: 0 0 160px; scroll-snap-align: start; }
+.body-image--strip .body-image-media img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+@media (min-width: 768px) { .body-image--strip .body-image-media { flex-basis: 220px; } }
+@media (min-width: 1280px) { .body-image--strip .body-image-media { flex-basis: 260px; } }
+
+/* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, a todo
+   el ancho de la retícula: 4 en fila. En tablet y móvil, de 2 en 2. */
+.body-image--steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gutter); }
+.body-image-step-label {
+  margin-bottom: 12px;
+  font-size: 12px; line-height: 1.4; letter-spacing: var(--track-meta);
+  color: var(--color-text-secondary);
+}
+.body-image--steps .body-image-media img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+@media (min-width: 1280px) {
+  .body-image--steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-left: calc(-1 * var(--pull));
+  }
+}
+
+/* Cierre: el titular y el texto cambian de lado (mitad derecha del cuerpo en desktop, desde la columna 3
+   en tablet), para que la última frase no caiga en la misma línea que todas. */
+@media (min-width: 768px) {
+  .body-section--close { margin-left: 25%; }
+  .body-section--close .body-section-title, .body-section--close .body-section-text { max-width: none; }   /* la sección ya es angosta */
+}
+@media (min-width: 1280px) { .body-section--close { margin-left: calc(50% + var(--gutter) / 2); } }
+
 /* ---------- Índice (DESIGN §6), solo desktop ----------
    Fijo en las columnas 1–3 mientras dura el cuerpo: es sticky dentro de .cs-body, así que aparece al
    terminar el hero y se va al llegar a «siguiente proyecto». Items en Body, 8 entre ellos (plantilla de
