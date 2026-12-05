@@ -461,6 +461,13 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .body-section--side .body-section-title, .body-section--side .body-section-text { max-width: none; }
   .body-section--side > .body-image { grid-column: 5 / -1; margin-top: 0; }
 }
+/* Con la imagen a la izquierda (--flip): la frase cambia de lado entre secciones seguidas de Texto al lado
+   (REFERENCIAS, Ritmo del cuerpo 6). Imagen en 1–5 de las 9 columnas, texto en 6–9. En tablet y móvil,
+   el orden de siempre: texto y luego imagen. */
+@media (min-width: 1280px) {
+  .body-section--flip > .body-image { grid-column: 1 / span 5; grid-row: 1; }
+  .body-section--flip .body-section-head { grid-column: 6 / -1; grid-row: 1; }
+}
 
 /* Banda: fondo del acento de borde a borde de la ventana (sombra + recorte, sin envolver en otro div).
    El contenido sigue en 4–12, como Texto al lado. En desktop el fondo pasa por debajo del índice, que va

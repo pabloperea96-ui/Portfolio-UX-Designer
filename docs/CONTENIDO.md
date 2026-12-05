@@ -375,13 +375,13 @@ Para sumar una sección, copia un bloque de sección entero.
 **4. El módulo de graduación**
 - Titular-tesis: ✎ Credit education deep enough to matter, broad enough for everyone
 - Texto: ✎ Credit education in competing apps tends to stay basic. We designed a module that goes further into how credit works and what it takes to graduate, and kept it general enough for the wide range of people who apply.
-- Imágenes: ⟨por escribir⟩
+- Imágenes: una sola, el módulo de crédito con lo cerca que está la persona de desbloquear beneficios (2007:61226): muestra el aprendizaje ligado a una meta concreta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Learning
 
 **5. La graduación**
 - Titular-tesis: ✎ Graduation runs on a schedule cardholders can see
 - Texto: ✎ RappiPay built its own risk engine for the card, and together with Product we designed a system of frequent reviews around it. In the first year, each cardholder is reviewed at eight months and told how they're doing. At twelve months, a second review decides whether they move up to the Classic RappiCard. Those who don't keep the secured card and are reviewed again every six months.
-- Imágenes: ⟨por escribir⟩
+- Imágenes: una sola, «¡Te ganaste una nueva RappiCard!» (2007:61465): el momento en que la tarjeta deja de depender del depósito. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Graduation
 
 **6. Cierre**
