@@ -361,11 +361,11 @@ Para sumar una sección, copia un bloque de sección entero.
 **2. Cómo funciona**
 - Titular-tesis: ✎ The deposit is the credit limit
 - Texto: ✎ Secured cards are how banks lend to people they can't assess yet. The deposit takes the risk off the bank, and every on-time payment builds the history the person was missing.
-- Imágenes: ninguna. Explica la mecánica de cualquier tarjeta garantizada, no las pantallas de RappiPay (Pablo, 2026-12-05). Va un ledger de 4 filas sin numerales donde el mismo monto cambia de papel (REFERENCIAS, Ritmo del cuerpo):
-  - Deposit · ✎ You put money down, and it stays frozen while the card is active. · $500.000
-  - Limit · ✎ The card lets you spend that same amount. · $500.000
-  - Every month · ✎ You pay the bill like any card. The deposit isn't touched. · $500.000
-  - Graduation · ✎ The bank returns the deposit, and the limit no longer depends on it. · + $500.000
+- Imágenes: ninguna. Explica la mecánica de cualquier tarjeta garantizada, no las pantallas de RappiPay (Pablo, 2026-12-05). Va una lista de 4 frases sin etiquetas ni numerales; la cifra aparece una sola vez, dentro de la primera frase:
+  - ✎ You deposit $500.000, and it stays frozen while the card is active.
+  - ✎ The card gets a limit of that same amount.
+  - ✎ You use it and pay the bill every month. The deposit isn't touched.
+  - ✎ After a stretch of on-time payments, the bank returns the deposit and the limit stops depending on it.
 - En el índice: ✎ How it works
 
 **3. Un solo flujo**

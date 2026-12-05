@@ -10,7 +10,7 @@
     <script src="/js/main.js" defer></script>
   </head>
 
-  <!-- Plantilla Case study (SECCIONES §8, DESIGN §6): Nav → Hero → Ficha → Overview → Cuerpo → Siguiente proyecto → CTA.
+  <!-- Plantilla Case study (SECCIONES §8, DESIGN §6): Nav → Hero (con la ficha) → Overview → Cuerpo → Siguiente proyecto → CTA.
        Texto de CONTENIDO §4.4, tal cual. Los marcadores ⟨…⟩ esperan su imagen o vídeo. -->
   <body>
     <!-- Hero: imagen a sangre, dos velos y el titular abajo a la izquierda. La nav va encima, en color sobre imagen. -->
@@ -30,19 +30,16 @@
       <div class="cs-hero-title grid">
         <!-- El nombre viaja desde la lista de la home (view-transition-name igual en las dos páginas, DESIGN §5). -->
         <h1 class="role-hero" style="view-transition-name: rappicard-secured">RappiCard Secured</h1>
-      </div>
-    </header>
-
-    <main>
-      <!-- Ficha: Fila en desktop y tablet, Apilada en móvil. -->
-      <section class="cs-ficha grid" aria-label="Project details">
-        <dl class="ficha ficha--fila">
+        <!-- Ficha dentro del hero: columnas 7–12 en desktop, dos por campo (SECCIONES §8, Pablo 2026-12-05). -->
+        <dl class="ficha" aria-label="Project details">
           <div class="ficha-field"><dt class="role-meta">Company</dt><dd>RappiPay</dd></div>
           <div class="ficha-field"><dt class="role-meta">Role</dt><dd>Product Designer</dd></div>
           <div class="ficha-field"><dt class="role-meta">Year</dt><dd>2026</dd></div>
         </dl>
-      </section>
+      </div>
+    </header>
 
+    <main>
       <div class="cs-body grid">
         <!-- Índice: solo desktop, fijo mientras dura el cuerpo. Una etiqueta por sección. -->
         <nav class="index" aria-label="Sections">
@@ -75,7 +72,7 @@
           </section>
 
           <!-- Banda a sangre en el acento, con el texto al lado (REFERENCIAS, Ritmo del cuerpo 2 y 3).
-               Explica cómo funciona cualquier tarjeta garantizada: un ledger donde el mismo monto cambia de papel. -->
+               Explica cómo funciona cualquier tarjeta garantizada en cuatro frases; la cifra aparece una vez. -->
           <section id="how-it-works" class="body-section body-section--band body-section--side">
             <div class="body-section-head">
               <h2 class="body-section-title role-thesis">The deposit is the credit limit</h2>
@@ -83,30 +80,12 @@
               <p>Secured cards are how banks lend to people they can't assess yet. The deposit takes the risk off the bank, and every on-time payment builds the history the person was missing.</p>
             </div>
             </div>
-            <figure class="body-image body-image--ledger">
-              <ol class="ledger" aria-label="How a secured card works, with a $500.000 deposit">
-                <li class="ledger-row">
-                  <p class="ledger-label">Deposit</p>
-                  <p class="ledger-text">You put money down, and it stays frozen while the card is active.</p>
-                  <p class="ledger-amount role-thesis">$500.000</p>
-                </li>
-                <li class="ledger-row">
-                  <p class="ledger-label">Limit</p>
-                  <p class="ledger-text">The card lets you spend that same amount.</p>
-                  <p class="ledger-amount role-thesis">$500.000</p>
-                </li>
-                <li class="ledger-row">
-                  <p class="ledger-label">Every month</p>
-                  <p class="ledger-text">You pay the bill like any card. The deposit isn't touched.</p>
-                  <p class="ledger-amount role-thesis">$500.000</p>
-                </li>
-                <li class="ledger-row">
-                  <p class="ledger-label">Graduation</p>
-                  <p class="ledger-text">The bank returns the deposit, and the limit no longer depends on it.</p>
-                  <p class="ledger-amount role-thesis">+ $500.000</p>
-                </li>
+            <ol class="body-image step-list" aria-label="How a secured card works">
+                <li class="step-list-item">You deposit $500.000, and it stays frozen while the card is active.</li>
+                <li class="step-list-item">The card gets a limit of that same amount.</li>
+                <li class="step-list-item">You use it and pay the bill every month. The deposit isn't touched.</li>
+                <li class="step-list-item">After a stretch of on-time payments, the bank returns the deposit and the limit stops depending on it.</li>
               </ol>
-            </figure>
           </section>
 
           <!-- Texto al lado y pantallas en marco, de dos tamaños (REFERENCIAS, Ritmo del cuerpo 1, 2 y 4). -->

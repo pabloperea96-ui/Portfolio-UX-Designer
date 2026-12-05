@@ -341,20 +341,29 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .cs-hero > .grid { width: 100%; }   /* en un flex en columna la retícula se encogería a su contenido */
 .cs-hero-title h1 { grid-column: 1 / -1; }
 @media (min-width: 768px) { .cs-hero { min-height: 80svh; } }
-@media (min-width: 1280px) { .cs-hero-title h1 { grid-column: 1 / span 8; } }
 
-/* ---------- Ficha del case study ----------
-   Hero → ficha: 48 / 64 / 96. En desktop arranca en la columna 4, la misma del cuerpo. */
-.cs-ficha { padding-top: 48px; }
-.cs-ficha .ficha { grid-column: 1 / -1; }
-@media (min-width: 768px) { .cs-ficha { padding-top: 64px; } }
+/* ---------- Ficha del case study, dentro del hero (Pablo, 2026-12-05) ----------
+   Abajo, en la misma fila que el nombre. Desktop: nombre en 1–6, ficha en 7–12 repartida en tres campos
+   de dos columnas cada uno (la ficha es una retícula de 3 con el mismo gutter, así cada campo cae justo en
+   2 columnas). Tablet: debajo del nombre, en 1–6. Móvil: apilada debajo del nombre.
+   Sobre la imagen no hay gris secundario: etiqueta y valor van en color/text/on-image y se distinguen por
+   tamaño (rol Ficha 12 contra Body 16). Sin token nuevo. */
+.cs-hero .ficha { grid-column: 1 / -1; margin-top: 24px; }
+.cs-hero .ficha dt, .cs-hero .ficha dd { color: var(--color-text-on-image); }
+@media (min-width: 768px) {
+  .cs-hero .ficha {
+    grid-column: 1 / span 6;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter);
+  }
+}
 @media (min-width: 1280px) {
-  .cs-ficha { padding-top: 96px; }
-  .cs-ficha .ficha { grid-column: 4 / -1; }
+  .cs-hero-title { align-items: end; }
+  .cs-hero-title h1 { grid-column: 1 / span 6; }
+  .cs-hero .ficha { grid-column: 7 / -1; margin-top: 0; }
 }
 
 /* ---------- Cuerpo ----------
-   Ficha → primera sección y entre secciones: el ritmo (96 / 128 / 160).
+   Hero → primera sección y entre secciones: el ritmo (96 / 128 / 160).
    Desktop: índice en las columnas 1–2, la 3 de aire, secciones en 4–12 (texto en 4–8, imágenes en 4–12).
    Antes eran 1–3 y 5–12 con el texto en 4 columnas: los párrafos quedaban en ~380 px y el texto al lado de
    las pantallas en ~280, demasiado angosto para un titular de 32. Los ítems del índice son cortos y caben en 2.
@@ -530,27 +539,13 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .body-image--steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Ledger: una mecánica contada como estado de cuenta, para la banda (REFERENCIAS, «Ritmo del cuerpo»).
-   Filas separadas por una línea fina, sin cajas, íconos ni numerales: etiqueta (rol Ficha) y frase (Body)
-   a la izquierda, monto a la derecha en rol Tesis. El mismo monto se repite y cambia de papel: así se
-   entiende «depósito = cupo» sin dibujo (Self, Wise, Stripe Capital). Por qué no un bento: es para
-   afirmaciones en paralelo y rompe el orden de una secuencia. Líneas y etiqueta en color/accent/text
-   mezclado al 55 % con el fondo, la receta de la línea del Link sobre el acento: sin token nuevo.
-   En móvil el monto baja debajo de la frase. */
-.ledger { --ledger-soft: color-mix(in oklch, var(--color-accent-text) 55%, var(--color-accent-bg)); }
-.ledger-row {
-  display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 4px;
-  padding-block: 24px;
-  border-top: 1px solid var(--ledger-soft);
-}
-.ledger-row:last-child { border-bottom: 1px solid var(--ledger-soft); }
-.ledger-label { font-size: 12px; line-height: 1.4; letter-spacing: var(--track-meta); color: var(--ledger-soft); }
-.ledger-amount { margin-top: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) {
-  .ledger-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gutter); }
-  .ledger-label, .ledger-text { grid-column: 1; }
-  .ledger-amount { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 0; text-align: right; }
-}
+/* Lista de pasos: la mecánica de la banda en cuatro frases en Body, separadas por una línea fina.
+   Sin etiquetas encima (serían eyebrows), sin numerales y sin montos sueltos: la cifra aparece una vez,
+   dentro de la primera frase (SECCIONES §8: la cifra nunca va suelta). Línea en color/accent/text
+   mezclado al 55 % con el fondo, la receta de la línea del Link sobre el acento: sin token nuevo. */
+.step-list { list-style: none; padding-left: 0; --step-line: color-mix(in oklch, var(--color-accent-text) 55%, var(--color-accent-bg)); }
+.step-list-item { padding-block: 20px; border-top: 1px solid var(--step-line); }
+.step-list-item:last-child { border-bottom: 1px solid var(--step-line); }
 
 /* Cierre: el titular y el texto cambian de lado (columnas 8–12 en desktop, desde la columna 3 en tablet),
    para que la última frase no caiga en la misma línea que todas. */

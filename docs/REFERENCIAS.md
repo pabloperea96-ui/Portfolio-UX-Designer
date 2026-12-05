@@ -97,12 +97,12 @@ El esqueleto de arriba no dice cómo componer un cuerpo largo lleno de pantallas
 **No tomar:** el cuerpo de 32 px de BforBank (rompe las columnas estrechas); las tiras que se mueven solas (Metalab, Pamidor); fotos de manos con el teléfono (Moneda): no hay foto real del producto y una de stock sería slop.
 
 **Explicar una mecánica en pasos (2026-12-05).** Para la banda de RappiCard se miraron fintechs que explican tarjetas garantizadas (Self, Discover, Capital One, Nu México, Stori, Mercado Pago, Apple Card) y sitios de producto con oficio (Stripe Capital, Wise, Apple, Linear, Ramp, Mercury, Arc, Vercel, Metalab). Las dos búsquedas coinciden:
-- **Una sola cifra que viaja por todos los pasos.** Self: límite de $200, gastas $150, pagas $150 y vuelves a tener $200. Stripe Capital explica el préstamo con un caso de $20.000. **Por qué:** el ejemplo demuestra la mecánica; el texto solo la nombra.
-- **Ledger tipográfico:** etiqueta a la izquierda, monto a la derecha, líneas finas, sin cajas (Self sobre banda oscura, Wise). **Por qué:** se lee como un estado de cuenta, que es lo que es el producto.
+- **Un ejemplo concreto con una cifra** (Self, Stripe Capital). **Por qué:** el ejemplo demuestra la mecánica; el texto solo la nombra. **En este portfolio:** la cifra aparece una sola vez y dentro de una frase ([SECCIONES §8](SECCIONES.md#cuerpo)); repetirla en cada paso es ruido (Pablo, 2026-12-05).
+- **Pasos separados por líneas finas, sin cajas** (Self, Wise, Stripe). **Por qué:** se lee de corrido y no se confunde con una grilla de beneficios.
 - **El último paso dice qué deja de ser verdad** (Stori: «para que el límite no dependa del dinero reservado»; Nu). **Por qué:** es el clímax natural de graduarse.
 - **Bento, no para pasos:** sirve para afirmaciones en paralelo y rompe el orden de una secuencia. El de Apple funciona porque cada tile hace una sola afirmación, cambia de tamaño y tiene fotografía detrás; las copias con tiles iguales son «métricas en tarjetas genéricas» ([Nunca](#nunca)).
 
-**No tomar:** ícono + título + línea gris en 3 columnas, repetido igual que los beneficios (Discover, Self); números en círculos o placas de color (Self, Capital One); carruseles que esconden pasos (Nu); pasos del trámite en vez de la mecánica (Mercado Pago); cifras sueltas sin relación entre sí (Stori). Sin numerales: Pablo los quitó del ledger (2026-12-05).
+**No tomar:** ícono + título + línea gris en 3 columnas, repetido igual que los beneficios (Discover, Self); números en círculos o placas de color (Self, Capital One); carruseles que esconden pasos (Nu); pasos del trámite en vez de la mecánica (Mercado Pago); cifras sueltas sin relación entre sí (Stori); una etiqueta pequeña encima de cada paso (es un eyebrow, [Nunca](#nunca)); una columna de montos sueltos; numerales.
 
 ### About — el momento humano
 **Par de colores propio + voz.** *(Mijo Bello, Pamidor)*
