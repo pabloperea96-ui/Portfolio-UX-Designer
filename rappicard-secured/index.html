@@ -47,7 +47,6 @@
         <nav class="index" aria-label="Sections">
           <ul>
             <li><a class="index-item link link--list" href="#overview">Overview</a></li>
-            <li><a class="index-item link link--list" href="#problem">Problem</a></li>
             <li><a class="index-item link link--list" href="#how-it-works">How it works</a></li>
             <li><a class="index-item link link--list" href="#onboarding">Onboarding</a></li>
             <li><a class="index-item link link--list" href="#life-cycle">Life cycle</a></li>
@@ -56,35 +55,37 @@
         </nav>
 
         <div class="cs-sections">
-          <!-- Overview: pregunta-titular + respuesta. -->
-          <section id="overview" class="body-section">
-            <h2 class="body-section-title role-thesis">How do you lend to people with no credit history?</h2>
+          <!-- Capa: el overview queda quieto y la banda azul lo cubre (DESIGN §5). El ancla va en la envoltura, que no se queda fija. -->
+          <div id="overview" class="cover">
+          <!-- Overview: el problema, la respuesta y el rol, en una sola jerarquía. -->
+          <section class="body-section">
+            <h2 class="body-section-title role-thesis">We were turning away 87% of applicants</h2>
             <div class="body-section-text">
-              <p>Without good credit, banks won't lend, and without a loan you can't build it. RappiCard Garantizada breaks that loop: cashback, no handling fee, and a deposit-backed limit.</p>
+              <p>More than 85,000 people got a no for having a poor credit history, or none. It's a loop: banks won't lend without it, and you can't build it without a loan.</p>
+              <p>RappiCard Garantizada breaks that loop: cashback, no handling fee, and a limit backed by a deposit.</p>
               <p>I designed its lifecycle, from activation to a deposit-free card, including an education module that helps people build or rebuild their credit score.</p>
             </div>
           </section>
 
-          <!-- Cifra estrella: la única cifra grande del case study (REFERENCIAS, Métricas). Sin imagen. -->
-          <!-- Capa: el problema queda quieto y la banda azul lo cubre (DESIGN §5). El ancla va en la envoltura, que no se queda fija. -->
-          <div id="problem" class="cover">
-          <section class="body-section body-section--star">
-            <h2 class="body-section-title role-thesis">We were turning away <span class="reveal">87%</span> of applicants</h2>
-            <div class="body-section-text">
-              <p>Every applicant with no credit history, or a poor one, got a no. That was more than 85,000 potential customers, and the business needed to reverse it fast.</p>
+          <!-- Banda a sangre en el acento (REFERENCIAS, Ritmo del cuerpo 3) con el diagrama de la mecánica: el depósito
+               dura hasta que se gradúa; el cupo sigue. La cifra aparece una vez, dentro de una frase. -->
+          <section id="how-it-works" class="body-section body-section--band">
+            <h2 class="body-section-title role-thesis">How RappiCard Garantizada works</h2>
+            <div class="mechanic">
+              <div class="mechanic-chart" role="img" aria-label="The deposit stays frozen while on-time payments add up, and then it is returned. The credit limit equals the deposit and continues after it is returned.">
+                <div class="mechanic-bar mechanic-bar--deposit">Deposit, frozen</div>
+                <div class="mechanic-label">Returned</div>
+                <div class="mechanic-bar mechanic-bar--limit">Credit limit</div>
+                <div class="mechanic-payments"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="mechanic-label">On-time payments</div>
+              </div>
+              <ol class="mechanic-steps">
+                <li>You deposit $500.000, and that becomes your credit limit. The money stays frozen as backing.</li>
+                <li>You use the card like any other and pay the bill every month. Each on-time payment builds credit history.</li>
+                <li>Once you have a record of paying on time, you get the deposit back and keep a card that no longer needs it.</li>
+              </ol>
             </div>
           </section>
-
-          <!-- Banda a sangre en el acento (REFERENCIAS, Ritmo del cuerpo 3): titular a todo el ancho del cuerpo y
-               dos párrafos lado a lado. Explica cómo funciona cualquier tarjeta garantizada; la cifra aparece una vez. -->
-          <section id="how-it-works" class="body-section body-section--band body-section--split">
-            <h2 class="body-section-title role-thesis">The deposit is the credit limit</h2>
-            <div class="body-section-text">
-              <p>Secured cards let banks lend to people they can't assess yet. The deposit covers the risk, and every on-time payment builds credit history.</p>
-              <p>You deposit $500.000 and get that much credit. The money stays frozen until you build a record of on-time payments, and then the bank returns it.</p>
-            </div>
-          </section>
-
           </div>
 
           <!-- Texto al lado y una pantalla grande, solo con el dispositivo (REFERENCIAS, Ritmo del cuerpo 2 y 4). Una imagen por sección. -->

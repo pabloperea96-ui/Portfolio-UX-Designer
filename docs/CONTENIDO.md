@@ -347,24 +347,22 @@ Para sumar una sección, copia un bloque de sección entero.
 - Estado: la primera tarjeta no ha salido; se terminan los desarrollos. Se puede mostrar todo, del onboarding al módulo de graduación.
 - Overview (Pablo, 2026-12-05): resume el proyecto entero y no repite las cifras de Problem. La primera frase contesta la pregunta-titular con el círculo vicioso (sin historial no hay crédito, sin crédito no hay historial) y la segunda dice que la tarjeta lo rompe (Pablo, 2026-12-05). Tarjeta para construir o fortalecer el historial; mismos beneficios que la Clásica (0 cuota de manejo, cashback), cupo respaldado por un depósito y módulo pedagógico. Su trabajo: la lógica del ciclo de vida, de la activación a ganar la Clásica con mejor puntaje.
 
-**Overview**
-- Pregunta-titular: ✎ How do you lend to people with no credit history?
-- Respuesta (dos párrafos): ✎ Without good credit, banks won't lend, and without a loan you can't build it. RappiCard Garantizada breaks that loop: cashback, no handling fee, and a deposit-backed limit.
+**Overview** *(une el overview y el problema: separados parecían dos textos desconectados. Pablo, 2026-12-06)*
+- Titular-tesis: ✎ We were turning away 87% of applicants
+- Texto (tres párrafos, todos en la misma jerarquía: problema → respuesta → rol):
+  ✎ More than 85,000 people got a no for having a poor credit history, or none. It's a loop: banks won't lend without it, and you can't build it without a loan.
+  ✎ RappiCard Garantizada breaks that loop: cashback, no handling fee, and a limit backed by a deposit.
   ✎ I designed its lifecycle, from activation to a deposit-free card, including an education module that helps people build or rebuild their credit score.
 - En el índice: ✎ Overview
 
-**1. El problema**
-- Titular-tesis: ✎ We were turning away 87% of applicants
-- Texto: ✎ Every applicant with no credit history, or a poor one, got a no. That was more than 85,000 potential customers, and the business needed to reverse it fast.
-- Imágenes: ⟨por escribir⟩
-- En el índice: ✎ Problem
-
 **2. Cómo funciona**
-- Titular-tesis: ✎ The deposit is the credit limit
-- Texto (dos párrafos lado a lado, Pablo 2026-12-05): ✎ Secured cards let banks lend to people they can't assess yet. The deposit covers the risk, and every on-time payment builds credit history.
-  ✎ You deposit $500.000 and get that much credit. The money stays frozen until you build a record of on-time payments, and then the bank returns it.
-- Imágenes: ninguna. Explica la mecánica de cualquier tarjeta garantizada, no las pantallas de RappiPay (Pablo, 2026-12-05). La cifra aparece una sola vez.
-- En el índice: ✎ How it works
+- Titular: ✎ How RappiCard Garantizada works *(pedido por Pablo, 2026-12-06)*
+- Diagrama: dos barras sobre el mismo tramo de tiempo. «Deposit, frozen» se corta donde dice «Returned»; «Credit limit» sigue hasta el borde. Debajo, una fila de puntos: «On-time payments». **Por qué:** se ve de un vistazo que el depósito es temporal y la tarjeta no; el texto solo decía poco.
+- Frases, una por columna:
+  ✎ You deposit $500.000, and that becomes your credit limit. The money stays frozen as backing.
+  ✎ You use the card like any other and pay the bill every month. Each on-time payment builds credit history.
+  ✎ Once you have a record of paying on time, you get the deposit back and keep a card that no longer needs it.
+- La cifra aparece una sola vez y dentro de una frase.
 - En el índice: ✎ How it works
 
 **3. Un solo flujo**

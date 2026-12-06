@@ -385,6 +385,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .body-section { --title-gap: 32px; --image-gap: 32px; }
 .body-section + .body-section { margin-top: var(--section); }
 .body-section-title, .body-section-text { max-width: var(--text-width); }
+.body-section-title { text-wrap: balance; }   /* sin una palabra sola en la segunda línea */
 .body-section-text { margin-top: var(--title-gap); }
 .body-section-text p + p { margin-top: 24px; }
 .body-section .body-image { margin-top: var(--image-gap); }
@@ -480,6 +481,29 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 @media (min-width: 1280px) {
   .body-section--band.body-section--side .body-section-head { position: static; }
 }
+
+/* Mecánica: un diagrama de dos barras sobre el mismo tramo de tiempo. La del depósito (contorno: está congelado) se
+   corta cuando hay suficientes pagos; la del cupo (llena) sigue hasta el borde de la ventana. Así se ve de un
+   vistazo que el depósito es temporal y la tarjeta no. Debajo, tres frases en las mismas tres columnas.
+   Las barras crecen en ancho al entrar, una vez, con motion/reveal (DESIGN §5). Sin tokens nuevos. */
+.mechanic { margin-top: var(--title-gap); --to-edge: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin)); }
+.mechanic-chart, .mechanic-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+.mechanic-chart { row-gap: 12px; align-items: center; line-height: 1.2; }
+.mechanic-bar { display: flex; align-items: center; height: 64px; padding-inline: 16px; }
+.mechanic-bar--deposit { grid-column: span 2; box-shadow: inset 0 0 0 1px currentColor; }
+.mechanic-bar--limit { grid-column: 1 / -1; margin-right: calc(-1 * var(--to-edge)); background: var(--color-accent-text); color: var(--color-accent-bg); }
+.mechanic-payments { grid-column: span 2; display: flex; justify-content: space-between; padding-block: 12px; }
+.mechanic-payments i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.mechanic-steps { list-style: none; margin: 32px 0 0; padding: 0; row-gap: 24px; }
+.mechanic-steps li { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .mechanic-bar { height: 96px; padding-inline: 24px; }
+  .mechanic-steps { margin-top: 48px; }
+  .mechanic-steps li { grid-column: auto; }
+}
+.js .mechanic .mechanic-bar { transition: clip-path var(--motion-reveal-duration) var(--motion-reveal-easing); clip-path: inset(0); }
+.js .mechanic .mechanic-bar--limit { transition-delay: 60ms; }
+.js .mechanic:not(.is-revealed) .mechanic-bar { clip-path: inset(0 100% 0 0); }
 
 /* Texto en dos columnas: titular y dos párrafos en las columnas 4–11; cada párrafo toma 4 columnas
    (4–7 y 8–11) separados solo por el gutter, así el titular se lee como el título de los dos.
@@ -700,7 +724,7 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
    El scroll mueve planos: uno se queda quieto y el siguiente le pasa por encima. Solo position: sticky y scroll
    nativo; nada aparece ni se desvanece. Cuatro usos: hero, proyectos de la home, problema → banda, y CTA.
    Lo que cubre lleva fondo opaco. Con movimiento reducido todo baja normal (abajo, al final). */
-.sheet { position: relative; z-index: 1; background: var(--color-bg); }
+.sheet { position: relative; z-index: 1; overflow-x: clip; background: var(--color-bg); }
 .under { position: sticky; bottom: 0; z-index: 0; }
 
 /* Hero: queda fijo y el cuerpo lo cubre. */
@@ -725,10 +749,11 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 }
 @media (min-width: 1280px) { .work { --card-h: calc(var(--section) + 37vw + 48px); } }
 
-/* Problema → banda: el problema se queda quieto y la banda, de una pantalla de alto, lo tapa entero. */
+/* Overview → banda: el overview se queda quieto y la banda, de una pantalla de alto, lo tapa entero. */
 .cover { margin-top: var(--section); }
 .cover + .body-section { margin-top: var(--section); }
-.cover > .body-section--star { position: sticky; top: 30svh; }
+.cover:first-child { margin-top: 0; }
+.cover > .body-section:first-child { position: sticky; top: 20svh; }
 .cover > .body-section--band { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 
 /* ---------- Movimiento reducido (DESIGN §5) ----------
@@ -740,8 +765,9 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
   .index,
   .index-item,
   .lifecycle, .lifecycle-timeline li, .lifecycle-slide,
-  .js .reveal { transition: none; }
+  .js .reveal, .js .mechanic .mechanic-bar { transition: none; }
   .js .reveal:not(.is-revealed) { opacity: 1; transform: none; }
-  .under, .cs-hero, .hero, .work .project, .cover > .body-section--star { position: relative; top: auto; bottom: auto; }
+  .js .mechanic:not(.is-revealed) .mechanic-bar { clip-path: inset(0); }
+  .under, .cs-hero, .hero, .work .project, .work .project, .cover > .body-section:first-child { top: auto; bottom: auto; }
   @view-transition { navigation: none; }   /* corte directo */
 }

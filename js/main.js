@@ -2,7 +2,7 @@
 // 1. La entrada (SECCIONES §5): el saludo dura lo que tarda la carga real, con techo de 4 s, y se salta con clic, tecla o scroll.
 // 2. Los vídeos de la lista y del cuerpo (SECCIONES §4 y §8): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
 // 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa algo que llega a la columna 1 (imagen a sangre, banda, secuencia).
-// 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
+// 4. El reveal (DESIGN §5): la cifra estrella sube y las barras de la mecánica crecen una sola vez, al entrar en pantalla con el 20% visible.
 // 5. El ciclo de vida: el scroll vertical mueve la historia de izquierda a derecha, con la línea de tiempo y el tono del fondo.
 // 6. Las capas (DESIGN §5): con el teclado, lo que recibe el foco nunca queda tapado por otra capa.
 
@@ -87,7 +87,7 @@
   }
 
   // ---- 4. Reveal ----
-  var reveals = document.querySelectorAll('.reveal');
+  var reveals = document.querySelectorAll('.reveal, .mechanic');
   if (reveals.length) {
     if (reduced || !canObserve) {
       reveals.forEach(function (el) { el.classList.add('is-revealed'); });
