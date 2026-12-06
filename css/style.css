@@ -484,28 +484,18 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .body-section--band.body-section--side .body-section-head { position: static; }
 }
 
-/* Mecánica: un diagrama de dos barras sobre el mismo tramo de tiempo. La del depósito (contorno: está congelado) se
-   corta cuando hay suficientes pagos; la del cupo (llena) sigue hasta el borde de la ventana. Así se ve de un
-   vistazo que el depósito es temporal y la tarjeta no. Debajo, tres frases en las mismas tres columnas.
-   Las barras crecen en ancho al entrar, una vez, con motion/reveal (DESIGN §5). Sin tokens nuevos. */
-.mechanic { margin-top: var(--title-gap); --to-edge: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin)); }
-.mechanic-chart, .mechanic-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
-.mechanic-chart { row-gap: 12px; align-items: center; line-height: 1.2; }
-.mechanic-bar { display: flex; align-items: center; height: 64px; padding-inline: 16px; }
-.mechanic-bar--deposit { grid-column: span 2; box-shadow: inset 0 0 0 1px currentColor; }
-.mechanic-bar--limit { grid-column: 1 / -1; margin-right: calc(-1 * var(--to-edge)); background: var(--color-accent-text); color: var(--color-accent-bg); }
-.mechanic-payments { grid-column: span 2; display: flex; justify-content: space-between; padding-block: 12px; }
-.mechanic-payments i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.mechanic-steps { list-style: none; margin: 32px 0 0; padding: 0; row-gap: 24px; }
-.mechanic-steps li { grid-column: 1 / -1; }
-@media (min-width: 768px) {
-  .mechanic-bar { height: 96px; padding-inline: 24px; }
-  .mechanic-steps { margin-top: 48px; }
-  .mechanic-steps li { grid-column: auto; }
+/* Tres párrafos (Cómo funciona): uno por columna en todo el ancho de 4–12; apilados en tablet y móvil. */
+@media (min-width: 1280px) {
+  .body-section--trio .body-section-text { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .body-section--trio .body-section-text p + p { margin-top: 0; }
 }
-.js .mechanic .mechanic-bar { transition: clip-path var(--motion-reveal-duration) var(--motion-reveal-easing); clip-path: inset(0); }
-.js .mechanic .mechanic-bar--limit { transition-delay: 60ms; }
-.js .mechanic:not(.is-revealed) .mechanic-bar { clip-path: inset(0 100% 0 0); }
+
+/* Overview: todo en rol Tesis, sin un texto más chico que otro, porque es lo más importante del case study
+   (Pablo, 2026-12-06). Dos columnas en desktop; en tablet y móvil, una. */
+.body-section--lead { display: grid; gap: 32px 48px; text-wrap: pretty; }
+.body-section--lead h2 { font: inherit; letter-spacing: inherit; }
+.body-section--lead > div > * + * { margin-top: 32px; }
+@media (min-width: 1280px) { .body-section--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Texto en dos columnas: titular y dos párrafos en las columnas 4–11; cada párrafo toma 4 columnas
    (4–7 y 8–11) separados solo por el gutter, así el titular se lee como el título de los dos.
@@ -751,12 +741,14 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 }
 @media (min-width: 1280px) { .work { --card-h: calc(var(--section) + 37vw + 48px); } }
 
-/* Overview → banda: el overview se queda quieto y la banda, de una pantalla de alto, lo tapa entero. */
+/* Overview → banda: el overview se queda quieto y la banda, más alta que él, lo tapa entero.
+   En móvil no: el overview puede ser más alto que la pantalla y la banda taparía el final antes de leerlo. */
 .cover { margin-top: var(--section); }
 .cover + .body-section { margin-top: var(--section); }
 .cover:first-child { margin-top: 0; }
-.cover > .body-section:first-child { position: sticky; top: 20svh; }
-.cover > .body-section--band { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 768px) { .cover > .body-section:first-child { position: sticky; top: 20svh; } }
+@media (min-width: 768px) { .cover > .body-section--band { min-height: 70svh; } }
+.cover > .body-section--band { display: flex; flex-direction: column; justify-content: center; }
 
 /* ---------- Movimiento reducido (DESIGN §5) ----------
    Todo aparece en su estado final. La línea del Link aparece completa, sin dibujarse. */
@@ -767,9 +759,8 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
   .index,
   .index-item,
   .lifecycle, .lifecycle-timeline li, .lifecycle-slide,
-  .js .reveal, .js .mechanic .mechanic-bar { transition: none; }
+  .js .reveal { transition: none; }
   .js .reveal:not(.is-revealed) { opacity: 1; transform: none; }
-  .js .mechanic:not(.is-revealed) .mechanic-bar { clip-path: inset(0); }
   .under, .cs-hero, .hero, .work .project, .work .project, .cover > .body-section:first-child { top: auto; bottom: auto; }
   @view-transition { navigation: none; }   /* corte directo */
 }

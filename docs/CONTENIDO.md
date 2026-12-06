@@ -348,17 +348,18 @@ Para sumar una sección, copia un bloque de sección entero.
 - Overview (Pablo, 2026-12-05): resume el proyecto entero y no repite las cifras de Problem. La primera frase contesta la pregunta-titular con el círculo vicioso (sin historial no hay crédito, sin crédito no hay historial) y la segunda dice que la tarjeta lo rompe (Pablo, 2026-12-05). Tarjeta para construir o fortalecer el historial; mismos beneficios que la Clásica (0 cuota de manejo, cashback), cupo respaldado por un depósito y módulo pedagógico. Su trabajo: la lógica del ciclo de vida, de la activación a ganar la Clásica con mejor puntaje.
 
 **Overview** *(une el overview y el problema: separados parecían dos textos desconectados. Pablo, 2026-12-06)*
-- Titular-tesis: ✎ We were turning away 87% of applicants
-- Texto (tres párrafos, todos en la misma jerarquía: problema → respuesta → rol):
-  ✎ More than 85,000 people got a no for having a poor credit history, or none. It's a loop: banks won't lend without it, and you can't build it without a loan.
+- Todo en rol Tesis y en dos columnas: es lo más importante del case study (Pablo, 2026-12-06).
+- Columna izquierda, el problema:
+  ✎ We were turning away 87% of applicants.
+  ✎ That's over 85,000 people stuck in a loop: no loan without credit history, and no history without a loan.
+- Columna derecha, la respuesta y el rol:
   ✎ RappiCard Garantizada breaks that loop: cashback, no handling fee, and a limit backed by a deposit.
-  ✎ I designed its lifecycle, from activation to a deposit-free card, including an education module that helps people build or rebuild their credit score.
+  ✎ I designed its lifecycle, from activation to deposit-free, with a module to learn how to build or rebuild credit.
 - En el índice: ✎ Overview
 
 **2. Cómo funciona**
 - Titular: ✎ How RappiCard Garantizada works *(pedido por Pablo, 2026-12-06)*
-- Diagrama: dos barras sobre el mismo tramo de tiempo. «Deposit, frozen» se corta donde dice «Returned»; «Credit limit» sigue hasta el borde. Debajo, una fila de puntos: «On-time payments». **Por qué:** se ve de un vistazo que el depósito es temporal y la tarjeta no; el texto solo decía poco.
-- Frases, una por columna:
+- Tres párrafos, uno por columna y sin diagrama: explican mejor y dejan limpia la sección (Pablo, 2026-12-06):
   ✎ You deposit $500.000, and that becomes your credit limit. The money stays frozen as backing.
   ✎ You use the card like any other and pay the bill every month. Each on-time payment builds credit history.
   ✎ Once you have a record of paying on time, you get the deposit back and keep a card that no longer needs it.

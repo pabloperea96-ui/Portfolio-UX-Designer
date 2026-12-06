@@ -87,7 +87,7 @@
   }
 
   // ---- 4. Reveal ----
-  var reveals = document.querySelectorAll('.reveal, .mechanic');
+  var reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
     if (reduced || !canObserve) {
       reveals.forEach(function (el) { el.classList.add('is-revealed'); });

@@ -371,7 +371,7 @@ El scroll mueve **planos**: uno se queda quieto y el siguiente le pasa por encim
 | Hero del case study | El hero | El cuerpo |
 | Hero de la home | La frase | La lista de proyectos |
 | Lista de proyectos (desktop y móvil) | Cada proyecto, de una pantalla de alto, con una línea de `color/border/subtle` como borde | El siguiente |
-| RappiCard, overview → cómo funciona | El overview | La banda del acento, de una pantalla de alto |
+| RappiCard, overview → cómo funciona (desktop y tablet) | El overview | La banda del acento, de 70% de la pantalla |
 | Final de toda página | El CTA, debajo | Nada: la página se levanta y lo descubre |
 
 - **Nada aparece ni se desvanece**: siguen fuera las entradas decorativas.
