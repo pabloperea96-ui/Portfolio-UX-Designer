@@ -571,9 +571,8 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 @media (min-width: 768px) { .js .lifecycle-stage { gap: 64px; } }
 
-/* Línea de tiempo: cuatro momentos repartidos en el ancho del cuerpo (en móvil, más juntos a la izquierda para
-   que «Month 8» y «Month 12» no se monten); la línea gruesa avanza con la historia
-   (--progress, del JS). En desktop los nombres van en rol Tesis para que se lean de lejos; en tablet, a 16 en Medium para que quepan. */
+/* Línea de tiempo: tres momentos (meses 0–7, mes 8, mes 12) repartidos en el ancho del cuerpo; la línea gruesa avanza con la historia
+   (--progress, del JS). En desktop los nombres van en rol Tesis para que se lean de lejos; en tablet, a 16 en Medium. */
 .lifecycle-timeline {
   position: relative; list-style: none; margin: 0 var(--bleed-right) 0 0; padding: 0;
   height: calc(24px + 1.2em);
@@ -595,15 +594,10 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; z-index: 1;
   background: var(--tone-bg); box-shadow: inset 0 0 0 1px currentColor;
 }
-.lifecycle-timeline li:nth-child(1) { left: 0; }
-.lifecycle-timeline li:nth-child(2) { left: 30%; }
-.lifecycle-timeline li:nth-child(3) { left: 58%; }
-@media (min-width: 768px) {
-  .lifecycle-timeline li:nth-child(2) { left: 33.333%; }
-  .lifecycle-timeline li:nth-child(3) { left: 66.667%; }
-}
-.lifecycle-timeline li:nth-child(4) { right: 0; text-align: right; }
-.lifecycle-timeline li:nth-child(4)::before { left: auto; right: 0; }
+.lifecycle-timeline li:first-child { left: 0; }
+.lifecycle-timeline li:nth-child(2) { left: 50%; }
+.lifecycle-timeline li:last-child { right: 0; text-align: right; }
+.lifecycle-timeline li:last-child::before { left: auto; right: 0; }
 .lifecycle-timeline li.is-reached::before { background: currentColor; }
 .lifecycle-timeline li[aria-current="step"] { color: var(--tl-current); }
 
@@ -622,6 +616,11 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 .lifecycle-intro { flex-basis: var(--intro-w); align-self: center; }
 .lifecycle-intro .body-section-title { max-width: none; }
 .lifecycle-intro p { margin-top: var(--title-gap); }
+
+/* Par: dos capturas de móvil lado a lado, solo con el dispositivo. Para un extra que se cuenta con dos estados
+   (la mora, fuera de la línea de tiempo del ciclo de vida). */
+.body-image--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin: var(--image-gap) 0 0; max-width: 560px; }
+@media (min-width: 1280px) { .body-section--side > .body-image--pair { margin-top: 0; } }
 
 /* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, 4 en fila
    en el ancho del cuerpo (4–12). En tablet y móvil, de 2 en 2. */

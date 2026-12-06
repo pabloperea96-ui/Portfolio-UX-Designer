@@ -99,8 +99,7 @@
           <section id="life-cycle" class="body-section lifecycle" data-tone="surface">
             <div class="lifecycle-stage">
               <ol class="lifecycle-timeline" aria-label="Card timeline">
-                <li data-moment="m0">Months 0–8</li>
-                <li data-moment="late">Any month</li>
+                <li data-moment="m0">Months 0–7</li>
                 <li data-moment="m8">Month 8</li>
                 <li data-moment="m12">Month 12</li>
               </ol>
@@ -108,10 +107,6 @@
                 <li class="lifecycle-slide lifecycle-intro" data-moment="m0" data-tone="surface">
                   <h2 class="body-section-title role-thesis">Cardholders always knew how their credit was doing</h2>
                   <p>Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.</p>
-                </li>
-                <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
-                  <figure><div class="device"><img src="/images/rappicard-secured/learning-review.png" alt="Credit module: how close the cardholder is to unlocking benefits, and what they get at the goal" width="375" height="812" loading="lazy" /></div></figure>
-                  <p>From the first month, the app shows how close they are to the goal and what they get when they reach it.</p>
                 </li>
                 <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
                   <figure><div class="device"><img src="/images/rappicard-secured/learning-ideas.png" alt="Ideas to use your card: make it your main card in Rappi, pay utility bills with it, add it to your subscriptions" width="375" height="812" loading="lazy" /></div></figure>
@@ -129,17 +124,9 @@
                   <figure><div class="device"><img src="/images/rappicard-secured/learning-faq.png" alt="Frequently asked questions, from why the deposit exists to when it comes back" width="375" height="812" loading="lazy" /></div></figure>
                   <p>Answers to what people ask most, from why the deposit exists to when they get it back.</p>
                 </li>
-                <li class="lifecycle-slide" data-moment="late" data-tone="surface">
-                  <figure><div class="device"><img src="/images/rappicard-secured/late-payment.png" alt="You are past due: pay your debt to get back on track, and how being past due affects your score and your card" width="375" height="812" loading="lazy" /></div></figure>
-                  <p>If a payment is late, the module turns into a warning: what it does to their score and their card, and a button to pay.</p>
-                </li>
-                <li class="lifecycle-slide" data-moment="late" data-tone="surface">
-                  <figure><div class="device"><img src="/images/rappicard-secured/late-payment-last-notice.png" alt="Your card will be canceled soon: what happens if you don't pay, including the deposit covering the debt" width="375" height="812" loading="lazy" /></div></figure>
-                  <p>Before the card is canceled, a last notice says what happens next, including the only case where the deposit is used.</p>
-                </li>
                 <li class="lifecycle-slide" data-moment="m8" data-tone="accent">
-                  <figure><div class="device"><img src="/images/rappicard-secured/graduation-wallet.png" alt="The card home with a new notice: we reviewed your credit score, see how you did" width="375" height="812" loading="lazy" /></div></figure>
-                  <p>RappiPay built its own risk engine for the card. It checks each cardholder with the credit bureaus and tells them how they're doing, and those on track have better odds of moving up.</p>
+                  <figure><div class="device"><img src="/images/rappicard-secured/learning-review.png" alt="Review result: how close the cardholder is to unlocking benefits, and what they get at the goal" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>RappiPay built its own risk engine for the card. It checks each cardholder with the credit bureaus, and the result shows how close they are to the goal and what they get when they reach it. Those on track have better odds of moving up.</p>
                 </li>
                 <li class="lifecycle-slide" data-moment="m12" data-tone="bg">
                   <figure><div class="device"><img src="/images/rappicard-secured/graduation-offer.png" alt="The cardholder earned a new RappiCard, with the benefits they unlock" width="375" height="812" loading="lazy" /></div></figure>
@@ -147,6 +134,20 @@
                 </li>
               </ol>
             </div>
+          </section>
+
+          <!-- Fuera de la línea de tiempo: solo si la persona cae en mora. Texto al lado y las dos pantallas en par. -->
+          <section id="late-payment" class="body-section body-section--side">
+            <div class="body-section-head">
+              <h2 class="body-section-title role-thesis">Falling behind came with a clear warning</h2>
+              <div class="body-section-text">
+                <p>If a cardholder misses a payment, the module turns into a warning about what being past due does to their credit history and their card. Before the card is canceled, a last notice explains what happens next, including the only case where the deposit is used.</p>
+              </div>
+            </div>
+            <figure class="body-image body-image--pair">
+              <div class="device"><img src="/images/rappicard-secured/late-payment.png" alt="You are past due: pay your debt to get back on track, and how being past due affects your score and your card" width="375" height="812" loading="lazy" /></div>
+              <div class="device"><img src="/images/rappicard-secured/late-payment-last-notice.png" alt="Your card will be canceled soon: what happens if you don't pay, including the deposit covering the debt" width="375" height="812" loading="lazy" /></div>
+            </figure>
           </section>
 
           <!-- Cierre: la frase cambia de lado (REFERENCIAS, Ritmo del cuerpo 6). -->
