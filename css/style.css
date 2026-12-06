@@ -537,8 +537,11 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
    Sin JS no hay escenario fijo: la fila se desplaza a mano. */
 .lifecycle {
   --tone-bg: var(--color-surface);
-  --device-h: min(52svh, 520px);
-  --slide-w: 260px;
+  /* La pantalla toma todo el alto que sobra en la ventana: 100svh menos el aire de arriba y abajo (48), la línea de
+     tiempo con su aire (--tl-space), el aire de la frase (16) y 4 renglones, el máximo de cada frase (CONTENIDO §4.4). */
+  --tl-space: 74px;
+  --device-h: clamp(240px, calc(100svh - 64px - var(--tl-space) - 4lh), 840px);
+  --slide-w: min(300px, calc(100vw - 2 * var(--margin)));
   --slide-gap: 32px;
   --intro-w: min(327px, calc(100vw - 2 * var(--margin) - 32px));
   background: var(--tone-bg);
@@ -549,10 +552,10 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
               color var(--motion-reveal-duration) var(--motion-reveal-easing);
 }
 @media (min-width: 768px) {
-  .lifecycle { --device-h: min(56svh, 560px); --slide-w: 320px; --slide-gap: 64px; --intro-w: calc(5 * var(--col) + 4 * var(--gutter)); }
+  .lifecycle { --tl-space: 84px; --slide-w: max(360px, calc(var(--device-h) * 9 / 19.5)); --slide-gap: 64px; --intro-w: calc(5 * var(--col) + 4 * var(--gutter)); }
 }
 @media (min-width: 1280px) {
-  .lifecycle { --slide-gap: 80px; --intro-w: calc(4 * var(--col) + 3 * var(--gutter)); }
+  .lifecycle { --tl-space: 96px; --slide-gap: 80px; --intro-w: calc(4 * var(--col) + 3 * var(--gutter)); }
 }
 .lifecycle[data-tone="accent"] {
   --tone-bg: var(--color-accent-bg);
@@ -566,10 +569,10 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 /* El escenario sale por la derecha hasta el borde de la ventana y recorta por la izquierda en la columna 4. */
 .lifecycle-stage { margin-right: calc(-1 * var(--bleed-right)); overflow: hidden; padding-block: 64px; }
 .js .lifecycle-stage {
-  position: sticky; top: 0; height: 100svh; padding-block: 32px;
-  display: flex; flex-direction: column; justify-content: center; gap: 48px;
+  position: sticky; top: 0; height: 100svh; padding-block: 24px;
+  display: flex; flex-direction: column; justify-content: center; gap: 32px;
 }
-@media (min-width: 768px) { .js .lifecycle-stage { gap: 64px; } }
+@media (min-width: 768px) { .js .lifecycle-stage { gap: 40px; } }
 
 /* Línea de tiempo: tres momentos (meses 0–7, mes 8, mes 12) repartidos en el ancho del cuerpo; la línea gruesa avanza con la historia
    (--progress, del JS). En desktop los nombres van en rol Tesis para que se lean de lejos; en tablet, a 16 en Medium. */
@@ -612,7 +615,7 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 .lifecycle-slide figure { margin: 0; }
 .lifecycle-slide .device { width: calc(var(--device-h) * 9 / 19.5); height: var(--device-h); }
 .lifecycle-slide .device img { height: 100%; }
-.lifecycle-slide p { margin: 24px 0 0; }
+.lifecycle-slide p { margin: 16px 0 0; }
 .lifecycle-intro { flex-basis: var(--intro-w); align-self: center; }
 .lifecycle-intro .body-section-title { max-width: none; }
 .lifecycle-intro p { margin-top: var(--title-gap); }
