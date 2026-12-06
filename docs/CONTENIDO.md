@@ -357,7 +357,7 @@ Para sumar una sección, copia un bloque de sección entero.
 **2. Cómo funciona**
 - Titular: ✎ How RappiCard Garantizada works *(pedido por Pablo, 2026-12-06)*, en rol Hero y, en desktop, del ancho de los tres párrafos
 - Tres párrafos, uno por columna y sin diagrama: explican mejor y dejan limpia la sección (Pablo, 2026-12-06):
-  ✎ You deposit between COP 500,000 and 3,000,000, which becomes your credit limit and stays frozen as backing.
+  ✎ You deposit COP 500,000 to 3,000,000 as your credit limit. It stays frozen as backup in case you don't pay your debt.
   ✎ You use the card like any other and pay the bill every month. Each on-time payment builds credit history.
   ✎ Once you have a record of paying on time, you get the deposit back and keep a card that no longer needs it.
 - El depósito va de 500.000 a 3.000.000 COP (Pablo, 2026-12-06). El rango aparece una sola vez y dentro de una frase.
