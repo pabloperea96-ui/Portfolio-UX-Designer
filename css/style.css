@@ -557,7 +557,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 /* Ciclo de vida: un escenario fijo de una pantalla de alto, centrado. El scroll vertical mueve la historia de
    izquierda a derecha: cada pantalla es un momento y la actual queda encendida (las demás al 35%). Arriba, la línea de
    tiempo horizontal avanza con la historia. El fondo, a sangre, cambia de tono con el momento: color/surface, el acento
-   en la evaluación y color/bg en la graduación. Las pantallas van solo con el dispositivo, sin marco detrás.
+   desde la evaluación (mes 8) hasta la graduación. Las pantallas van solo con el dispositivo, sin marco detrás.
    Lo que se mueve cuenta algo: en qué momento de la tarjeta estás (REFERENCIAS, Movimiento). Scroll nativo.
    Sin JS no hay escenario fijo: la fila se desplaza a mano. */
 .lifecycle {
@@ -589,7 +589,6 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   --color-focus: var(--color-accent-text);
   color: var(--color-accent-text);
 }
-.lifecycle[data-tone="bg"] { --tone-bg: var(--color-bg); }
 
 /* El escenario sale por la derecha hasta el borde de la ventana y recorta por la izquierda en la columna 4. */
 .lifecycle-stage { margin-right: calc(-1 * var(--bleed-right)); overflow: hidden; padding-block: 64px; }
