@@ -3,6 +3,7 @@
 // 2. Los vídeos de la lista y del cuerpo (SECCIONES §4 y §8): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
 // 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa algo que llega a la columna 1 (imagen a sangre, banda, secuencia).
 // 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
+// 5. La tira de pantallas: las flechas avanzan una pantalla; se apagan en los extremos y se ocultan si no hay nada que desplazar.
 
 (function () {
   var html = document.documentElement;
@@ -99,4 +100,32 @@
       reveals.forEach(function (el) { once.observe(el); });
     }
   }
+
+  // ---- 5. Tira ----
+  document.querySelectorAll('.strip').forEach(function (strip) {
+    var track = strip.querySelector('.body-image--strip');
+    var controls = strip.querySelector('.strip-controls');
+    var prev = strip.querySelector('[data-step="-1"]');
+    var next = strip.querySelector('[data-step="1"]');
+    if (!track || !controls) return;
+    function stepSize() {
+      var item = track.querySelector('.body-image-item');
+      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
+    }
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 1;
+      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 1));
+    }
+    [prev, next].forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.getAttribute('aria-disabled') === 'true') return;
+        track.scrollBy({ left: Number(btn.dataset.step) * stepSize(), behavior: reduced ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 })();

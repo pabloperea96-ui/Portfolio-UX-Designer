@@ -464,14 +464,6 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .body-section--side .body-section-title, .body-section--side .body-section-text { max-width: none; }
   .body-section--side > .body-image { grid-column: 5 / -1; margin-top: 0; }
 }
-/* Con la imagen a la izquierda (--flip): la frase cambia de lado entre secciones seguidas de Texto al lado
-   (REFERENCIAS, Ritmo del cuerpo 6). Imagen en 1–5 de las 9 columnas, texto en 6–9. En tablet y móvil,
-   el orden de siempre: texto y luego imagen. */
-@media (min-width: 1280px) {
-  .body-section--flip > .body-image { grid-column: 1 / span 5; grid-row: 1; }
-  .body-section--flip .body-section-head { grid-column: 6 / -1; grid-row: 1; }
-}
-
 /* Banda: fondo del acento de borde a borde de la ventana (sombra + recorte, sin envolver en otro div).
    El contenido sigue en 4–12, como Texto al lado. En desktop el fondo pasa por debajo del índice, que va
    encima y cambia de color mientras está sobre la banda (ver Índice). */
@@ -537,19 +529,48 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   background: var(--color-text);
 }
 
-/* Tira: todas las pantallas de un tema en una fila que sale por la derecha hasta el borde de la ventana.
-   Scroll a mano con imán; no se mueve sola (REFERENCIAS, Movimiento). */
+/* Banda clara: como la Banda, pero en color/surface y con el texto en su color de siempre. Para un bloque de
+   producto que se enseña con varias pantallas grandes; los marcos pasan a color/bg para no perderse en el fondo. */
+.body-section--surface {
+  padding-block: 64px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 100vmax var(--color-surface);
+  clip-path: inset(0 -100vmax);
+}
+@media (min-width: 768px) { .body-section--surface { padding-block: 96px; } }
+
+/* Tira: las pantallas de un tema en una fila que sale por la derecha hasta el borde de la ventana, cada una en
+   su marco y con su frase debajo. Scroll a mano con imán y dos flechas; no se mueve sola (REFERENCIAS,
+   Movimiento). La pantalla siguiente se asoma cortada: así se ve que hay más sin decirlo.
+   Ancho de cada pantalla: casi todo el ancho en móvil, 4 de 8 columnas en tablet, 5 de 9 en desktop (546 a 1440). */
 .cs-body { --bleed-right: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin)); }
+.strip { margin-top: var(--image-gap); }
 .body-image--strip {
+  --item: calc(100% - 48px);
   display: flex; gap: var(--gutter);
   margin-right: calc(-1 * var(--bleed-right));
   padding-right: var(--bleed-right);
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
-.body-image--strip .body-image-media { flex: 0 0 160px; scroll-snap-align: start; }
-.body-image--strip .body-image-media img { aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
-@media (min-width: 768px) { .body-image--strip .body-image-media { flex-basis: 220px; } }
-@media (min-width: 1280px) { .body-image--strip .body-image-media { flex-basis: 260px; } }
+.body-image--strip::-webkit-scrollbar { display: none; }
+.body-image--strip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (min-width: 768px) { .body-image--strip { --item: calc(4 * var(--col) + 3 * var(--gutter)); } }
+@media (min-width: 1280px) { .body-image--strip { --item: calc(5 * var(--col) + 4 * var(--gutter)); } }
+.body-image-item { flex: 0 0 var(--item); scroll-snap-align: start; }
+.body-image--strip .body-image-media { aspect-ratio: 4 / 5; background: var(--color-bg); }
+.body-image--strip .device { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); height: 88%; aspect-ratio: 9 / 19.5; }
+.body-image--strip .device img { height: 100%; }
+/* La frase va en Body y en primario: aquí describe lo que hace la pantalla, no es un pie de foto. */
+.body-image--strip figcaption { margin-top: 16px; max-width: 432px; font-size: inherit; line-height: inherit; letter-spacing: inherit; color: var(--color-text); }
+.strip-controls { display: flex; gap: 8px; margin-top: 32px; }
+.strip-controls[hidden] { display: none; }
+.strip-button {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid var(--color-text); background: transparent; color: var(--color-text);
+  font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.strip-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.strip-button[aria-disabled="true"] { border-color: var(--color-border-subtle); color: var(--color-text-secondary); cursor: default; }
 
 /* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, 4 en fila
    en el ancho del cuerpo (4–12). En tablet y móvil, de 2 en 2. */

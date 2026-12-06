@@ -372,10 +372,14 @@ Para sumar una sección, copia un bloque de sección entero.
 - Imágenes: una sola, el checkpoint de progreso (Checkpoint 5:53846, archivo rRlsUDjqk5o09MN0Kn5nGu): muestra la RappiCuenta activada dentro del mismo recorrido que la tarjeta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Onboarding
 
-**4. El módulo de graduación**
-- Titular-tesis: ✎ Credit education deep enough to matter, broad enough for everyone
-- Texto: ✎ Credit education in competing apps tends to stay basic. We designed a module that goes further into how credit works and what it takes to graduate, and kept it general enough for the wide range of people who apply.
-- Imágenes: una sola, el módulo de crédito con lo cerca que está la persona de desbloquear beneficios (2007:61226): muestra el aprendizaje ligado a una meta concreta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
+**4. El módulo de graduación** *(nombre interno de RappiPay; las personas nunca lo vieron así, por eso el texto no dice «graduate»)*
+- Titular-tesis: ✎ Cardholders always knew how their credit was doing
+- Texto: ✎ Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.
+- Por qué: los otros bancos no le dicen a la persona si va bien o mal, ni le dan consejos o ideas para usar la tarjeta; RappiPay sí, y eso es lo que la sección tiene que enseñar (Pablo, 2026-12-06).
+- Imágenes: tres, en una tira con scroll a mano sobre una banda clara (la excepción a «una por sección», porque el módulo hace tres cosas a la vez; Pablo, 2026-12-06). Cada una con su frase debajo:
+  1. learning-review (2007:61226) · «At each review, the app tells them whether their score is on track or needs more work, and what they get at the goal.»
+  2. learning-score (2007:61233) · «Tips in plain words: the habits that help their score and the ones that hurt it.»
+  3. learning-ideas (2007:61231) · «Everyday ideas to use the card, like paying utilities or subscriptions with it, so on-time payments add up.»
 - En el índice: ✎ Learning
 
 **5. La graduación**
