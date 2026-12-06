@@ -360,11 +360,30 @@ El **nombre del proyecto viaja** desde la lista hasta el titular del case study,
 
 **Por qué (Pablo, 2026-10-11):** es lo que le gustó de Atmar (anotado en EXTRACCIONES, no en REFERENCIAS). Cumple la regla porque cuenta algo: «entraste a este proyecto». Un fundido de página completa no contaría nada.
 
+### Capas
+
+El scroll mueve **planos**: uno se queda quieto y el siguiente le pasa por encima. Es `position: sticky` con scroll nativo: sin librería, sin duración ni curva, porque el ritmo lo pone quien baja.
+
+| Dónde | Qué queda quieto | Qué lo cubre |
+|---|---|---|
+| Hero del case study | El hero | El cuerpo |
+| Hero de la home | La frase | La lista de proyectos |
+| Lista de proyectos (desktop y móvil) | Cada proyecto, de una pantalla de alto, con una línea de `color/border/subtle` como borde | El siguiente |
+| RappiCard, problema → cómo funciona | La cifra | La banda del acento, de una pantalla de alto |
+| Final de toda página | El CTA, debajo | Nada: la página se levanta y lo descubre |
+
+- **Nada aparece ni se desvanece**: siguen fuera las entradas decorativas.
+- **En tablet no hay cartas:** el bloque mide un tercio de la pantalla y quedaría un hueco.
+- **Teclado:** lo que recibe el foco nunca queda tapado por otra capa (`js/main.js`, bloque 6).
+
+**Por qué (Pablo, 2026-12-06):** fuera del ciclo de vida de RappiCard, todo subía a la misma velocidad y en un solo plano, y se sentía plano. De Araújo (Moneda) se toma el hero fijo que el cuerpo cubre. No se toman sus saltos de página por scroll (te sacan del case study sin pedirlo) ni los títulos palabra por palabra de Hayler (decoración).
+
 ### Movimiento reducido (`prefers-reduced-motion`)
 
 | Qué | Comportamiento |
 |---|---|
 | Reveal | Aparece en su estado final, sin animar |
+| Capas | Nada queda fijo: la página baja normal |
 | Transición lista → case study | Corte directo |
 | Hover del Link | La línea aparece completa, sin dibujarse: dibujarla es movimiento |
 | Simulación del agente | No corre sola: avanza con un link «Next step» |

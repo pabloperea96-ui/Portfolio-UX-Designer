@@ -21,6 +21,8 @@
   </head>
 
   <body>
+    <!-- Hoja: todo menos el CTA. Al final se levanta y lo descubre (DESIGN §5, Capas). -->
+    <div class="sheet">
     <header class="nav grid">
       <a class="nav-name link link--list" href="/">
         <span class="nav-name-full">Pablo Perea Bohórquez</span>
@@ -82,8 +84,8 @@
       </section>
     </main>
 
-    <!-- About y CTA comparten un solo tramo sobre el acento: «quién soy → escríbeme». -->
-    <div class="accent">
+    <!-- About y CTA comparten un solo tramo sobre el acento: «quién soy → escríbeme». El About va en la hoja y el CTA, debajo. -->
+    <div class="accent accent--about">
       <section id="about" class="about grid" aria-label="About">
         <p class="about-lead role-hero">In January 2026 I was laid off. Months later I was designing the AI my team works with.</p>
         <div class="about-bio">
@@ -99,7 +101,13 @@
         </ul>
       </section>
 
-      <footer id="contact" class="cta grid">
+    </div>
+    </div>
+
+    <!-- CTA: el footer global. Espera debajo de la hoja. El ancla va antes: el CTA queda fijo y un ancla sobre algo fijo no desplaza. -->
+    <div id="contact"></div>
+    <div class="accent under">
+      <footer class="cta grid">
         <a class="cta-phrase link link--text role-cta" href="mailto:pabloperea96@gmail.com">Let's talk.</a>
         <p class="cta-contact">
           <a class="link link--list" href="mailto:pabloperea96@gmail.com">pabloperea96@gmail.com</a>

@@ -4,6 +4,7 @@
 // 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa algo que llega a la columna 1 (imagen a sangre, banda, secuencia).
 // 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
 // 5. El ciclo de vida: el scroll vertical mueve la historia de izquierda a derecha, con la línea de tiempo y el tono del fondo.
+// 6. Las capas (DESIGN §5): con el teclado, lo que recibe el foco nunca queda tapado por otra capa.
 
 (function () {
   var html = document.documentElement;
@@ -169,4 +170,16 @@
     window.addEventListener('load', function () { layout(); frame(); });
     layout(); frame();
   }
+
+  // ---- 6. Capas ----
+  // Algo fijo siempre está «en pantalla» para el navegador, aunque otra capa lo tape: al llegar con Tab no desplaza.
+  document.addEventListener('focusin', function (e) {
+    if (reduced || !e.target.matches(':focus-visible')) return;
+    if (e.target.closest('.under')) window.scrollTo(0, html.scrollHeight);
+    var card = e.target.closest('.work .project');
+    if (!card || getComputedStyle(card).position !== 'sticky') return;
+    var y = card.parentNode.getBoundingClientRect().top + window.scrollY;
+    for (var c = card.previousElementSibling; c; c = c.previousElementSibling) y += c.offsetHeight;
+    window.scrollTo(0, y);
+  });
 })();

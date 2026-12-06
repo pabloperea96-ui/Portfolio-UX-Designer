@@ -682,6 +682,9 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
    Cuerpo → bloque: el ritmo. Después, el CTA sobre el acento (otra vez el ritmo, en .accent). */
 .cs-next { margin-top: var(--section); }
 .accent > .cta:first-child { margin-top: 0; }
+.accent.under { margin-top: 0; }
+.accent--about { margin-top: 0; }   /* el aire de arriba lo pone la última carta */
+.sheet:has(.accent--about) ~ .under { padding-top: 0; }   /* mismo color: el aire entre About y CTA es uno solo y va en la hoja, para que la frase no salga pegada a la bio */
 
 /* ---------- Transición de la lista al case study (DESIGN §5) ----------
    El nombre del proyecto viaja: el mismo view-transition-name en la lista y en el titular.
@@ -692,6 +695,41 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
   animation-duration: var(--motion-reveal-duration);
   animation-timing-function: var(--motion-reveal-easing);
 }
+
+/* ---------- Capas (DESIGN §5) ----------
+   El scroll mueve planos: uno se queda quieto y el siguiente le pasa por encima. Solo position: sticky y scroll
+   nativo; nada aparece ni se desvanece. Cuatro usos: hero, proyectos de la home, problema → banda, y CTA.
+   Lo que cubre lleva fondo opaco. Con movimiento reducido todo baja normal (abajo, al final). */
+.sheet { position: relative; z-index: 1; background: var(--color-bg); }
+.under { position: sticky; bottom: 0; z-index: 0; }
+
+/* Hero: queda fijo y el cuerpo lo cubre. */
+.cs-hero { position: sticky; top: 0; }
+.cs-hero + main { position: relative; z-index: 1; display: flow-root; padding-bottom: var(--section); background: var(--color-bg); }
+.hero { position: sticky; top: 0; padding-bottom: 0; }
+
+/* Proyectos de la home: cada uno ocupa la pantalla y el siguiente lo cubre. El aire de arriba va dentro de la carta:
+   así la frase del hero se tapa antes de tocar el nombre. --card-h es el alto del contenido, por lo alto: si la
+   ventana es más baja, la carta sube hasta mostrar su borde de abajo antes de quedarse quieta.
+   En tablet no hay cartas: el bloque mide un tercio de la pantalla y quedaría un hueco; va la lista normal. */
+.work { position: relative; z-index: 1; padding-block: var(--section); background: var(--color-bg); }
+@media (max-width: 767px), (min-width: 1280px) {
+  .work { padding-block: 0; --card-h: calc(var(--section) + 75vw + 290px); }
+  .work .project {
+    position: sticky; top: min(0px, calc(100svh - var(--card-h)));
+    min-height: 100svh; padding-block: var(--section) 48px;
+    align-content: start;
+    background: var(--color-bg);
+  }
+  .work .project + .project { margin-top: 0; box-shadow: 0 -1px 0 var(--color-border-subtle); }   /* el borde de la carta: sin él, blanco sobre blanco parece un recorte */
+}
+@media (min-width: 1280px) { .work { --card-h: calc(var(--section) + 37vw + 48px); } }
+
+/* Problema → banda: el problema se queda quieto y la banda, de una pantalla de alto, lo tapa entero. */
+.cover { margin-top: var(--section); }
+.cover + .body-section { margin-top: var(--section); }
+.cover > .body-section--star { position: sticky; top: 30svh; }
+.cover > .body-section--band { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 
 /* ---------- Movimiento reducido (DESIGN §5) ----------
    Todo aparece en su estado final. La línea del Link aparece completa, sin dibujarse. */
@@ -704,5 +742,6 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
   .lifecycle, .lifecycle-timeline li, .lifecycle-slide,
   .js .reveal { transition: none; }
   .js .reveal:not(.is-revealed) { opacity: 1; transform: none; }
+  .under, .cs-hero, .hero, .work .project, .cover > .body-section--star { position: relative; top: auto; bottom: auto; }
   @view-transition { navigation: none; }   /* corte directo */
 }

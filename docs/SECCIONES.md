@@ -57,7 +57,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 
 **Por qué «Work (3)»:** el contador dice cuánto trabajo hay antes de bajar (Givelet, Araújo). Con 2 proyectos se leía como poco; con 3 se sostiene. La v2.0 sale con 3 ([BRIEF](BRIEF.md#9-plan-de-lanzamiento)) y pasa a «Work (4)» cuando entre Agentes.
 **Por qué «Contact» y no el email:** el email ya es la frase del CTA, que cierra todas las páginas. Repetirlo arriba duplica.
-**Por qué no es fija (Pablo, 2026-10-11):** nada flota sobre el contenido, como en Givelet. En el case study la orientación la da el índice fijo: una sola pieza fija por página. Escondida al bajar y visible al subir sería movimiento que no cuenta nada.
+**Por qué no es fija (Pablo, 2026-10-11):** nada flota sobre el contenido, como en Givelet. En el case study la orientación la da el índice fijo: una sola pieza fija por página (las [capas](DESIGN.md#capas) no flotan sobre el contenido: el contenido las cubre). Escondida al bajar y visible al subir sería movimiento que no cuenta nada.
 **Por qué sin hamburguesa y en Body (Pablo, 2026-10-11):** nombre + tres items a 16 px (con «Work (4)») ocupan unos 295 px y entran en los 327 de móvil. Un menú plegable traería estado, capa y movimiento, y el radio de «menú móvil» que DESIGN sacó por no tener elemento. La nav es lectura, así que va en Regular y no necesita token propio.
 
 **Pendiente:**
@@ -75,7 +75,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 | **Texto** | Rol Hero, Medium: **64** desktop · **48** tablet · **32** móvil |
 | **Ancho** | 8 de 12 columnas en desktop (~780 px a 1280 · ~880 a 1440); todo el ancho en tablet y móvil. Alineada a la izquierda |
 | **Alto** | Sin `100vh`: nav → 160 / 128 / 96 → frase → 160 / 128 / 96 → lista |
-| **Movimiento** | Ninguno. La frase está desde el primer cuadro |
+| **Movimiento** | La frase está desde el primer cuadro. Al bajar queda quieta y la lista la cubre ([capas](DESIGN.md#capas)) |
 | **Copy** | Lo escribe Pablo en `CONTENIDO.md`. Límite práctico: 3–4 líneas en desktop (~12–16 palabras) |
 
 **Regla verificable:** el primer proyecto de la lista se ve en la primera pantalla, a 1440×900 (empieza en ~690 px) y a 375×812 (~460 px). Si la frase final la empuja fuera, se acorta la frase, no el aire.
@@ -101,7 +101,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 | **Desktop** | Texto en columnas 1–5 · columna 6 libre · medio en 7–12 (660 × 495 a 1440). El nombre arriba y la ficha abajo, a la altura del medio |
 | **Tablet** | Texto en 4 columnas · medio en 4, misma fila (340 × 255 a 768), ficha abajo |
 | **Móvil** | Apilado: nombre → 16 → medio a todo el ancho (327 × 245 a 375) → 16 → ficha |
-| **Entre bloques** | 160 / 128 / 96 (ritmo entre secciones) |
+| **Entre bloques** | Desktop y móvil: cada bloque ocupa la pantalla y el siguiente lo cubre ([capas](DESIGN.md#capas)), con 160 / 96 arriba · tablet: 128 |
 | **Estados** | Nombre siempre en `color/text/primary`, sin encendido (D1 en todas las pantallas). Todo el bloque es el link. **Por qué (Pablo, 2026-10-18):** con el medio al lado, el bloque es tan grande que el nombre se encendía con el cursor a media pantalla; el encendido se retoma con la página Archive |
 | **Movimiento** | Al entrar al case study, el nombre viaja al titular (`motion/reveal`, [DESIGN](DESIGN.md#transición-de-la-lista-al-case-study)) |
 | **Reduced motion** | El vídeo no se reproduce solo: muestra su primer cuadro |
@@ -168,6 +168,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 | **Línea de contacto** | Rol Body: email escrito (también `mailto:`, texto seleccionable) · LinkedIn · CV (PDF, pestaña nueva) |
 | **Links** | [Link](DESIGN.md#link): la frase, variante **en texto** con el subrayado proporcional a su tamaño; la línea de contacto, variante **en lista** |
 | **Separación** | About → CTA: 160 / 128 / 96 · frase → línea de contacto: 48 / 32 / 32 |
+| **Movimiento** | Espera quieto debajo: la página se levanta y lo descubre ([capas](DESIGN.md#capas)) |
 | **Ancla** | `#contact` (destino de la nav) |
 | **Fuera** | Formulario, botones, «copiar email», hora local ([REFERENCIAS](REFERENCIAS.md#cta-final)) |
 
@@ -188,7 +189,7 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 | **Alto** | 80 svh desktop y tablet · 70 svh móvil |
 | **Titular** | Rol **Hero** (64 / 48 / 32, Medium), `color/text/on-image`, dentro de la retícula |
 | **Velo** | `color/overlay/scrim` en dos degradados: abajo (transparente desde el 35% hasta 70% de negro, para el titular) y **arriba** (70% en el borde hasta transparente al 20%, para la nav) |
-| **Movimiento** | El nombre llega desde la lista y crece de 48 a 64 (`motion/reveal`). La imagen no se anima |
+| **Movimiento** | El nombre llega desde la lista y crece de 48 a 64 (`motion/reveal`). La imagen no se anima. Al bajar, el hero queda quieto y el cuerpo lo cubre ([capas](DESIGN.md#capas)) |
 
 **Por qué el titular en Hero (Pablo, 2026-10-11):** es el hero de su página; a 32 se perdía sobre una imagen a sangre (las referencias miden 64–90). Al viajar desde la lista crece, y «entraste» se ve. Sin token nuevo.
 **Por qué el segundo degradado (Pablo, 2026-10-11):** la nav blanca de 16 px no pasa 4.5:1 sobre fotos claras. Reutiliza el scrim al revés y deja limpio el centro de la imagen, sin depender de cada foto.
@@ -214,7 +215,7 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 | **Estado** | Secciones en `color/text/secondary`; la actual en `color/text/primary` (encendido D2b, `motion/hover`). Clic → salta con scroll nativo |
 | **Tablet y móvil** | No hay índice |
 
-**Por qué solo desktop (Pablo, 2026-10-11):** en móvil haría falta una barra plegable con estado, lo que se evitó con la nav. Allí se lee de corrido y las tesis orientan. Es la única pieza fija de la web.
+**Por qué solo desktop (Pablo, 2026-10-11):** en móvil haría falta una barra plegable con estado, lo que se evitó con la nav. Allí se lee de corrido y las tesis orientan. Es la única pieza fija que acompaña la lectura; las [capas](DESIGN.md#capas) solo se quedan quietas mientras otra las cubre.
 
 ### Cuerpo
 

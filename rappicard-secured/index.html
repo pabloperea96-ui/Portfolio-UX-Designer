@@ -13,6 +13,8 @@
   <!-- Plantilla Case study (SECCIONES §8, DESIGN §6): Nav → Hero (con la ficha) → Overview → Cuerpo → Siguiente proyecto → CTA.
        Texto de CONTENIDO §4.4, tal cual. Los marcadores ⟨…⟩ esperan su imagen o vídeo. -->
   <body>
+    <!-- Hoja: todo menos el CTA. Al final se levanta y lo descubre (DESIGN §5, Capas). -->
+    <div class="sheet">
     <!-- Hero: imagen a sangre, dos velos y el titular abajo a la izquierda. La nav va encima, en color sobre imagen. -->
     <header class="cs-hero">
       <div class="cs-hero-media placeholder" aria-hidden="true"><span class="role-meta">⟨Hero image: horizontal, clean center⟩</span></div>
@@ -64,7 +66,9 @@
           </section>
 
           <!-- Cifra estrella: la única cifra grande del case study (REFERENCIAS, Métricas). Sin imagen. -->
-          <section id="problem" class="body-section body-section--star">
+          <!-- Capa: el problema queda quieto y la banda azul lo cubre (DESIGN §5). El ancla va en la envoltura, que no se queda fija. -->
+          <div id="problem" class="cover">
+          <section class="body-section body-section--star">
             <h2 class="body-section-title role-thesis">We were turning away <span class="reveal">87%</span> of applicants</h2>
             <div class="body-section-text">
               <p>Every applicant with no credit history, or a poor one, got a no. That was more than 85,000 potential customers, and the business needed to reverse it fast.</p>
@@ -80,6 +84,8 @@
               <p>You deposit $500.000 and get that much credit. The money stays frozen until you build a record of on-time payments, and then the bank returns it.</p>
             </div>
           </section>
+
+          </div>
 
           <!-- Texto al lado y una pantalla grande, solo con el dispositivo (REFERENCIAS, Ritmo del cuerpo 2 y 4). Una imagen por sección. -->
           <section id="onboarding" class="body-section body-section--side">
@@ -179,9 +185,12 @@
       </section>
     </main>
 
-    <!-- CTA: el footer global. En el case study va solo sobre el acento. -->
-    <div class="accent">
-      <footer id="contact" class="cta grid">
+    </div>
+
+    <!-- CTA: el footer global. Espera debajo de la hoja. El ancla va antes: el CTA queda fijo y un ancla sobre algo fijo no desplaza. -->
+    <div id="contact"></div>
+    <div class="accent under">
+      <footer class="cta grid">
         <a class="cta-phrase link link--text role-cta" href="mailto:pabloperea96@gmail.com">Let's talk.</a>
         <p class="cta-contact">
           <a class="link link--list" href="mailto:pabloperea96@gmail.com">pabloperea96@gmail.com</a>
