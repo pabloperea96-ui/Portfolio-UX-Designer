@@ -22,7 +22,7 @@ Inter es la alternativa libre más cercana. La regla para Inter es **verse como 
 
 ### Rampa de tamaños
 
-**10, 12 y 14 como mínimos; desde 16, múltiplos de 8 hasta 128** (16, 24, 32 … 120, 128). Son 18 pasos. Todo tamaño de texto sale de aquí, salvo la excepción de abajo.
+**10, 12 y 14 como mínimos; desde 16, múltiplos de 8 hasta 128** (16, 24, 32 … 120, 128). Son 19 pasos con la excepción del 18. Todo tamaño de texto sale de aquí, salvo la excepción de abajo.
 
 **Por qué:** una rampa amplia permite documentar y crecer (CTA de página, breakpoints) sin inventar tamaños sueltos. Los múltiplos de 8 encajan con la retícula; los mínimos son la excepción para la letra chica.
 **Excepción: 18, solo para el Body en desktop (Pablo, 2026-12-06).** Entre 16 y 24 la rampa no tiene paso intermedio: 16 se veía chico y 24 ya compite con la tesis.
@@ -59,7 +59,7 @@ Los breakpoints están en [§3](#3-espaciado-y-retícula).
 
 Line-height y tracking en % no cambian; sus valores en px se recalculan para cada tamaño.
 
-**En Figma:** la colección `Typography` tiene los modos `Mobile`, `Tablet` y `Desktop` (2026-10-11). Pendiente: el Body de `Desktop` sigue en 16, y falta `font-size/18` en `Primitives`. Cada rol apunta al paso de la rampa de su modo, con line-height y tracking ya en px.
+**En Figma:** la colección `Typography` tiene los modos `Mobile`, `Tablet` y `Desktop` (2026-10-11). Cada rol apunta al paso de la rampa de su modo, con line-height y tracking ya en px.
 
 **Por qué el CTA llega a 128 y no a 140:** 128 es el techo de la rampa y queda a menos de un 10% de lo que piden las referencias. Inventar un 140 rompería la regla de la rampa.
 **Por qué 48 en móvil:** una frase corta como «Escríbeme» entra en una línea de 327 px; a 64 ya no. **Regla:** el CTA es una frase corta. Si el link mostrara el email completo, a 128 no entraría ni en 1440.
