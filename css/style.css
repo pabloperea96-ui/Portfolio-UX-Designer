@@ -484,9 +484,14 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .body-section--band.body-section--side .body-section-head { position: static; }
 }
 
-/* Tres párrafos (Cómo funciona): uno por columna en todo el ancho de 4–12; apilados en tablet y móvil. */
+/* Tres párrafos (Cómo funciona): uno por columna en todo el ancho de 4–12; apilados en tablet y móvil.
+   El titular va en rol Hero y, en desktop, crece con el ancho hasta cubrir los tres párrafos en una línea. */
+.body-section--trio .body-section-title { max-width: none; }
 @media (min-width: 1280px) {
+  .body-section--trio { container-type: inline-size; }
+  .body-section--trio .body-section-title { font-size: calc(100cqi / 16); white-space: nowrap; }   /* la frase mide ~15.94 em; si cambia el texto, se mide de nuevo */
   .body-section--trio .body-section-text { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .body-section--trio .body-section-text p { text-wrap: pretty; }
   .body-section--trio .body-section-text p + p { margin-top: 0; }
 }
 

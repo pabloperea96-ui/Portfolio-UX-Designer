@@ -22,10 +22,11 @@ Inter es la alternativa libre más cercana. La regla para Inter es **verse como 
 
 ### Rampa de tamaños
 
-**10, 12 y 14 como mínimos; desde 16, múltiplos de 8 hasta 128** (16, 24, 32 … 120, 128). Son 19 pasos con la excepción del 18. Todo tamaño de texto sale de aquí, salvo la excepción de abajo.
+**10, 12 y 14 como mínimos; desde 16, múltiplos de 8 hasta 128** (16, 24, 32 … 120, 128). Son 19 pasos con la excepción del 18. Todo tamaño de texto sale de aquí, salvo las excepciones de abajo.
 
 **Por qué:** una rampa amplia permite documentar y crecer (CTA de página, breakpoints) sin inventar tamaños sueltos. Los múltiplos de 8 encajan con la retícula; los mínimos son la excepción para la letra chica.
 **Excepción: 18, solo para el Body en desktop (Pablo, 2026-12-06).** Entre 16 y 24 la rampa no tiene paso intermedio: 16 se veía chico y 24 ya compite con la tesis.
+**Excepción: el titular de «How RappiCard Garantizada works» en desktop (Pablo, 2026-12-06).** Crece con la ventana (55 px a 1280, 63 a 1440, 85 a 1920) para cubrir siempre los tres párrafos; un tamaño fijo se partiría a 1280 o quedaría corto a 1920. En tablet y móvil usa Hero.
 
 ### Escala — Helvetica Neue (valores v2 sobre la rampa)
 
