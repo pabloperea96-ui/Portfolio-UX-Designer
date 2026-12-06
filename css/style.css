@@ -506,7 +506,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 .body-image--framed .body-image-media:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
 .body-image--framed .device {   /* absoluto: así el 88% se mide contra el marco */
   position: absolute; top: 6%; left: 50%; transform: translateX(-50%);
-  height: 88%; aspect-ratio: 9 / 19.5;
+  height: 88%; aspect-ratio: var(--device-ratio);
 }
 .body-image--framed .device img { height: 100%; }
 
@@ -514,11 +514,14 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
    para que la pantalla se lea como un teléfono y no como una imagen plana. Sin archivos de mockup:
    escala con la imagen y no depende de licencias. Medidas en cqw (ancho del propio dispositivo):
    bezel 3.6 %, esquina 15 %, isla 28 × 8 %, como la proporción de un iPhone de 6,1".
+   La proporción (--device-ratio) sale de la captura, 375 × 812, más el bezel: así la captura entra entera. Con 9:19.5
+   se recortaba a los lados y las esquinas del encabezado de la app se veían casi rectas.
    El color es color/text: no hace falta un token nuevo para el metal. */
+.device, .lifecycle { --device-ratio: 0.4804; }
 .device { position: relative; container-type: inline-size; }
 .device img {
   box-sizing: border-box;
-  width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top;
+  width: 100%; height: auto; aspect-ratio: var(--device-ratio); object-fit: cover; object-position: top;
   border: 3.6cqw solid var(--color-text);
   border-radius: 15cqw;
   box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-text) 75%, var(--color-text-secondary));
@@ -552,7 +555,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
               color var(--motion-reveal-duration) var(--motion-reveal-easing);
 }
 @media (min-width: 768px) {
-  .lifecycle { --tl-space: 84px; --slide-w: max(360px, calc(var(--device-h) * 9 / 19.5)); --slide-gap: 64px; --intro-w: calc(5 * var(--col) + 4 * var(--gutter)); }
+  .lifecycle { --tl-space: 84px; --slide-w: max(360px, calc(var(--device-h) * var(--device-ratio))); --slide-gap: 64px; --intro-w: calc(5 * var(--col) + 4 * var(--gutter)); }
 }
 @media (min-width: 1280px) {
   .lifecycle { --tl-space: 96px; --slide-gap: 80px; --intro-w: calc(4 * var(--col) + 3 * var(--gutter)); }
@@ -613,7 +616,7 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 .lifecycle-slide { flex: 0 0 var(--slide-w); transition: opacity 0.4s ease; }
 .js .lifecycle-slide:not(.is-current) { opacity: 0.35; }
 .lifecycle-slide figure { margin: 0; }
-.lifecycle-slide .device { width: calc(var(--device-h) * 9 / 19.5); height: var(--device-h); }
+.lifecycle-slide .device { width: calc(var(--device-h) * var(--device-ratio)); height: var(--device-h); }
 .lifecycle-slide .device img { height: 100%; }
 .lifecycle-slide p { margin: 16px 0 0; }
 .lifecycle-intro { flex-basis: var(--intro-w); align-self: center; }
