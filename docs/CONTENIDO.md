@@ -348,33 +348,35 @@ Para sumar una sección, copia un bloque de sección entero.
 - Overview (Pablo, 2026-12-05): resume el proyecto entero y no repite las cifras de Problem. La primera frase contesta la pregunta-titular con el círculo vicioso (sin historial no hay crédito, sin crédito no hay historial) y la segunda dice que la tarjeta lo rompe (Pablo, 2026-12-05). Tarjeta para construir o fortalecer el historial; mismos beneficios que la Clásica (0 cuota de manejo, cashback), cupo respaldado por un depósito y módulo pedagógico. Su trabajo: la lógica del ciclo de vida, de la activación a ganar la Clásica con mejor puntaje.
 
 **Overview**
-- Pregunta-titular: ✎ How do you give a credit card to people with no credit history?
-- Respuesta (3 frases, Pablo 2026-12-05): ✎ Without a good credit history, banks won't lend you money, and without credit there's no way to build one. The secured RappiCard breaks that loop: no handling fee, cashback, and a limit backed by a deposit. I designed its lifecycle, from activation to its evolution into a deposit-free card, including an education module that helps people build or rebuild their credit score.
+- Pregunta-titular: ✎ How do you lend to people with no credit history?
+- Respuesta (dos párrafos): ✎ Without good credit, no bank lends to you, and without a loan you can't build it. Our secured card breaks that loop: cashback, no handling fee, and a deposit-backed limit.
+  ✎ I designed its lifecycle, from activation to a deposit-free card, including an education module that helps people build or rebuild their credit score.
 - En el índice: ✎ Overview
 
 **1. El problema**
-- Titular-tesis: ✎ We were turning away 87% of the people who applied
-- Texto: ✎ Every applicant without a credit history, or with a poor one, got a no. That added up to more than 85,000 potential customers, and the business needed to reverse it as soon as possible.
+- Titular-tesis: ✎ We were turning away 87% of applicants
+- Texto: ✎ Every applicant with no credit history, or a poor one, got a no. That was more than 85,000 potential customers, and the business needed to reverse it fast.
 - Imágenes: ⟨por escribir⟩
 - En el índice: ✎ Problem
 
 **2. Cómo funciona**
 - Titular-tesis: ✎ The deposit is the credit limit
-- Texto (dos párrafos lado a lado, Pablo 2026-12-05): ✎ Secured cards are how banks lend to people they can't assess yet. The deposit takes the risk off the bank, and every on-time payment builds the history the person was missing.
-  ✎ You deposit $500.000, and it stays frozen while the card is active. The card gets a limit of that same amount. You use it and pay the bill every month, and the deposit isn't touched. After a stretch of on-time payments, the bank returns the deposit and the limit stops depending on it.
+- Texto (dos párrafos lado a lado, Pablo 2026-12-05): ✎ Secured cards let banks lend to people they can't assess yet. The deposit covers the risk, and every on-time payment builds credit history.
+  ✎ You deposit $500.000 and get that much credit. The money stays frozen until you build a record of on-time payments, and then the bank returns it.
 - Imágenes: ninguna. Explica la mecánica de cualquier tarjeta garantizada, no las pantallas de RappiPay (Pablo, 2026-12-05). La cifra aparece una sola vez.
 - En el índice: ✎ How it works
 - En el índice: ✎ How it works
 
 **3. Un solo flujo**
-- Titular-tesis: ✎ Opening a savings account happens inside the card flow
-- Texto: ✎ The card needs a savings account, because that's where the deposit lives. Sending people somewhere else to open one was a likely drop-off point. We embedded the account opening in the card onboarding, so in one flow people end up with a savings account and a card they can use from day one.
+- Titular-tesis: ✎ One flow opens the account and the card
+- Texto: ✎ The card needs a savings account to hold the deposit. Sending people somewhere else to open one was a likely drop-off point.
+  ✎ We embedded it in the card onboarding, so people get a savings account and a card they can use from day one.
 - Imágenes: una sola, el checkpoint de progreso (Checkpoint 5:53846, archivo rRlsUDjqk5o09MN0Kn5nGu): muestra la RappiCuenta activada dentro del mismo recorrido que la tarjeta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Onboarding
 
 **4. Ciclo de vida** *(une el módulo de graduación y la graduación; «módulo de graduación» era el nombre interno de RappiPay y las personas nunca lo vieron así)*
-- Titular-tesis: ✎ Cardholders always knew how their credit was doing
-- Texto: ✎ Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.
+- Titular-tesis: ✎ Cardholders always knew where they stood
+- Texto: ✎ Banks rarely tell people how they're doing or how to use a card in their favor. We did, with a read on their score, tips, and ideas.
 - Por qué: los otros bancos no le dicen a la persona si va bien o mal, ni le dan consejos o ideas para usar la tarjeta; RappiPay sí (Pablo, 2026-12-06).
 - Forma: una sola sección de una pantalla de alto, centrada. El scroll vertical cuenta la historia de izquierda a derecha, pantalla por pantalla; arriba, una línea de tiempo horizontal avanza con ella, y el fondo pasa a azul en la evaluación. Las pantallas van solo con el dispositivo, sin marco (Pablo, 2026-12-06). Los meses van en la línea de tiempo y no se repiten en el texto. Cada pantalla ocupa todo el alto que deja libre la ventana, y su frase no pasa de 4 renglones: si es más larga, le quita alto a la pantalla (Pablo, 2026-12-06).
 - Pasos (frase · pantalla). Corregido por Pablo, 2026-12-06: la pantalla de «qué tan cerca estás» es el resultado de la evaluación del mes 8, no algo que se ve desde el primer mes:
@@ -388,11 +390,12 @@ Para sumar una sección, copia un bloque de sección entero.
 
 **4b. Mora** *(fuera de la línea de tiempo: un extra, solo si la persona cae en mora; sin ítem propio en el índice, queda bajo Life cycle. Pablo, 2026-12-06)*
 - Titular-tesis: ✎ Falling behind came with a clear warning
-- Texto: ✎ If a cardholder misses a payment, the module turns into a warning about what being past due does to their credit history and their card. Before the card is canceled, a last notice explains what happens next, including the only case where the deposit is used.
+- Texto: ✎ If a cardholder misses a payment, the module warns them about what being past due does to their credit history and their card.
+  ✎ Before the card is canceled, a last notice explains what happens next, including the only case where the deposit is used.
 - Imagen: una, grande, para que se lea todo su texto: late-payment (archivo R5yxxr546i5Z8lNbAyOHSv, 2007:61228). El último aviso (2007:61229) queda solo en el texto (Pablo, 2026-12-06).
 
 **6. Cierre**
 - Titular-tesis: ✎ Ready for its first cardholders
-- Texto: ✎ Development is wrapping up, and the first secured RappiCards haven't gone out yet. The result to watch is how many of those 85,000 people get a card, and how many graduate. *(actualizar cuando salga la tarjeta)*
+- Texto: ✎ Development is wrapping up, and the first cards haven't gone out yet. The result to watch is how many of those 85,000 people get one, and how many graduate. *(actualizar cuando salga la tarjeta)*
 - Imágenes: ⟨por escribir⟩
 - En el índice: ✎ Outcome

@@ -624,7 +624,7 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 .lifecycle-intro p { margin-top: var(--title-gap); }
 
 /* Pantalla: una sola captura de móvil, solo con el dispositivo y a un tamaño en que se lee todo su texto: 400 de
-   ancho, un poco más que la pantalla real (375). Para un extra que se cuenta con un estado (la mora). */
+   ancho, un poco más que la pantalla real (375). Para una sección que se cuenta con una pantalla (onboarding, mora). */
 .body-image--screen { margin: var(--image-gap) 0 0; max-width: 400px; }
 @media (min-width: 1280px) { .body-section--side > .body-image--screen { margin-top: 0; } }
 

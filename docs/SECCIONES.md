@@ -222,11 +222,13 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 |---|---|
 | **Overview** | Primera sección: pregunta-titular en rol **Tesis** + respuesta de 2–3 frases en Body. Sin eyebrow (Hayler) |
 | **Secciones** | Titular-tesis (rol **Tesis**: 32 / 32 / 24, Medium) → 48 / 48 / 32 → texto en Body → imágenes |
+| **Largo** | Un párrafo, máximo 4 renglones; un titular, máximo 2 líneas. Desde 375 de ancho |
 | **Columnas (desktop)** | Texto en 4–8 (5 de 9 columnas, ~480 px a 1280 · 546 a 1440); desde 1600, en 4–7 (4 columnas, 528 a 1728 · 592 a 1920) · imágenes en 4–12 · la columna 3 queda de aire |
 | **Tablet y móvil** | Texto en la columna de texto de la retícula · imágenes a todo el ancho de la retícula |
 | **Entre secciones** | 160 / 128 / 96 · entre párrafos, 24 |
 | **Cifra estrella** | Máximo una por case study, solo si es real: su titular-tesis sube a rol **Hero** y la cifra entra con `motion/reveal` (sube desde abajo mientras aparece). Sin cifra, el resultado se cuenta como cambio cualitativo |
 
+**Por qué 4 renglones y 2 líneas (Pablo, 2026-12-06):** los bloques largos no se leen. Si un texto no cabe, se acorta o se parte en dos párrafos; la letra no se achica.
 **Por qué 4–12 (Pablo, 2026-12-05):** en 5–8 los párrafos quedaban en ~380 px y el texto al lado de las pantallas en ~280, muy apretado para un titular de 32. Los ítems del índice son cortos y caben en 2 columnas.
 **Por qué la línea de tiempo va arriba y horizontal (Pablo, 2026-12-06):** cuando una sección cuenta algo que pasa en el tiempo (el ciclo de vida de RappiCard), la historia se lee de izquierda a derecha como el tiempo; arriba y en rol Tesis se ve más que en la columna 3. Sus nombres («Month 8») nombran un dato, no anuncian un titular: no son eyebrows.
 **Por qué 4 columnas desde 1600 (2026-12-05):** con la retícula hasta 1920, a 1728 las 5 columnas daban ~84 caracteres por línea; con 4 quedan entre 67 y 75, como a 1440.
