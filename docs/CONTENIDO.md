@@ -88,7 +88,7 @@ Límite del nombre: 1–2 líneas en todos los breakpoints. Medido en Helvetica 
 | 1 | Gaia: end-to-end feature builder *(Superagente + skills de diseño)* | Product Designer | RappiPay | 2026 | ⟨por escribir⟩ |
 | 2 | Design System *(Rediseño del Design System)* | Product Designer | RappiPay | 2026 | ⟨por escribir⟩ |
 | 3 | Seller Stock Incentives *(Benefits-engine)* | UX Designer / Content Designer | Mercado Libre | 2025 | ⟨por escribir⟩ |
-| 4 | RappiCard Secured *(RappiCard)* | Product Designer | RappiPay | 2026 | ⟨por escribir⟩ |
+| 4 | RappiCard Garantizada *(RappiCard; nombre propio, no se traduce: Pablo, 2026-12-06)* | Product Designer | RappiPay | 2026 | ⟨por escribir⟩ |
 
 Los roles salen del [CV](cv-en-2026.pdf), que es lo que abre el recruiter: tienen que decir lo mismo.
 «Gaia» es público (Pablo, 2026-10-17). «Superagent» salió del nombre para que entre en 2 líneas en tablet: va en la primera tesis del case study.
@@ -349,7 +349,7 @@ Para sumar una sección, copia un bloque de sección entero.
 
 **Overview**
 - Pregunta-titular: ✎ How do you lend to people with no credit history?
-- Respuesta (dos párrafos): ✎ Without good credit, no bank lends to you, and without a loan you can't build it. Our secured card breaks that loop: cashback, no handling fee, and a deposit-backed limit.
+- Respuesta (dos párrafos): ✎ Without good credit, banks won't lend, and without a loan you can't build it. RappiCard Garantizada breaks that loop: cashback, no handling fee, and a deposit-backed limit.
   ✎ I designed its lifecycle, from activation to a deposit-free card, including an education module that helps people build or rebuild their credit score.
 - En el índice: ✎ Overview
 
@@ -368,9 +368,10 @@ Para sumar una sección, copia un bloque de sección entero.
 - En el índice: ✎ How it works
 
 **3. Un solo flujo**
-- Titular-tesis: ✎ One flow opens the account and the card
-- Texto: ✎ The card needs a savings account to hold the deposit. Sending people somewhere else to open one was a likely drop-off point.
-  ✎ We embedded it in the card onboarding, so people get a savings account and a card they can use from day one.
+- Por qué: distintos tipos de usuario piden la tarjeta, y la cuenta embebida hace que el onboarding se acomode a cada uno. En un solo flujo la persona sale con la tarjeta que quería y RappiPay suma cuentas de ahorro. El titular dice siempre lo más importante (Pablo, 2026-12-06).
+- Titular-tesis: ✎ Every type of applicant gets a card in one flow
+- Texto: ✎ The card needs a savings account, and not every applicant has one. The onboarding adapts to each person: whoever is missing the account opens it along the way.
+  ✎ People who wanted a card get one without leaving the flow, and RappiPay gains more savings accounts.
 - Imágenes: una sola, el checkpoint de progreso (Checkpoint 5:53846, archivo rRlsUDjqk5o09MN0Kn5nGu): muestra la RappiCuenta activada dentro del mismo recorrido que la tarjeta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Onboarding
 
