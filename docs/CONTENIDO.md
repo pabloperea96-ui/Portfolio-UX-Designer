@@ -389,7 +389,7 @@ Para sumar una sección, copia un bloque de sección entero.
 **4b. Mora** *(fuera de la línea de tiempo: un extra, solo si la persona cae en mora; sin ítem propio en el índice, queda bajo Life cycle. Pablo, 2026-12-06)*
 - Titular-tesis: ✎ Falling behind came with a clear warning
 - Texto: ✎ If a cardholder misses a payment, the module turns into a warning about what being past due does to their credit history and their card. Before the card is canceled, a last notice explains what happens next, including the only case where the deposit is used.
-- Imágenes: dos, en par: late-payment (archivo R5yxxr546i5Z8lNbAyOHSv, 2007:61228) y late-payment-last-notice (2007:61229).
+- Imagen: una, grande, para que se lea todo su texto: late-payment (archivo R5yxxr546i5Z8lNbAyOHSv, 2007:61228). El último aviso (2007:61229) queda solo en el texto (Pablo, 2026-12-06).
 
 **6. Cierre**
 - Titular-tesis: ✎ Ready for its first cardholders

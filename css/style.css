@@ -623,10 +623,10 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 .lifecycle-intro .body-section-title { max-width: none; }
 .lifecycle-intro p { margin-top: var(--title-gap); }
 
-/* Par: dos capturas de móvil lado a lado, solo con el dispositivo. Para un extra que se cuenta con dos estados
-   (la mora, fuera de la línea de tiempo del ciclo de vida). */
-.body-image--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin: var(--image-gap) 0 0; max-width: 560px; }
-@media (min-width: 1280px) { .body-section--side > .body-image--pair { margin-top: 0; } }
+/* Pantalla: una sola captura de móvil, solo con el dispositivo y a un tamaño en que se lee todo su texto: 400 de
+   ancho, un poco más que la pantalla real (375). Para un extra que se cuenta con un estado (la mora). */
+.body-image--screen { margin: var(--image-gap) 0 0; max-width: 400px; }
+@media (min-width: 1280px) { .body-section--side > .body-image--screen { margin-top: 0; } }
 
 /* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, 4 en fila
    en el ancho del cuerpo (4–12). En tablet y móvil, de 2 en 2. */
