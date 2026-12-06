@@ -36,6 +36,7 @@
   --track-cta: -0.02em;
 
   /* Tamaños por breakpoint: aquí móvil; tablet y desktop los cambian abajo. */
+  --size-body: 16px;
   --size-thesis: 24px;
   --size-hero: 32px;
   --size-project: 24px;
@@ -86,6 +87,7 @@
 
 @media (min-width: 1280px) {
   :root {
+    --size-body: 18px;
     --size-hero: 64px;
     --size-project: 48px;
     --size-cta: 128px;
@@ -106,7 +108,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: var(--size-body);
   line-height: 1.55;
   font-weight: 400;
   letter-spacing: var(--track-body);

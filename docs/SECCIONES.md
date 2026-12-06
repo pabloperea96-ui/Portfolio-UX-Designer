@@ -48,7 +48,7 @@ Mínima y hecha de piezas existentes: nav, una frase con el token del hero y un 
 | **Propósito** | Identidad y saltos de sección. Mínima, texto plano ([REFERENCIAS](REFERENCIAS.md#navegación)). |
 | **Slots** | Nombre (izquierda, link a la home) · Work (4) · About · Contact (derecha) |
 | **Destinos** | Work → lista de trabajo de la home · About → `/#about` · Contact → `#contact`, el CTA de la página actual |
-| **Texto** | Rol Body (16 px, Regular) en todos los breakpoints |
+| **Texto** | Rol Body, Regular, en todos los breakpoints ([tamaños](DESIGN.md#tamaños-por-breakpoint-decidido-el-2026-10-11)) |
 | **Color** | `color/text/primary`; sobre el hero del case study, `color/text/on-image` |
 | **Links** | [Link](DESIGN.md#link), variante **en lista**: sin subrayado en reposo, la línea se dibuja en hover (Pablo, 2026-10-18: el subrayado fijo cargaba la nav) |
 | **Espacio entre items** | 24 en desktop y tablet · 16 en móvil |

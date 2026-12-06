@@ -22,16 +22,17 @@ Inter es la alternativa libre más cercana. La regla para Inter es **verse como 
 
 ### Rampa de tamaños
 
-**10, 12 y 14 como mínimos; desde 16, múltiplos de 8 hasta 128** (16, 24, 32 … 120, 128). Son 18 pasos. Todo tamaño de texto sale de aquí.
+**10, 12 y 14 como mínimos; desde 16, múltiplos de 8 hasta 128** (16, 24, 32 … 120, 128). Son 18 pasos. Todo tamaño de texto sale de aquí, salvo la excepción de abajo.
 
 **Por qué:** una rampa amplia permite documentar y crecer (CTA de página, breakpoints) sin inventar tamaños sueltos. Los múltiplos de 8 encajan con la retícula; los mínimos son la excepción para la letra chica.
+**Excepción: 18, solo para el Body en desktop (Pablo, 2026-12-06).** Entre 16 y 24 la rampa no tiene paso intermedio: 16 se veía chico y 24 ya compite con la tesis.
 
 ### Escala — Helvetica Neue (valores v2 sobre la rampa)
 
 | Rol | Tamaño (desktop) | Line-height | Tracking |
 |---|---|---|---|
 | Ficha | 12 px | 140% | +1.5% |
-| Body | 16 px | 155% | +0.5% |
+| Body | 18 px | 155% | +0.5% |
 | Tesis | 32 px | 120% | −0.5% |
 | Proyecto | 48 px | 115% | −1% |
 | Hero | 64 px | 115% | −1% |
@@ -51,18 +52,19 @@ Los breakpoints están en [§3](#3-espaciado-y-retícula).
 | Hero | 32 | 48 | 64 |
 | Proyecto | 24 | 40 | 48 |
 | Tesis | 24 | 32 | 32 |
-| Body | 16 | 16 | 16 |
+| Body | 16 | 16 | 18 |
 | Ficha | 12 | 12 | 12 |
 
 **Cambios del grill de secciones (2026-10-11):** el hero sube a 64 / 48 en desktop y tablet; nace **Proyecto** (nombre en la lista de trabajo); «Título de case study» se renombra **Tesis** (titulares-tesis del cuerpo; el titular sobre la imagen usa Hero); **Métrica sale** (la cifra vive dentro de una tesis). Qué usa cada rol y por qué: [`SECCIONES.md`](SECCIONES.md).
 
 Line-height y tracking en % no cambian; sus valores en px se recalculan para cada tamaño.
 
-**En Figma:** la colección `Typography` tiene los modos `Mobile`, `Tablet` y `Desktop` (2026-10-11). Cada rol apunta al paso de la rampa de su modo, con line-height y tracking ya en px.
+**En Figma:** la colección `Typography` tiene los modos `Mobile`, `Tablet` y `Desktop` (2026-10-11). Pendiente: el Body de `Desktop` sigue en 16, y falta `font-size/18` en `Primitives`. Cada rol apunta al paso de la rampa de su modo, con line-height y tracking ya en px.
 
 **Por qué el CTA llega a 128 y no a 140:** 128 es el techo de la rampa y queda a menos de un 10% de lo que piden las referencias. Inventar un 140 rompería la regla de la rampa.
 **Por qué 48 en móvil:** una frase corta como «Escríbeme» entra en una línea de 327 px; a 64 ya no. **Regla:** el CTA es una frase corta. Si el link mostrara el email completo, a 128 no entraría ni en 1440.
-**Por qué solo cambian los roles grandes:** con 40 px en 327 de ancho caben unas 14 letras por línea y la frase del hero se parte en demasiadas líneas. Body, ficha y métrica ya se leen bien en móvil.
+**Por qué el body sube a 18 en desktop (Pablo, 2026-12-06):** al lado de capturas grandes y tesis de 32, el texto a 16 se veía chico. En tablet y móvil se queda en 16, que ahí se lee bien.
+**Por qué los roles grandes bajan en móvil:** con 40 px en 327 de ancho caben unas 14 letras por línea y la frase del hero se parte en demasiadas líneas. Body y ficha ya se leen bien en móvil.
 **Proyecto y Tesis a 24 en móvil:** empatan, pero nunca conviven en la misma sección: Proyecto vive en la lista y en «siguiente proyecto»; Tesis, en el cuerpo del case study.
 
 ### Fallback — Inter
@@ -273,7 +275,7 @@ El contenido se limita a **1920 px** de ancho y se centra (`--content-max`). Las
 | Entre párrafos del body | 24 | 24 | 24 |
 
 **Por qué 160 en desktop:** es el «mucho aire» que piden las referencias. Con 128 el aire se parece más al de Hayler, que fue «decente pero no del todo bueno». En móvil baja a 96 para que el scroll no se haga eterno.
-**Por qué 24 entre párrafos:** es una línea en blanco (el body tiene 24.8 px de línea), así el texto mantiene su ritmo vertical.
+**Por qué 24 entre párrafos:** es cerca de una línea en blanco (el body tiene 24.8 px de línea en móvil y tablet, y 27.9 en desktop), así el texto mantiene su ritmo vertical.
 
 ### En Figma
 
