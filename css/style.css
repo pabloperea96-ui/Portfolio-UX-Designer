@@ -494,6 +494,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
    (Pablo, 2026-12-06). Dos columnas en desktop; en tablet y móvil, una. */
 .body-section--lead { display: grid; gap: 32px 48px; text-wrap: pretty; }
 .body-section--lead h2 { font: inherit; letter-spacing: inherit; }
+.body-section--lead h2, .body-section--lead h2 + p { display: inline; }   /* se leen como un solo párrafo; el h2 sigue siendo el titular para lectores de pantalla */
 .body-section--lead > div > * + * { margin-top: 32px; }
 @media (min-width: 1280px) { .body-section--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

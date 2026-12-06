@@ -349,9 +349,8 @@ Para sumar una sección, copia un bloque de sección entero.
 
 **Overview** *(une el overview y el problema: separados parecían dos textos desconectados. Pablo, 2026-12-06)*
 - Todo en rol Tesis y en dos columnas: es lo más importante del case study (Pablo, 2026-12-06).
-- Columna izquierda, el problema:
-  ✎ We were turning away 87% of applicants.
-  ✎ That's over 85,000 people stuck in a loop: no loan without credit history, and no history without a loan.
+- Columna izquierda, el problema, en un solo párrafo (Pablo, 2026-12-06):
+  ✎ We were turning away 87% of applicants. That's over 85,000 people stuck in a loop: no loan without credit history, and no history without a loan.
 - Columna derecha, la respuesta y el rol:
   ✎ RappiCard Garantizada breaks that loop: cashback, no handling fee, and a limit backed by a deposit.
   ✎ I designed its lifecycle, from activation to deposit-free, with a module to learn how to build or rebuild credit.
