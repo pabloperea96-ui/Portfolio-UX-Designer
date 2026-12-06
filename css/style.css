@@ -641,7 +641,7 @@ html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-ri
 .lifecycle-slide .device { width: calc(var(--device-h) * var(--device-ratio)); height: var(--device-h); }
 .lifecycle-slide .device img { height: 100%; }
 .lifecycle-slide p { margin: 16px 0 0; }
-.lifecycle-intro { flex-basis: var(--intro-w); align-self: center; }
+.lifecycle-intro { flex-basis: var(--intro-w); }
 .lifecycle-intro .body-section-title { max-width: none; }
 .lifecycle-intro p { margin-top: var(--title-gap); }
 
