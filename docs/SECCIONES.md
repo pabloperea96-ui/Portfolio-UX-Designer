@@ -222,13 +222,13 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 |---|---|
 | **Overview** | Primera sección: pregunta-titular en rol **Tesis** + respuesta de 2–3 frases en Body. Sin eyebrow (Hayler) |
 | **Secciones** | Titular-tesis (rol **Tesis**: 32 / 32 / 24, Medium) → 48 / 48 / 32 → texto en Body → imágenes |
-| **Columnas (desktop)** | Texto en 4–8 (5 de 9 columnas, ~480 px a 1280 · 546 a 1440); desde 1600, en 4–7 (4 columnas, 528 a 1728 · 592 a 1920) · imágenes en 4–12 · la columna 3 queda de aire, salvo para una línea de tiempo |
+| **Columnas (desktop)** | Texto en 4–8 (5 de 9 columnas, ~480 px a 1280 · 546 a 1440); desde 1600, en 4–7 (4 columnas, 528 a 1728 · 592 a 1920) · imágenes en 4–12 · la columna 3 queda de aire |
 | **Tablet y móvil** | Texto en la columna de texto de la retícula · imágenes a todo el ancho de la retícula |
 | **Entre secciones** | 160 / 128 / 96 · entre párrafos, 24 |
 | **Cifra estrella** | Máximo una por case study, solo si es real: su titular-tesis sube a rol **Hero** y la cifra entra con `motion/reveal` (sube desde abajo mientras aparece). Sin cifra, el resultado se cuenta como cambio cualitativo |
 
 **Por qué 4–12 (Pablo, 2026-12-05):** en 5–8 los párrafos quedaban en ~380 px y el texto al lado de las pantallas en ~280, muy apretado para un titular de 32. Los ítems del índice son cortos y caben en 2 columnas.
-**Por qué una línea de tiempo en la columna 3 (Pablo, 2026-12-06):** cuando una sección cuenta algo que pasa en el tiempo (el ciclo de vida de RappiCard), la línea marca el momento entre el índice y el contenido sin quitarle ancho al texto. Sus nombres («Month 8») nombran un dato al lado del contenido, no encima: no son eyebrows.
+**Por qué la línea de tiempo va arriba y horizontal (Pablo, 2026-12-06):** cuando una sección cuenta algo que pasa en el tiempo (el ciclo de vida de RappiCard), la historia se lee de izquierda a derecha como el tiempo; arriba y en rol Tesis se ve más que en la columna 3. Sus nombres («Month 8») nombran un dato, no anuncian un titular: no son eyebrows.
 **Por qué 4 columnas desde 1600 (2026-12-05):** con la retícula hasta 1920, a 1728 las 5 columnas daban ~84 caracteres por línea; con 4 quedan entre 67 y 75, como a 1440.
 **Por qué «Tesis» (Pablo, 2026-10-11):** el rol de 32 ya existía como «Título de case study»; ahora lo usan los titulares-tesis y se renombra para decir lo que hace.
 **Por qué sin rol Métrica (Pablo, 2026-10-11):** la cifra nunca va suelta: vive en una frase que dice qué significa ([REFERENCIAS](REFERENCIAS.md#case-study), nunca tarjetas de KPI). Cuando es la estrella, la frase entera sube a Hero. Un token menos.

@@ -3,7 +3,7 @@
 // 2. Los vídeos de la lista y del cuerpo (SECCIONES §4 y §8): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
 // 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa algo que llega a la columna 1 (imagen a sangre, banda, secuencia).
 // 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
-// 5. El ciclo de vida: el paso que cruza la mitad de la ventana cambia el tono del fondo y el momento encendido.
+// 5. El ciclo de vida: el scroll vertical mueve la historia de izquierda a derecha, con la línea de tiempo y el tono del fondo.
 
 (function () {
   var html = document.documentElement;
@@ -103,26 +103,70 @@
   }
 
   // ---- 5. Ciclo de vida ----
-  // El paso que cruza la mitad de la ventana es el actual: pone su tono en la sección y enciende su momento
-  // en la línea de tiempo.
+  // La sección mide un tramo de scroll por pantalla; el escenario queda fijo y la fila se corre hacia la izquierda
+  // en proporción al avance. La pantalla más cercana es la actual: pone el tono, enciende su momento y mueve la
+  // línea de tiempo (entre dos puntos, en proporción a las pantallas del momento).
   var cycle = document.querySelector('.lifecycle');
-  if (cycle && canObserve) {
-    var marks = cycle.querySelectorAll('.lifecycle-timeline li');
-    function setStep(step) {
-      if (cycle.dataset.tone !== step.dataset.tone) {
-        cycle.dataset.tone = step.dataset.tone;
-        document.dispatchEvent(new Event('tonechange'));
+  if (cycle) {
+    var stage = cycle.querySelector('.lifecycle-stage');
+    var track = cycle.querySelector('.lifecycle-track');
+    var timeline = cycle.querySelector('.lifecycle-timeline');
+    var slides = Array.prototype.slice.call(cycle.querySelectorAll('.lifecycle-slide'));
+    var marks = Array.prototype.slice.call(timeline.querySelectorAll('li'));
+    var order = marks.map(function (m) { return m.dataset.moment; });
+    var starts = order.map(function (m) { return slides.findIndex(function (sl) { return sl.dataset.moment === m; }); });
+    var n = slides.length, offsets = [], maxShift = 0, shown = -1, pos = [];
+    function layout() {
+      cycle.style.height = ((n - 1) * 60 + 100) + 'svh';
+      offsets = slides.map(function (sl) { return sl.offsetLeft; });
+      maxShift = Math.max(0, track.scrollWidth - stage.clientWidth);
+      // Dónde cae cada punto de la línea (lo decide el CSS, que en móvil los acomoda para que no se monten).
+      var w = timeline.clientWidth || 1;
+      pos = marks.map(function (m, k) { return k === marks.length - 1 ? 1 : m.offsetLeft / w; });
+    }
+    function progressAt(f) {
+      for (var k = starts.length - 1; k >= 0; k--) {
+        if (f >= starts[k]) {
+          if (k === starts.length - 1) return 1;
+          return pos[k] + (pos[k + 1] - pos[k]) * (f - starts[k]) / (starts[k + 1] - starts[k]);
+        }
       }
+      return 0;
+    }
+    function frame() {
+      var total = cycle.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -cycle.getBoundingClientRect().top / total)) : 0;
+      // La fila se detiene en cada pantalla (60% del tramo) y se corre a la siguiente en el 40% del medio;
+      // la actual cambia a mitad del corrimiento. Así cada pantalla se lee quieta, también en móvil.
+      var f = p * (n - 1), i = Math.min(n - 1, Math.floor(f)), t = f - i;
+      var e = Math.min(1, Math.max(0, (t - 0.3) / 0.4));
+      e = e * e * (3 - 2 * e);
+      var x = offsets[i] + ((i + 1 < n ? offsets[i + 1] : offsets[i]) - offsets[i]) * e;
+      track.style.transform = 'translateX(' + (-Math.min(x, maxShift)) + 'px)';
+      timeline.style.setProperty('--progress', (progressAt(f) * 100) + '%');
+      var now = Math.round(f);
+      if (now === shown) return;
+      shown = now;
+      slides.forEach(function (sl, k) { sl.classList.toggle('is-current', k === now); });
+      var moment = slides[now].dataset.moment, reached = true;
       marks.forEach(function (m) {
-        if (m.dataset.moment === step.dataset.moment) m.setAttribute('aria-current', 'step');
+        m.classList.toggle('is-reached', reached);
+        if (m.dataset.moment === moment) { m.setAttribute('aria-current', 'step'); reached = false; }
         else m.removeAttribute('aria-current');
       });
+      if (cycle.dataset.tone !== slides[now].dataset.tone) {
+        cycle.dataset.tone = slides[now].dataset.tone;
+        document.dispatchEvent(new Event('tonechange'));
+      }
     }
-    var steps = cycle.querySelectorAll('.lifecycle-step');
-    setStep(steps[0]);
-    var watcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { if (entry.isIntersecting) setStep(entry.target); });
-    }, { rootMargin: '-50% 0px -50% 0px' });
-    steps.forEach(function (st) { watcher.observe(st); });
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; frame(); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { layout(); frame(); });
+    window.addEventListener('load', function () { layout(); frame(); });
+    layout(); frame();
   }
 })();

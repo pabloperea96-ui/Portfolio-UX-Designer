@@ -376,16 +376,17 @@ Para sumar una sección, copia un bloque de sección entero.
 - Titular-tesis: ✎ Cardholders always knew how their credit was doing
 - Texto: ✎ Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.
 - Por qué: los otros bancos no le dicen a la persona si va bien o mal, ni le dan consejos o ideas para usar la tarjeta; RappiPay sí (Pablo, 2026-12-06).
-- Forma: el scroll pasa por cada momento, con una línea de tiempo en la columna 3 y el fondo en azul en la evaluación (Pablo, 2026-12-06). Los meses van en la línea de tiempo y no se repiten en el texto.
+- Forma: una sola sección de una pantalla de alto, centrada. El scroll vertical cuenta la historia de izquierda a derecha, pantalla por pantalla; arriba, una línea de tiempo horizontal avanza con ella, y el fondo pasa a azul en la evaluación. Las pantallas van solo con el dispositivo, sin marco (Pablo, 2026-12-06). Los meses van en la línea de tiempo y no se repiten en el texto.
 - Pasos (frase · pantalla):
   - Months 0–8 · «From the first month, the app shows how close they are to the goal and what they get when they reach it.» · learning-review (2007:61226)
   - Months 0–8 · «Everyday ideas to use the card, like paying utilities or subscriptions with it, so on-time payments add up.» · learning-ideas (2007:61231)
   - Months 0–8 · «Ways to use the card in their favor: interest-free installments at partner stores, cashback, and paying in one installment to skip interest.» · learning-usage (2007:61232)
   - Months 0–8 · «Tips in plain words: the habits that help their score and the ones that hurt it.» · learning-score (2007:61233)
   - Months 0–8 · «Answers to what people ask most, from why the deposit exists to when they get it back.» · learning-faq (2007:61225)
+  - Any month · «If a payment is late, the module turns into a warning: what it does to their score and their card, and a button to pay.» · late-payment (archivo R5yxxr546i5Z8lNbAyOHSv, 2007:61228)
+  - Any month · «Before the card is canceled, a last notice says what happens next, including the only case where the deposit is used.» · late-payment-last-notice (2007:61229)
   - Month 8 · «RappiPay built its own risk engine for the card. It checks each cardholder with the credit bureaus and tells them how they're doing, and those on track have better odds of moving up.» · graduation-wallet (2007:43421)
   - Month 12 · «Those who did well get a new RappiCard without a deposit, and the deposit comes back. The rest keep the secured card and are reviewed again every six months.» · graduation-offer (2007:61465)
-  - ⟨por agregar⟩ Estados de mora y la ayuda que se les dio: faltan las pantallas.
 - En el índice: ✎ Life cycle
 
 **6. Cierre**

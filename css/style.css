@@ -529,16 +529,18 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   background: var(--color-text);
 }
 
-/* Ciclo de vida: el scroll pasa por cada momento de la tarjeta (meses 0–8, mes 8, mes 12).
-   Cada paso es un tramo alto: su frase y su captura quedan fijas mientras se lee, y la
-   siguiente las empuja. La línea de tiempo va en la columna 3 (entre el índice y el contenido) y enciende el
-   momento actual. El fondo, a sangre, cambia de tono con el paso: color/surface en los meses 0–8, el acento en
-   la evaluación y color/bg en la graduación. Scroll nativo; lo único que se anima es el color (motion/reveal).
-   Sin JS se queda en color/surface y todo se lee igual. */
+/* Ciclo de vida: un escenario fijo de una pantalla de alto, centrado. El scroll vertical mueve la historia de
+   izquierda a derecha: cada pantalla es un momento y la actual queda encendida (las demás al 35%). Arriba, la línea de
+   tiempo horizontal avanza con la historia. El fondo, a sangre, cambia de tono con el momento: color/surface, el acento
+   en la evaluación y color/bg en la graduación. Las pantallas van solo con el dispositivo, sin marco detrás.
+   Lo que se mueve cuenta algo: en qué momento de la tarjeta estás (REFERENCIAS, Movimiento). Scroll nativo.
+   Sin JS no hay escenario fijo: la fila se desplaza a mano. */
 .lifecycle {
   --tone-bg: var(--color-surface);
-  --frame: var(--color-bg);
-  padding-block: 64px;
+  --device-h: min(52svh, 520px);
+  --slide-w: 260px;
+  --slide-gap: 32px;
+  --intro-w: min(327px, calc(100vw - 2 * var(--margin) - 32px));
   background: var(--tone-bg);
   box-shadow: 0 0 0 100vmax var(--tone-bg);
   clip-path: inset(0 -100vmax);
@@ -546,86 +548,80 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
               box-shadow var(--motion-reveal-duration) var(--motion-reveal-easing),
               color var(--motion-reveal-duration) var(--motion-reveal-easing);
 }
-@media (min-width: 768px) { .lifecycle { padding-block: 96px; } }
+@media (min-width: 768px) {
+  .lifecycle { --device-h: min(56svh, 560px); --slide-w: 320px; --slide-gap: 64px; --intro-w: calc(5 * var(--col) + 4 * var(--gutter)); }
+}
+@media (min-width: 1280px) {
+  .lifecycle { --slide-gap: 80px; --intro-w: calc(4 * var(--col) + 3 * var(--gutter)); }
+}
 .lifecycle[data-tone="accent"] {
   --tone-bg: var(--color-accent-bg);
-  --frame: color-mix(in oklch, var(--color-accent-bg) 85%, var(--color-accent-text));
   --color-text-secondary: color-mix(in oklch, var(--color-accent-text) 55%, var(--color-accent-bg));
+  --color-border-subtle: color-mix(in oklch, var(--color-accent-text) 30%, var(--color-accent-bg));
   --color-focus: var(--color-accent-text);
   color: var(--color-accent-text);
 }
-.lifecycle[data-tone="bg"] { --tone-bg: var(--color-bg); --frame: var(--color-surface); }
+.lifecycle[data-tone="bg"] { --tone-bg: var(--color-bg); }
 
-.lifecycle-track { margin-top: 64px; }
-.lifecycle-timeline {
-  list-style: none; margin: 0; padding: 0;
-  font-size: 12px; line-height: 1.4; letter-spacing: var(--track-meta);
-  color: var(--color-text-secondary);
+/* El escenario sale por la derecha hasta el borde de la ventana y recorta por la izquierda en la columna 4. */
+.lifecycle-stage { margin-right: calc(-1 * var(--bleed-right)); overflow: hidden; padding-block: 64px; }
+.js .lifecycle-stage {
+  position: sticky; top: 0; height: 100svh; padding-block: 32px;
+  display: flex; flex-direction: column; justify-content: center; gap: 48px;
 }
-.lifecycle-timeline li { transition: color var(--motion-hover-duration, 0.2s) ease; }
-.lifecycle-timeline li[aria-current="step"] { color: var(--tl-current); }
+@media (min-width: 768px) { .js .lifecycle-stage { gap: 64px; } }
+
+/* Línea de tiempo: cuatro momentos repartidos en el ancho del cuerpo (en móvil, más juntos a la izquierda para
+   que «Month 8» y «Month 12» no se monten); la línea gruesa avanza con la historia
+   (--progress, del JS). En desktop los nombres van en rol Tesis para que se lean de lejos; en tablet, a 16 en Medium para que quepan. */
+.lifecycle-timeline {
+  position: relative; list-style: none; margin: 0 var(--bleed-right) 0 0; padding: 0;
+  height: calc(24px + 1.2em);
+  font-size: 14px; line-height: 1.2; color: var(--color-text-secondary);
+}
+@media (min-width: 768px) { .lifecycle-timeline { font-size: 16px; font-weight: 500; } }
+@media (min-width: 1280px) { .lifecycle-timeline { font-size: var(--size-thesis); letter-spacing: var(--track-thesis); } }
+.lifecycle-timeline::before, .lifecycle-timeline::after {
+  content: ""; position: absolute; left: 0; top: 4px; height: 1px; width: 100%; background: var(--color-border-subtle);
+}
+.lifecycle-timeline::after { height: 2px; top: 3.5px; width: var(--progress, 0%); background: var(--tl-current); }
 .lifecycle { --tl-current: var(--color-text); }
 .lifecycle[data-tone="accent"] { --tl-current: var(--color-accent-text); }
-.lifecycle-steps { list-style: none; margin: 0; padding: 0; }
-.lifecycle-text { margin: 0; }
-.lifecycle-image { margin: 0; }
-.lifecycle-image .body-image-media {
-  aspect-ratio: 4 / 5;
-  background: var(--frame);
-  transition: background-color var(--motion-reveal-duration) var(--motion-reveal-easing);
+.lifecycle-timeline li {
+  position: absolute; top: 0; padding-top: 24px; white-space: nowrap;
+  transition: color var(--motion-reveal-duration) var(--motion-reveal-easing);
 }
-.lifecycle-image .device { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); height: 88%; aspect-ratio: 9 / 19.5; }
-.lifecycle-image .device img { height: 100%; }
+.lifecycle-timeline li::before {   /* punto sobre la línea */
+  content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; z-index: 1;
+  background: var(--tone-bg); box-shadow: inset 0 0 0 1px currentColor;
+}
+.lifecycle-timeline li:nth-child(1) { left: 0; }
+.lifecycle-timeline li:nth-child(2) { left: 30%; }
+.lifecycle-timeline li:nth-child(3) { left: 58%; }
+@media (min-width: 768px) {
+  .lifecycle-timeline li:nth-child(2) { left: 33.333%; }
+  .lifecycle-timeline li:nth-child(3) { left: 66.667%; }
+}
+.lifecycle-timeline li:nth-child(4) { right: 0; text-align: right; }
+.lifecycle-timeline li:nth-child(4)::before { left: auto; right: 0; }
+.lifecycle-timeline li.is-reached::before { background: currentColor; }
+.lifecycle-timeline li[aria-current="step"] { color: var(--tl-current); }
 
-/* Tablet y móvil: la línea de tiempo es una fila fija arriba, con el fondo del tono; cada paso apila frase
-   y captura. */
-@media (max-width: 1279px) {
-  .lifecycle-timeline {
-    position: sticky; top: 0; z-index: 1;
-    display: flex; gap: 24px; padding-block: 16px;
-    background: var(--tone-bg);
-    box-shadow: 0 0 0 100vmax var(--tone-bg); clip-path: inset(0 -100vmax);
-    transition: background-color var(--motion-reveal-duration) var(--motion-reveal-easing),
-                box-shadow var(--motion-reveal-duration) var(--motion-reveal-easing);
-  }
-  .lifecycle-step { padding-top: 64px; }
-  .lifecycle-image { margin-top: 24px; }
+/* Fila de momentos */
+.lifecycle-track {
+  position: relative; list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: flex-start; gap: var(--slide-gap);
 }
-@media (min-width: 768px) and (max-width: 1279px) {
-  .lifecycle-text { max-width: var(--text-width); }
-  .lifecycle-image { width: 75%; }
-}
-
-/* Desktop: la pista toma también la columna 3 (10 columnas); la línea de tiempo queda fija en ella. Cada paso
-   mide 150vh: frase en 4 columnas, captura grande en las otras 5. */
-@media (min-width: 1280px) {
-  .lifecycle-track {
-    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter);
-    width: calc(100% + var(--col) + var(--gutter));
-    margin-left: calc(-1 * (var(--col) + var(--gutter)));
-  }
-  .lifecycle-timeline {
-    grid-column: 1; grid-row: 1; align-self: start;
-    position: sticky; top: 45vh;
-    display: grid; gap: 16px;
-    border-left: 1px solid var(--color-border-subtle);
-  }
-  .lifecycle[data-tone="accent"] .lifecycle-timeline { border-left-color: var(--color-text-secondary); }
-  .lifecycle-timeline li { position: relative; padding-left: 12px; }
-  .lifecycle-timeline li::before {   /* punto sobre la línea */
-    content: ""; position: absolute; left: -4px; top: 0.45em; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--tone-bg); box-shadow: inset 0 0 0 1px currentColor;
-  }
-  .lifecycle-timeline li[aria-current="step"]::before { background: currentColor; }
-  .lifecycle-steps { grid-column: 2 / -1; grid-row: 1; }
-  .lifecycle-step {
-    display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter);
-    align-items: start; min-height: 150vh;   /* la captura (80vh) queda fija unos 70vh mientras se lee la frase */
-  }
-  .lifecycle-text { grid-column: 1 / span 4; position: sticky; top: 45vh; }
-  .lifecycle-image { grid-column: 5 / -1; position: sticky; top: 10vh; }
-  .lifecycle-image .body-image-media { width: 100%; height: min(80vh, 760px); aspect-ratio: auto; }
-}
+html:not(.js) .lifecycle-track { overflow-x: auto; padding-right: var(--bleed-right); }
+.lifecycle-slide { flex: 0 0 var(--slide-w); transition: opacity 0.4s ease; }
+.js .lifecycle-slide:not(.is-current) { opacity: 0.35; }
+.lifecycle-slide figure { margin: 0; }
+.lifecycle-slide .device { width: calc(var(--device-h) * 9 / 19.5); height: var(--device-h); }
+.lifecycle-slide .device img { height: 100%; }
+.lifecycle-slide p { margin: 24px 0 0; }
+.lifecycle-intro { flex-basis: var(--intro-w); align-self: center; }
+.lifecycle-intro .body-section-title { max-width: none; }
+.lifecycle-intro p { margin-top: var(--title-gap); }
 
 /* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, 4 en fila
    en el ancho del cuerpo (4–12). En tablet y móvil, de 2 en 2. */
@@ -700,7 +696,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .link,
   .index,
   .index-item,
-  .lifecycle, .lifecycle-timeline, .lifecycle-timeline li, .lifecycle-image .body-image-media,
+  .lifecycle, .lifecycle-timeline li, .lifecycle-slide,
   .js .reveal { transition: none; }
   .js .reveal:not(.is-revealed) { opacity: 1; transform: none; }
   @view-transition { navigation: none; }   /* corte directo */

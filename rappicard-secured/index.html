@@ -93,48 +93,58 @@
             </figure>
           </section>
 
-          <!-- Ciclo de vida: el scroll pasa por cada momento. Cada paso es un tramo alto con su pantalla fija mientras
-               se lee; la línea de tiempo (columna 3) marca el momento y el fondo cambia de color en la evaluación. -->
+          <!-- Ciclo de vida: un escenario fijo de una pantalla de alto. El scroll vertical mueve la historia de izquierda
+               a derecha, pantalla por pantalla; arriba, la línea de tiempo avanza con ella y el fondo cambia de tono en la
+               evaluación. Sin JS, la fila se desplaza a mano. -->
           <section id="life-cycle" class="body-section lifecycle" data-tone="surface">
-            <h2 class="body-section-title role-thesis">Cardholders always knew how their credit was doing</h2>
-            <div class="body-section-text">
-              <p>Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.</p>
-            </div>
-            <div class="lifecycle-track">
+            <div class="lifecycle-stage">
               <ol class="lifecycle-timeline" aria-label="Card timeline">
                 <li data-moment="m0">Months 0–8</li>
+                <li data-moment="late">Any month</li>
                 <li data-moment="m8">Month 8</li>
                 <li data-moment="m12">Month 12</li>
               </ol>
-              <ol class="lifecycle-steps">
-              <li class="lifecycle-step" data-moment="m0" data-tone="surface">
-                <p class="lifecycle-text">From the first month, the app shows how close they are to the goal and what they get when they reach it.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/learning-review.png" alt="Credit module: how close the cardholder is to unlocking benefits, and what they get at the goal" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
-              <li class="lifecycle-step" data-moment="m0" data-tone="surface">
-                <p class="lifecycle-text">Everyday ideas to use the card, like paying utilities or subscriptions with it, so on-time payments add up.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/learning-ideas.png" alt="Ideas to use your card: make it your main card in Rappi, pay utility bills with it, add it to your subscriptions" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
-              <li class="lifecycle-step" data-moment="m0" data-tone="surface">
-                <p class="lifecycle-text">Ways to use the card in their favor: interest-free installments at partner stores, cashback, and paying in one installment to skip interest.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/learning-usage.png" alt="Use your RappiCard in your favor: interest-free installments at partner stores, cashback, and paying in one installment" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
-              <li class="lifecycle-step" data-moment="m0" data-tone="surface">
-                <p class="lifecycle-text">Tips in plain words: the habits that help their score and the ones that hurt it.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/learning-score.png" alt="How to improve your credit score: pay on time and use the card every month; avoid late payments on this or any other bill" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
-              <li class="lifecycle-step" data-moment="m0" data-tone="surface">
-                <p class="lifecycle-text">Answers to what people ask most, from why the deposit exists to when they get it back.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/learning-faq.png" alt="Frequently asked questions, from why the deposit exists to when it comes back" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
-              <li class="lifecycle-step" data-moment="m8" data-tone="accent">
-                <p class="lifecycle-text">RappiPay built its own risk engine for the card. It checks each cardholder with the credit bureaus and tells them how they're doing, and those on track have better odds of moving up.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/graduation-wallet.png" alt="The card home with a new notice: we reviewed your credit score, see how you did" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
-              <li class="lifecycle-step" data-moment="m12" data-tone="bg">
-                <p class="lifecycle-text">Those who did well get a new RappiCard without a deposit, and the deposit comes back. The rest keep the secured card and are reviewed again every six months.</p>
-                <figure class="lifecycle-image"><div class="body-image-media"><div class="device"><img src="/images/rappicard-secured/graduation-offer.png" alt="The cardholder earned a new RappiCard, with the benefits they unlock" width="375" height="812" loading="lazy" /></div></div></figure>
-              </li>
+              <ol class="lifecycle-track">
+                <li class="lifecycle-slide lifecycle-intro" data-moment="m0" data-tone="surface">
+                  <h2 class="body-section-title role-thesis">Cardholders always knew how their credit was doing</h2>
+                  <p>Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/learning-review.png" alt="Credit module: how close the cardholder is to unlocking benefits, and what they get at the goal" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>From the first month, the app shows how close they are to the goal and what they get when they reach it.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/learning-ideas.png" alt="Ideas to use your card: make it your main card in Rappi, pay utility bills with it, add it to your subscriptions" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>Everyday ideas to use the card, like paying utilities or subscriptions with it, so on-time payments add up.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/learning-usage.png" alt="Use your RappiCard in your favor: interest-free installments at partner stores, cashback, and paying in one installment" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>Ways to use the card in their favor: interest-free installments at partner stores, cashback, and paying in one installment to skip interest.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/learning-score.png" alt="How to improve your credit score: pay on time and use the card every month; avoid late payments on this or any other bill" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>Tips in plain words: the habits that help their score and the ones that hurt it.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m0" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/learning-faq.png" alt="Frequently asked questions, from why the deposit exists to when it comes back" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>Answers to what people ask most, from why the deposit exists to when they get it back.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="late" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/late-payment.png" alt="You are past due: pay your debt to get back on track, and how being past due affects your score and your card" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>If a payment is late, the module turns into a warning: what it does to their score and their card, and a button to pay.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="late" data-tone="surface">
+                  <figure><div class="device"><img src="/images/rappicard-secured/late-payment-last-notice.png" alt="Your card will be canceled soon: what happens if you don't pay, including the deposit covering the debt" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>Before the card is canceled, a last notice says what happens next, including the only case where the deposit is used.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m8" data-tone="accent">
+                  <figure><div class="device"><img src="/images/rappicard-secured/graduation-wallet.png" alt="The card home with a new notice: we reviewed your credit score, see how you did" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>RappiPay built its own risk engine for the card. It checks each cardholder with the credit bureaus and tells them how they're doing, and those on track have better odds of moving up.</p>
+                </li>
+                <li class="lifecycle-slide" data-moment="m12" data-tone="bg">
+                  <figure><div class="device"><img src="/images/rappicard-secured/graduation-offer.png" alt="The cardholder earned a new RappiCard, with the benefits they unlock" width="375" height="812" loading="lazy" /></div></figure>
+                  <p>Those who did well get a new RappiCard without a deposit, and the deposit comes back. The rest keep the secured card and are reviewed again every six months.</p>
+                </li>
               </ol>
             </div>
           </section>
