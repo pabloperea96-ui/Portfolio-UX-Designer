@@ -3,7 +3,7 @@
 // 2. Los vídeos de la lista y del cuerpo (SECCIONES §4 y §8): se reproducen al entrar en pantalla; con movimiento reducido muestran su primer cuadro.
 // 3. El índice del case study (SECCIONES §8): enciende la sección actual y se aparta mientras pasa algo que llega a la columna 1 (imagen a sangre, banda, secuencia).
 // 4. El reveal (DESIGN §5): la cifra estrella sube una sola vez, al entrar en pantalla con el 20% visible.
-// 5. La tira de pantallas: las flechas avanzan una pantalla; se apagan en los extremos y se ocultan si no hay nada que desplazar.
+// 5. El ciclo de vida: el paso que cruza la mitad de la ventana cambia el tono del fondo y el momento encendido.
 
 (function () {
   var html = document.documentElement;
@@ -68,7 +68,7 @@
       });
       index.classList.toggle('is-hidden', hidden);
       // Cada ítem cambia de color mientras su línea está sobre una banda azul.
-      var bands = Array.prototype.map.call(document.querySelectorAll('.body-section--band'), function (b) { return b.getBoundingClientRect(); });
+      var bands = Array.prototype.map.call(document.querySelectorAll('.body-section--band, .lifecycle[data-tone="accent"]'), function (b) { return b.getBoundingClientRect(); });
       items.forEach(function (a) {
         var r = a.getBoundingClientRect(), mid = (r.top + r.bottom) / 2;
         a.classList.toggle('is-on-accent', bands.some(function (b) { return mid >= b.top && mid <= b.bottom; }));
@@ -81,6 +81,7 @@
       requestAnimationFrame(function () { ticking = false; update(); });
     }, { passive: true });
     window.addEventListener('resize', update);
+    document.addEventListener('tonechange', update);   // el ciclo de vida cambió de tono sin que haya scroll
     update();
   }
 
@@ -101,31 +102,27 @@
     }
   }
 
-  // ---- 5. Tira ----
-  document.querySelectorAll('.strip').forEach(function (strip) {
-    var track = strip.querySelector('.body-image--strip');
-    var controls = strip.querySelector('.strip-controls');
-    var prev = strip.querySelector('[data-step="-1"]');
-    var next = strip.querySelector('[data-step="1"]');
-    if (!track || !controls) return;
-    function stepSize() {
-      var item = track.querySelector('.body-image-item');
-      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth;
-    }
-    function sync() {
-      var max = track.scrollWidth - track.clientWidth;
-      controls.hidden = max <= 1;
-      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
-      next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 1));
-    }
-    [prev, next].forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (btn.getAttribute('aria-disabled') === 'true') return;
-        track.scrollBy({ left: Number(btn.dataset.step) * stepSize(), behavior: reduced ? 'auto' : 'smooth' });
+  // ---- 5. Ciclo de vida ----
+  // El paso que cruza la mitad de la ventana es el actual: pone su tono en la sección y enciende su momento
+  // en la línea de tiempo.
+  var cycle = document.querySelector('.lifecycle');
+  if (cycle && canObserve) {
+    var marks = cycle.querySelectorAll('.lifecycle-timeline li');
+    function setStep(step) {
+      if (cycle.dataset.tone !== step.dataset.tone) {
+        cycle.dataset.tone = step.dataset.tone;
+        document.dispatchEvent(new Event('tonechange'));
+      }
+      marks.forEach(function (m) {
+        if (m.dataset.moment === step.dataset.moment) m.setAttribute('aria-current', 'step');
+        else m.removeAttribute('aria-current');
       });
-    });
-    track.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  });
+    }
+    var steps = cycle.querySelectorAll('.lifecycle-step');
+    setStep(steps[0]);
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) setStep(entry.target); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    steps.forEach(function (st) { watcher.observe(st); });
+  }
 })();

@@ -529,48 +529,103 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   background: var(--color-text);
 }
 
-/* Banda clara: como la Banda, pero en color/surface y con el texto en su color de siempre. Para un bloque de
-   producto que se enseña con varias pantallas grandes; los marcos pasan a color/bg para no perderse en el fondo. */
-.body-section--surface {
+/* Ciclo de vida: el scroll pasa por cada momento de la tarjeta (meses 0–8, mes 8, mes 12).
+   Cada paso es un tramo alto: su frase y su captura quedan fijas mientras se lee, y la
+   siguiente las empuja. La línea de tiempo va en la columna 3 (entre el índice y el contenido) y enciende el
+   momento actual. El fondo, a sangre, cambia de tono con el paso: color/surface en los meses 0–8, el acento en
+   la evaluación y color/bg en la graduación. Scroll nativo; lo único que se anima es el color (motion/reveal).
+   Sin JS se queda en color/surface y todo se lee igual. */
+.lifecycle {
+  --tone-bg: var(--color-surface);
+  --frame: var(--color-bg);
   padding-block: 64px;
-  background: var(--color-surface);
-  box-shadow: 0 0 0 100vmax var(--color-surface);
+  background: var(--tone-bg);
+  box-shadow: 0 0 0 100vmax var(--tone-bg);
   clip-path: inset(0 -100vmax);
+  transition: background-color var(--motion-reveal-duration) var(--motion-reveal-easing),
+              box-shadow var(--motion-reveal-duration) var(--motion-reveal-easing),
+              color var(--motion-reveal-duration) var(--motion-reveal-easing);
 }
-@media (min-width: 768px) { .body-section--surface { padding-block: 96px; } }
+@media (min-width: 768px) { .lifecycle { padding-block: 96px; } }
+.lifecycle[data-tone="accent"] {
+  --tone-bg: var(--color-accent-bg);
+  --frame: color-mix(in oklch, var(--color-accent-bg) 85%, var(--color-accent-text));
+  --color-text-secondary: color-mix(in oklch, var(--color-accent-text) 55%, var(--color-accent-bg));
+  --color-focus: var(--color-accent-text);
+  color: var(--color-accent-text);
+}
+.lifecycle[data-tone="bg"] { --tone-bg: var(--color-bg); --frame: var(--color-surface); }
 
-/* Tira: las pantallas de un tema en una fila que sale por la derecha hasta el borde de la ventana, cada una en
-   su marco y con su frase debajo. Scroll a mano con imán y dos flechas; no se mueve sola (REFERENCIAS,
-   Movimiento). La pantalla siguiente se asoma cortada: así se ve que hay más sin decirlo.
-   Ancho de cada pantalla: casi todo el ancho en móvil, 4 de 8 columnas en tablet, 5 de 9 en desktop (546 a 1440). */
-.cs-body { --bleed-right: calc((100vw - min(100vw, var(--content-max))) / 2 + var(--margin)); }
-.strip { margin-top: var(--image-gap); }
-.body-image--strip {
-  --item: calc(100% - 48px);
-  display: flex; gap: var(--gutter);
-  margin-right: calc(-1 * var(--bleed-right));
-  padding-right: var(--bleed-right);
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+.lifecycle-track { margin-top: 64px; }
+.lifecycle-timeline {
+  list-style: none; margin: 0; padding: 0;
+  font-size: 12px; line-height: 1.4; letter-spacing: var(--track-meta);
+  color: var(--color-text-secondary);
 }
-.body-image--strip::-webkit-scrollbar { display: none; }
-.body-image--strip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-@media (min-width: 768px) { .body-image--strip { --item: calc(4 * var(--col) + 3 * var(--gutter)); } }
-@media (min-width: 1280px) { .body-image--strip { --item: calc(5 * var(--col) + 4 * var(--gutter)); } }
-.body-image-item { flex: 0 0 var(--item); scroll-snap-align: start; }
-.body-image--strip .body-image-media { aspect-ratio: 4 / 5; background: var(--color-bg); }
-.body-image--strip .device { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); height: 88%; aspect-ratio: 9 / 19.5; }
-.body-image--strip .device img { height: 100%; }
-/* La frase va en Body y en primario: aquí describe lo que hace la pantalla, no es un pie de foto. */
-.body-image--strip figcaption { margin-top: 16px; max-width: 432px; font-size: inherit; line-height: inherit; letter-spacing: inherit; color: var(--color-text); }
-.strip-controls { display: flex; gap: 8px; margin-top: 32px; }
-.strip-controls[hidden] { display: none; }
-.strip-button {
-  width: 48px; height: 48px; border-radius: 50%;
-  border: 1px solid var(--color-text); background: transparent; color: var(--color-text);
-  font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+.lifecycle-timeline li { transition: color var(--motion-hover-duration, 0.2s) ease; }
+.lifecycle-timeline li[aria-current="step"] { color: var(--tl-current); }
+.lifecycle { --tl-current: var(--color-text); }
+.lifecycle[data-tone="accent"] { --tl-current: var(--color-accent-text); }
+.lifecycle-steps { list-style: none; margin: 0; padding: 0; }
+.lifecycle-text { margin: 0; }
+.lifecycle-image { margin: 0; }
+.lifecycle-image .body-image-media {
+  aspect-ratio: 4 / 5;
+  background: var(--frame);
+  transition: background-color var(--motion-reveal-duration) var(--motion-reveal-easing);
 }
-.strip-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.strip-button[aria-disabled="true"] { border-color: var(--color-border-subtle); color: var(--color-text-secondary); cursor: default; }
+.lifecycle-image .device { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); height: 88%; aspect-ratio: 9 / 19.5; }
+.lifecycle-image .device img { height: 100%; }
+
+/* Tablet y móvil: la línea de tiempo es una fila fija arriba, con el fondo del tono; cada paso apila frase
+   y captura. */
+@media (max-width: 1279px) {
+  .lifecycle-timeline {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; gap: 24px; padding-block: 16px;
+    background: var(--tone-bg);
+    box-shadow: 0 0 0 100vmax var(--tone-bg); clip-path: inset(0 -100vmax);
+    transition: background-color var(--motion-reveal-duration) var(--motion-reveal-easing),
+                box-shadow var(--motion-reveal-duration) var(--motion-reveal-easing);
+  }
+  .lifecycle-step { padding-top: 64px; }
+  .lifecycle-image { margin-top: 24px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .lifecycle-text { max-width: var(--text-width); }
+  .lifecycle-image { width: 75%; }
+}
+
+/* Desktop: la pista toma también la columna 3 (10 columnas); la línea de tiempo queda fija en ella. Cada paso
+   mide 150vh: frase en 4 columnas, captura grande en las otras 5. */
+@media (min-width: 1280px) {
+  .lifecycle-track {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter);
+    width: calc(100% + var(--col) + var(--gutter));
+    margin-left: calc(-1 * (var(--col) + var(--gutter)));
+  }
+  .lifecycle-timeline {
+    grid-column: 1; grid-row: 1; align-self: start;
+    position: sticky; top: 45vh;
+    display: grid; gap: 16px;
+    border-left: 1px solid var(--color-border-subtle);
+  }
+  .lifecycle[data-tone="accent"] .lifecycle-timeline { border-left-color: var(--color-text-secondary); }
+  .lifecycle-timeline li { position: relative; padding-left: 12px; }
+  .lifecycle-timeline li::before {   /* punto sobre la línea */
+    content: ""; position: absolute; left: -4px; top: 0.45em; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--tone-bg); box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .lifecycle-timeline li[aria-current="step"]::before { background: currentColor; }
+  .lifecycle-steps { grid-column: 2 / -1; grid-row: 1; }
+  .lifecycle-step {
+    display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter);
+    align-items: start; min-height: 150vh;   /* la captura (80vh) queda fija unos 70vh mientras se lee la frase */
+  }
+  .lifecycle-text { grid-column: 1 / span 4; position: sticky; top: 45vh; }
+  .lifecycle-image { grid-column: 5 / -1; position: sticky; top: 10vh; }
+  .lifecycle-image .body-image-media { width: 100%; height: min(80vh, 760px); aspect-ratio: auto; }
+}
 
 /* Secuencia: una pantalla por momento, cada una con su etiqueta encima (rol Ficha). En desktop, 4 en fila
    en el ancho del cuerpo (4–12). En tablet y móvil, de 2 en 2. */
@@ -645,6 +700,7 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
   .link,
   .index,
   .index-item,
+  .lifecycle, .lifecycle-timeline, .lifecycle-timeline li, .lifecycle-image .body-image-media,
   .js .reveal { transition: none; }
   .js .reveal:not(.is-revealed) { opacity: 1; transform: none; }
   @view-transition { navigation: none; }   /* corte directo */

@@ -372,21 +372,21 @@ Para sumar una sección, copia un bloque de sección entero.
 - Imágenes: una sola, el checkpoint de progreso (Checkpoint 5:53846, archivo rRlsUDjqk5o09MN0Kn5nGu): muestra la RappiCuenta activada dentro del mismo recorrido que la tarjeta. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
 - En el índice: ✎ Onboarding
 
-**4. El módulo de graduación** *(nombre interno de RappiPay; las personas nunca lo vieron así, por eso el texto no dice «graduate»)*
+**4. Ciclo de vida** *(une el módulo de graduación y la graduación; «módulo de graduación» era el nombre interno de RappiPay y las personas nunca lo vieron así)*
 - Titular-tesis: ✎ Cardholders always knew how their credit was doing
 - Texto: ✎ Banks rarely tell cardholders whether they're doing well, or how to use a card in their favor. We built that into the card: a read on their score, tips on what to do and avoid, and ideas to put the card to work.
-- Por qué: los otros bancos no le dicen a la persona si va bien o mal, ni le dan consejos o ideas para usar la tarjeta; RappiPay sí, y eso es lo que la sección tiene que enseñar (Pablo, 2026-12-06).
-- Imágenes: tres, en una tira con scroll a mano sobre una banda clara (la excepción a «una por sección», porque el módulo hace tres cosas a la vez; Pablo, 2026-12-06). Cada una con su frase debajo:
-  1. learning-review (2007:61226) · «At each review, the app tells them whether their score is on track or needs more work, and what they get at the goal.»
-  2. learning-score (2007:61233) · «Tips in plain words: the habits that help their score and the ones that hurt it.»
-  3. learning-ideas (2007:61231) · «Everyday ideas to use the card, like paying utilities or subscriptions with it, so on-time payments add up.»
-- En el índice: ✎ Learning
-
-**5. La graduación**
-- Titular-tesis: ✎ Graduation runs on a schedule cardholders can see
-- Texto: ✎ RappiPay built its own risk engine for the card, and together with Product we designed a system of frequent reviews around it. In the first year, each cardholder is reviewed at eight months and told how they're doing. At twelve months, a second review decides whether they move up to the Classic RappiCard. Those who don't keep the secured card and are reviewed again every six months.
-- Imágenes: una sola, «¡Te ganaste una nueva RappiCard!» (2007:61465): el momento en que la tarjeta deja de depender del depósito. Una imagen por sección, la más significativa (Pablo, 2026-12-05).
-- En el índice: ✎ Graduation
+- Por qué: los otros bancos no le dicen a la persona si va bien o mal, ni le dan consejos o ideas para usar la tarjeta; RappiPay sí (Pablo, 2026-12-06).
+- Forma: el scroll pasa por cada momento, con una línea de tiempo en la columna 3 y el fondo en azul en la evaluación (Pablo, 2026-12-06). Los meses van en la línea de tiempo y no se repiten en el texto.
+- Pasos (frase · pantalla):
+  - Months 0–8 · «From the first month, the app shows how close they are to the goal and what they get when they reach it.» · learning-review (2007:61226)
+  - Months 0–8 · «Everyday ideas to use the card, like paying utilities or subscriptions with it, so on-time payments add up.» · learning-ideas (2007:61231)
+  - Months 0–8 · «Ways to use the card in their favor: interest-free installments at partner stores, cashback, and paying in one installment to skip interest.» · learning-usage (2007:61232)
+  - Months 0–8 · «Tips in plain words: the habits that help their score and the ones that hurt it.» · learning-score (2007:61233)
+  - Months 0–8 · «Answers to what people ask most, from why the deposit exists to when they get it back.» · learning-faq (2007:61225)
+  - Month 8 · «RappiPay built its own risk engine for the card. It checks each cardholder with the credit bureaus and tells them how they're doing, and those on track have better odds of moving up.» · graduation-wallet (2007:43421)
+  - Month 12 · «Those who did well get a new RappiCard without a deposit, and the deposit comes back. The rest keep the secured card and are reviewed again every six months.» · graduation-offer (2007:61465)
+  - ⟨por agregar⟩ Estados de mora y la ayuda que se les dio: faltan las pantallas.
+- En el índice: ✎ Life cycle
 
 **6. Cierre**
 - Titular-tesis: ✎ Ready for its first cardholders
