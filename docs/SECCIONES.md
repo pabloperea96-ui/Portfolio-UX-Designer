@@ -221,7 +221,7 @@ Común a los 4 case studies. Las variantes de Agentes y Design System suman bloq
 
 | | |
 |---|---|
-| **Overview** | Primera sección: pregunta-titular en rol **Tesis** + respuesta de 2–3 frases en Body. Sin eyebrow (Hayler). En RappiCard, todo en Tesis y en dos columnas, porque es lo más importante de la explicación (Pablo, 2026-12-06) |
+| **Overview** | Primera sección: pregunta-titular en rol **Tesis** + respuesta de 2–3 frases en Body. Sin eyebrow (Hayler). En RappiCard, tres párrafos en Tesis y en una columna, porque es lo más importante de la explicación (Pablo, 2026-12-06) |
 | **Secciones** | Titular-tesis (rol **Tesis**: 32 / 32 / 24, Medium) → 48 / 48 / 32 → texto en Body → imágenes |
 | **Largo** | Un párrafo, máximo 4 renglones; un titular, máximo 2 líneas. Desde 375 de ancho |
 | **Columnas (desktop)** | Texto en 4–8 (5 de 9 columnas, ~480 px a 1280 · 546 a 1440); desde 1600, en 4–7 (4 columnas, 528 a 1728 · 592 a 1920) · imágenes en 4–12 · la columna 3 queda de aire |

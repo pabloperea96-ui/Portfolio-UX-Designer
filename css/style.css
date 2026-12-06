@@ -491,12 +491,12 @@ html[data-entrance="done"] .hero-phrase { opacity: 1; transition: opacity var(--
 }
 
 /* Overview: todo en rol Tesis, sin un texto más chico que otro, porque es lo más importante del case study
-   (Pablo, 2026-12-06). Dos columnas en desktop; en tablet y móvil, una. */
-.body-section--lead { display: grid; gap: 32px 48px; text-wrap: pretty; }
+   (Pablo, 2026-12-06). Una columna: 4–11 en desktop y 4–9 desde 1600, para que la línea no se alargue. */
+.body-section--lead { display: grid; gap: 32px; text-wrap: pretty; }
 .body-section--lead h2 { font: inherit; letter-spacing: inherit; }
 .body-section--lead h2, .body-section--lead h2 + p { display: inline; }   /* se leen como un solo párrafo; el h2 sigue siendo el titular para lectores de pantalla */
-.body-section--lead > div > * + * { margin-top: 32px; }
-@media (min-width: 1280px) { .body-section--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .body-section--lead { max-width: calc(8 * var(--col) + 7 * var(--gutter)); } }
+@media (min-width: 1600px) { .body-section--lead { max-width: calc(6 * var(--col) + 5 * var(--gutter)); } }
 
 /* Texto en dos columnas: titular y dos párrafos en las columnas 4–11; cada párrafo toma 4 columnas
    (4–7 y 8–11) separados solo por el gutter, así el titular se lee como el título de los dos.

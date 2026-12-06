@@ -348,10 +348,8 @@ Para sumar una sección, copia un bloque de sección entero.
 - Overview (Pablo, 2026-12-05): resume el proyecto entero y no repite las cifras de Problem. La primera frase contesta la pregunta-titular con el círculo vicioso (sin historial no hay crédito, sin crédito no hay historial) y la segunda dice que la tarjeta lo rompe (Pablo, 2026-12-05). Tarjeta para construir o fortalecer el historial; mismos beneficios que la Clásica (0 cuota de manejo, cashback), cupo respaldado por un depósito y módulo pedagógico. Su trabajo: la lógica del ciclo de vida, de la activación a ganar la Clásica con mejor puntaje.
 
 **Overview** *(une el overview y el problema: separados parecían dos textos desconectados. Pablo, 2026-12-06)*
-- Todo en rol Tesis y en dos columnas: es lo más importante del case study (Pablo, 2026-12-06).
-- Columna izquierda, el problema, en un solo párrafo (Pablo, 2026-12-06):
+- Tres párrafos en rol Tesis y en una columna: es lo más importante del case study (Pablo, 2026-12-06).
   ✎ We were turning away 87% of applicants. That's over 85,000 people stuck in a loop: no loan without credit history, and no history without a loan.
-- Columna derecha, la respuesta y el rol:
   ✎ RappiCard Garantizada breaks that loop: cashback, no handling fee, and a limit backed by a deposit.
   ✎ I designed its lifecycle, from activation to deposit-free, with a module to learn how to build or rebuild credit.
 - En el índice: ✎ Overview
